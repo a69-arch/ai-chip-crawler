@@ -2,7 +2,7 @@ import csv
 import html
 import sqlite3
 import time
-from datetime import datetime
+from datetime import datetime, timedelta, timezone
 from urllib.parse import quote
 import feedparser
 import requests
@@ -12,6 +12,7 @@ DB_FILE = "ai_chip_intel_v3.db"
 CSV_FILE = "ai_chip_intel_v3_export.csv"
 HTML_FILE = "index.html"
 REQUEST_TIMEOUT = 15
+TW_TZ = timezone(timedelta(hours=8))
 
 # 1. 中英文雙軌搜尋關鍵字（Google News RSS）
 KEYWORDS = [
@@ -22,34 +23,39 @@ KEYWORDS = [
     {"q": "BIS AI chip remote access rule", "lang": "en-US", "gl": "US", "ceid": "US:en"},
 ]
 
-# 2. 六大來源分類規則
+# 2. 資料類別分類規則（編號對應分布統計）
 CATEGORY_RULES = {
-    "GOV_REPORT": [
+    "1_政府研究與法規": [
         "bis.doc.gov", "congress.gov", "商務部", "經濟部", "國科會", "財政部",
         "Federal Register", "S.6088", "IFR", "ART協定", "Export Controls Modernization"
     ],
-    "INSTITUTION_REPORT": [
+    "2_機構研究報告": [
         "TrendForce", "集邦", "IDC", "SemiAnalysis", "台經院", "工研院",
         "Center for Technology", "CTS", "研究報告", "研究處", "CRS", "CSIS"
     ],
-    "OFFICIAL_MEDIA": [
+    "3_官方媒體與文宣": [
         "新華社", "環球時報", "人民日報", "外交部發言人", "商務部發言人",
         "中國半導體行業協會", "White House", "Xinhua", "Global Times"
     ],
-    "INTL_MEDIA": [
+    "4_國際主流媒體": [
         "BBC", "Reuters", "路透", "Bloomberg", "彭博", "Financial Times",
         "Wall Street Journal", "華爾街日報", "New York Times", "紐約時報"
     ],
-    "TW_MEDIA": [
+    "5_台灣本土財經媒體": [
         "經濟日報", "聯合新聞網", "工商時報", "自由財經", "自由時報",
         "中央社", "鉅亨網", "科技新報", "風傳媒", "北美智權報", "永豐金"
     ],
 }
 
-EXPERT_TERMS = [
-    "劉佩真", "黃紹庭", "Alex Capri", "James Chai", "ISEAS",
-    "盧特尼克", "Howard Lutnick", "貝森特", "Scott Bessent"
-]
+# 3. 命中維度規則（對應你的研究架構，用於自動計分）
+DIMENSION_RULES = {
+    "科技前沿競爭力": ["AI 代理", "實體 AI", "算力", "光刻機", "HBM", "先進製程", "先進封裝", "GPU", "semiconductor", "advanced computing", "model"],
+    "晶片管制與地緣政治": ["管制", "BIS", "S.6088", "MATCH", "稀土", "走私", "遠端算力", "休戰", "制裁", "export control", "remote access", "tariff"],
+    "台廠供應鏈成本價格": ["台積電", "台廠", "供應鏈", "庫存", "記憶體", "代工", "伺服器", "出貨", "成本", "資本支出", "TrendForce", "AI server"],
+    "具名專家與高層": ["劉佩真", "黃紹庭", "Alex Capri", "James Chai", "ISEAS", "盧特尼克", "Howard Lutnick", "貝森特", "Scott Bessent"],
+}
+
+EXPERT_TERMS = DIMENSION_RULES["具名專家與高層"]
 
 # ================= 資料庫初始化 =================
 def init_db():
@@ -80,14 +86,14 @@ def insert_item(cursor, title, source, published, link, query_used, category_str
             VALUES (?, ?, ?, ?, ?, ?, ?, ?)
         """, (
             title, source, published, link, query_used,
-            category_str, has_expert, datetime.now().isoformat()
+            category_str, has_expert, datetime.now(TW_TZ).strftime("%Y-%m-%d %H:%M:%S")
         ))
         return cursor.rowcount > 0
     except sqlite3.Error as e:
         print(f"資料庫寫入錯誤: {e}")
         return False
 
-# ================= 分類與驗證 =================
+# ================= 分類、維度與自動審查計分 =================
 def classify_article(title: str, source: str, summary: str):
     combined = f"{title} {source} {summary}".lower()
     matched_categories = [
@@ -95,12 +101,39 @@ def classify_article(title: str, source: str, summary: str):
         if any(t.lower() in combined for t in terms)
     ]
     has_expert = 1 if any(e.lower() in combined for e in EXPERT_TERMS) else 0
-    category_str = ",".join(matched_categories) if matched_categories else "UNCLASSIFIED"
+    category_str = ",".join(matched_categories) if matched_categories else "6_其他未分類"
     return category_str, has_expert
+
+def evaluate_item(title: str, source: str, category_str: str, has_expert: int):
+    """計算需求審查分數（0-100）與命中維度"""
+    combined = f"{title} {source}".lower()
+    hit_dims = []
+    score = 0
+
+    if "0_官方一手公報(API)" in category_str:
+        score += 50
+    elif any(k in category_str for k in ["1_政府研究與法規", "2_機構研究報告", "3_官方媒體與文宣", "4_國際主流媒體", "5_台灣本土財經媒體"]):
+        score += 40
+    else:
+        score += 10
+
+    for dim_name, keywords in DIMENSION_RULES.items():
+        if dim_name == "具名專家與高層":
+            if has_expert or any(k.lower() in combined for k in keywords):
+                hit_dims.append(dim_name)
+                score += 20
+        elif any(k.lower() in combined for k in keywords):
+            hit_dims.append(dim_name)
+            score += 20
+
+    score = min(100, score)
+    dims_str = " / ".join(hit_dims) if hit_dims else "一般關聯"
+    is_qualified = score >= 60
+    return score, is_qualified, dims_str
 
 # ================= 獨立模組：政府官方 API 直連 =================
 def fetch_gov_direct_api():
-    print(f"[{datetime.now().strftime('%Y-%m-%d %H:%M:%S')}] 執行 fetch_gov_direct_api()...")
+    print(f"[{datetime.now(TW_TZ).strftime('%Y-%m-%d %H:%M:%S')}] 執行 fetch_gov_direct_api()...")
     conn = sqlite3.connect(DB_FILE)
     cursor = conn.cursor()
     new_count = 0
@@ -112,15 +145,12 @@ def fetch_gov_direct_api():
         "per_page": 20,
         "order": "newest",
     }
-    headers = {
-        "User-Agent": "AI-Chip-Intel-Monitor/3.0 (personal-research-script)"
-    }
+    headers = {"User-Agent": "AI-Chip-Intel-Monitor/4.0 (personal-research-script)"}
 
     try:
         resp = requests.get(api_url, params=params, headers=headers, timeout=REQUEST_TIMEOUT)
         resp.raise_for_status()
-        data = resp.json()
-        results = data.get("results", [])
+        results = resp.json().get("results", [])
 
         for doc in results:
             title = doc.get("title", "").strip()
@@ -129,7 +159,6 @@ def fetch_gov_direct_api():
             link = doc.get("html_url", "")
             abstract = doc.get("abstract") or ""
             full_title = f"[{doc_type}] {title}"
-
             if not link:
                 continue
 
@@ -137,26 +166,26 @@ def fetch_gov_direct_api():
             if insert_item(
                 cursor=cursor,
                 title=full_title,
-                source="U.S. Federal Register / BIS",
+                source="美國聯邦公報 / BIS",
                 published=published,
                 link=link,
                 query_used="BIS_DIRECT_API",
-                category_str="GOV_REPORT,DIRECT_API",
+                category_str="0_官方一手公報(API)",
                 has_expert=has_expert
             ):
                 new_count += 1
 
     except requests.RequestException as e:
-        print(f"[警告] Federal Register API 連線失敗（不影響其他模組）: {e}")
+        print(f"[警告] Federal Register API 連線失敗: {e}")
 
     conn.commit()
     conn.close()
-    print(f"[{datetime.now().strftime('%Y-%m-%d %H:%M:%S')}] 官方 API 完成！新增 {new_count} 筆一手公報。")
+    print(f"官方 API 完成！新增 {new_count} 筆一手公報。")
     return new_count
 
-# ================= 原本 RSS 新聞與機構模組 =================
+# ================= Google News RSS 模組 =================
 def fetch_rss_news():
-    print(f"[{datetime.now().strftime('%Y-%m-%d %H:%M:%S')}] 執行 Google News RSS 模組...")
+    print(f"[{datetime.now(TW_TZ).strftime('%Y-%m-%d %H:%M:%S')}] 執行 Google News RSS 模組...")
     conn = sqlite3.connect(DB_FILE)
     cursor = conn.cursor()
     new_count = 0
@@ -173,11 +202,11 @@ def fetch_rss_news():
             title = entry.get("title", "")
             link = entry.get("link", "")
             published = entry.get("published", "")
-            source = entry.get("source", {}).get("title", "未知來源")
+            source = entry.get("source", {}).get("title", "—")
             summary = entry.get("summary", "")
 
             category_str, has_expert = classify_article(title, source, summary)
-            if category_str == "UNCLASSIFIED" and has_expert == 0:
+            if category_str == "6_其他未分類" and has_expert == 0:
                 continue
 
             if insert_item(cursor, title, source, published, link, q, category_str, has_expert):
@@ -187,7 +216,7 @@ def fetch_rss_news():
 
     conn.commit()
     conn.close()
-    print(f"[{datetime.now().strftime('%Y-%m-%d %H:%M:%S')}] RSS 模組完成！新增 {new_count} 筆分類情資。")
+    print(f"RSS 模組完成！新增 {new_count} 筆分類情資。")
     return new_count
 
 # ================= 匯出 CSV =================
@@ -203,105 +232,231 @@ def export_to_csv():
 
     with open(CSV_FILE, mode="w", newline="", encoding="utf-8-sig") as f:
         writer = csv.writer(f)
-        writer.writerow(["發布時間", "來源分類標籤", "提及專家/高層(1/0)", "媒體/機構來源", "標題", "檢索來源", "連結", "抓取時間"])
+        writer.writerow(["發布時間", "資料類別", "提及專家(1/0)", "來源", "標題", "檢索來源", "連結", "抓取時間"])
         writer.writerows(rows)
     print(f"已更新匯出檔：{CSV_FILE}")
 
-# ================= 匯出互動式網頁 index.html =================
+# ================= 匯出可點分類超連結 + 搜尋 + 一鍵匯出 CSV 網頁 =================
 def export_to_html():
     conn = sqlite3.connect(DB_FILE)
     cursor = conn.cursor()
     cursor.execute("""
-        SELECT published, source_category, has_expert_mention, source, title, link, fetched_at
-        FROM intel_items ORDER BY id DESC LIMIT 300
+        SELECT published, source_category, has_expert_mention, source, title, link
+        FROM intel_items ORDER BY id DESC LIMIT 500
     """)
     rows = cursor.fetchall()
     conn.close()
 
-    cards_html = []
-    for published, cat, expert, source, title, link, fetched_at in rows:
-        safe_title = html.escape(title or "")
-        safe_source = html.escape(source or "")
-        safe_pub = html.escape(published or "")
-        safe_link = html.escape(link or "#")
-        safe_cat = cat or "UNCLASSIFIED"
-        expert_badge = '<span class="badge expert">專家/高層</span>' if expert else ""
-        cat_badges = "".join(f'<span class="badge cat">{html.escape(c)}</span>' for c in safe_cat.split(",") if c)
+    total_count = len(rows)
+    qualified_count = 0
+    cat_counts = {}
+    tbody_rows = []
 
-        cards_html.append(f"""
-        <div class="card" data-cat="{html.escape(safe_cat)}" data-expert="{expert}">
-          <div class="meta">
-            <span>{safe_source}</span>
-            <span>{safe_pub}</span>
-          </div>
-          <h3><a href="{safe_link}" target="_blank" rel="noopener">{safe_title}</a></h3>
-          <div class="tags">{cat_badges}{expert_badge}</div>
-        </div>
+    for published, cat_str, expert, source, title, link in rows:
+        primary_cat = (cat_str or "6_其他未分類").split(",")[0]
+        cat_counts[primary_cat] = cat_counts.get(primary_cat, 0) + 1
+
+        score, is_qualified, dims_str = evaluate_item(title or "", source or "", cat_str or "", expert or 0)
+        if is_qualified:
+            qualified_count += 1
+            review_html = f'<span class="ok">✅ 符合需求({score}分)</span>'
+        else:
+            review_html = f'<span class="pending">⚠️ 待覆核({score}分)</span>'
+
+        safe_cat = html.escape(primary_cat)
+        safe_title = html.escape(title or "")
+        safe_source = html.escape(source or "—")
+        safe_dims = html.escape(dims_str)
+        safe_pub = html.escape(published or "—")
+        safe_link = html.escape(link or "#")
+
+        tbody_rows.append(f"""
+        <tr data-qualified="{'1' if is_qualified else '0'}" data-cat="{safe_cat}">
+          <td class="col-cat"><a href="#cat-{safe_cat}" class="cat-link" onclick="selectCategory('{safe_cat}'); return false;"><strong>{safe_cat}</strong></a></td>
+          <td class="col-review">{review_html}</td>
+          <td class="col-title">{safe_title}</td>
+          <td class="col-source">{safe_source}</td>
+          <td class="col-dims">{safe_dims}</td>
+          <td class="col-date">{safe_pub}</td>
+          <td class="col-link"><a href="{safe_link}" target="_blank" rel="noopener">點此驗證 🔗</a></td>
+        </tr>
         """)
 
-    updated_time = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+    dist_links = [
+        f'<a href="#ALL" class="dist-link active" data-cat="ALL" onclick="selectCategory(\'ALL\'); return false;">全部 ({total_count})</a>'
+    ]
+    for k, v in sorted(cat_counts.items()):
+        safe_k = html.escape(k)
+        dist_links.append(
+            f'<a href="#cat-{safe_k}" class="dist-link" data-cat="{safe_k}" onclick="selectCategory(\'{safe_k}\'); return false;">{safe_k}：{v}</a>'
+        )
+    dist_html = " ｜ ".join(dist_links)
+    updated_time = datetime.now(TW_TZ).strftime("%Y-%m-%d %H:%M:%S")
+
     page_html = f"""<!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>中美 AI 晶片貿易情資看板</title>
+  <title>中美 AI 晶片貿易：自動搜爬驗證清單</title>
   <style>
-    body {{ font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #f4f6f8; color: #1f2937; max-width: 960px; margin: 0 auto; padding: 20px; }}
-    h1 {{ margin-bottom: 6px; }}
-    .sub {{ color: #6b7280; font-size: 14px; margin-bottom: 20px; }}
-    .filters {{ display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }}
-    .filters button {{ border: 1px solid #d1d5db; background: #fff; padding: 6px 12px; border-radius: 6px; cursor: pointer; font-size: 13px; }}
-    .filters button.active {{ background: #2563eb; color: #fff; border-color: #2563eb; }}
-    #search {{ width: 100%; padding: 10px 12px; border: 1px solid #d1d5db; border-radius: 8px; margin-bottom: 20px; font-size: 14px; box-sizing: border-box; }}
-    .card {{ background: #fff; border-radius: 10px; padding: 16px; margin-bottom: 12px; box-shadow: 0 1px 3px rgba(0,0,0,0.08); }}
-    .meta {{ display: flex; justify-content: space-between; font-size: 12px; color: #6b7280; margin-bottom: 6px; }}
-    .card h3 {{ margin: 0 0 10px; font-size: 16px; line-height: 1.4; }}
-    .card a {{ color: #111827; text-decoration: none; }}
-    .card a:hover {{ color: #2563eb; text-decoration: underline; }}
-    .tags {{ display: flex; flex-wrap: wrap; gap: 6px; }}
-    .badge {{ font-size: 11px; padding: 2px 8px; border-radius: 999px; background: #e5e7eb; color: #374151; }}
-    .badge.cat {{ background: #dbeafe; color: #1e40af; }}
-    .badge.expert {{ background: #fef3c7; color: #92400e; }}
+    * {{ box-sizing: border-box; }}
+    body {{ font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft JhengHei", sans-serif; background: #ffffff; color: #1f2937; margin: 0; padding: 24px 28px; line-height: 1.5; }}
+    h1 {{ font-size: 24px; margin: 0 0 10px; color: #111827; }}
+    .meta-line {{ font-size: 13.5px; color: #4b5563; margin-bottom: 8px; }}
+    .dist-bar {{ line-height: 1.9; }}
+    .dist-link {{ color: #2563eb; text-decoration: none; font-weight: 500; padding: 2px 6px; border-radius: 4px; }}
+    .dist-link:hover {{ background: #eff6ff; text-decoration: underline; }}
+    .dist-link.active {{ background: #1e293b; color: #ffffff; text-decoration: none; font-weight: 600; }}
+    .controls {{ display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 16px 0 12px; }}
+    .controls input {{ flex: 1; min-width: 240px; padding: 8px 12px; border: 1px solid #d1d5db; border-radius: 6px; font-size: 13.5px; }}
+    .controls button {{ padding: 7px 14px; border: 1px solid #d1d5db; background: #f9fafb; border-radius: 6px; cursor: pointer; font-size: 13px; color: #1f2937; }}
+    .controls button.active {{ background: #1e293b; color: #fff; border-color: #1e293b; }}
+    .controls button.export-btn {{ background: #15803d; color: #ffffff; border-color: #15803d; font-weight: 600; }}
+    .controls button.export-btn:hover {{ background: #166534; }}
+    .status-bar {{ font-size: 13px; color: #374151; margin-bottom: 10px; }}
+    .table-wrap {{ overflow-x: auto; border: 1px solid #e5e7eb; border-radius: 6px; }}
+    table {{ width: 100%; border-collapse: collapse; font-size: 13.5px; }}
+    thead th {{ background: #1e293b; color: #ffffff; text-align: left; padding: 12px 10px; font-weight: 600; border-right: 1px solid #334155; white-space: nowrap; }}
+    thead th:last-child {{ border-right: none; }}
+    tbody td {{ padding: 12px 10px; border-bottom: 1px solid #e5e7eb; border-right: 1px solid #e5e7eb; vertical-align: top; }}
+    tbody td:last-child {{ border-right: none; }}
+    tbody tr:hover {{ background: #f8fafc; }}
+    .col-cat {{ width: 155px; }}
+    .cat-link {{ color: #1d4ed8; text-decoration: none; }}
+    .cat-link:hover {{ text-decoration: underline; }}
+    .col-review {{ width: 115px; }}
+    .col-title {{ min-width: 240px; }}
+    .col-source {{ width: 150px; }}
+    .col-dims {{ width: 190px; color: #374151; }}
+    .col-date {{ width: 150px; color: #4b5563; font-size: 12.5px; }}
+    .col-link {{ width: 95px; white-space: nowrap; }}
+    .ok {{ color: #166534; font-weight: 600; }}
+    .pending {{ color: #9a3412; font-weight: 500; }}
+    a {{ color: #2563eb; text-decoration: none; font-weight: 600; }}
+    a:hover {{ text-decoration: underline; }}
   </style>
 </head>
 <body>
-  <h1>中美 AI 晶片貿易情資看板</h1>
-  <div class="sub">最後更新時間：{updated_time}（每 4 小時自動更新）｜共顯示 {len(rows)} 筆最新資料</div>
+  <h1>中美 AI 晶片貿易：自動搜爬驗證清單（含 BIS 官方公報與研究報告）</h1>
+  <div class="meta-line">最後更新：{updated_time} (台灣時間) ｜ 累計資料：{total_count} 筆 ｜ 符合需求：{qualified_count} 筆</div>
+  <div class="meta-line dist-bar">各類分布（點擊分類只看該區塊）：{dist_html}</div>
 
-  <div class="filters">
-    <button class="active" onclick="filterCards('ALL', this)">全部</button>
-    <button onclick="filterCards('DIRECT_API', this)">官方一手公報 (API)</button>
-    <button onclick="filterCards('GOV_REPORT', this)">政府報告</button>
-    <button onclick="filterCards('INSTITUTION_REPORT', this)">機構研究</button>
-    <button onclick="filterCards('OFFICIAL_MEDIA', this)">官方文宣</button>
-    <button onclick="filterCards('INTL_MEDIA', this)">國際媒體</button>
-    <button onclick="filterCards('TW_MEDIA', this)">台灣媒體</button>
-    <button onclick="filterCards('EXPERT', this)">專家/高層</button>
+  <div class="controls">
+    <input type="text" id="search" placeholder="搜尋標題、來源或命中維度（例如：BIS、TrendForce、S.6088、台積電）..." oninput="applyFilter()">
+    <button class="active" id="btn-all" onclick="setMode('ALL', this)">顯示全部</button>
+    <button id="btn-qual" onclick="setMode('QUALIFIED', this)">只看符合需求（≥60分）</button>
+    <button class="export-btn" onclick="exportVisibleToCSV()">📥 一鍵匯出 CSV（Excel）</button>
   </div>
 
-  <input type="text" id="search" placeholder="輸入關鍵字即時搜尋（例如：BIS、TrendForce、S.6088、台積電）..." oninput="applyFilters()">
+  <div class="status-bar" id="status-bar">目前檢視：<strong>全部資料</strong>（共 {total_count} 筆）</div>
 
-  <div id="list">{''.join(cards_html)}</div>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>資料類別</th>
+          <th>需求審查</th>
+          <th>標題</th>
+          <th>來源</th>
+          <th>命中維度</th>
+          <th>發布時間</th>
+          <th>人工驗證</th>
+        </tr>
+      </thead>
+      <tbody id="tbody">
+        {''.join(tbody_rows)}
+      </tbody>
+    </table>
+  </div>
 
   <script>
+    let mode = 'ALL';
     let currentCat = 'ALL';
-    function filterCards(cat, btn) {{
-      currentCat = cat;
-      document.querySelectorAll('.filters button').forEach(b => b.classList.remove('active'));
+
+    function setMode(newMode, btn) {{
+      mode = newMode;
+      document.querySelectorAll('#btn-all, #btn-qual').forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
-      applyFilters();
+      applyFilter();
     }}
-    function applyFilters() {{
-      const q = document.getElementById('search').value.toLowerCase();
-      document.querySelectorAll('.card').forEach(card => {{
-        const cat = card.getAttribute('data-cat');
-        const expert = card.getAttribute('data-expert');
-        const text = card.innerText.toLowerCase();
-        const matchCat = (currentCat === 'ALL') || (currentCat === 'EXPERT' && expert === '1') || cat.includes(currentCat);
-        const matchQuery = !q || text.includes(q);
-        card.style.display = (matchCat && matchQuery) ? '' : 'none';
+
+    function selectCategory(cat) {{
+      currentCat = cat;
+      document.querySelectorAll('.dist-link').forEach(link => {{
+        link.classList.toggle('active', link.getAttribute('data-cat') === cat);
       }});
+      applyFilter();
+      document.querySelector('.table-wrap').scrollIntoView({{ behavior: 'smooth', block: 'start' }});
+    }}
+
+    function applyFilter() {{
+      const q = document.getElementById('search').value.toLowerCase();
+      let visibleCount = 0;
+
+      document.querySelectorAll('#tbody tr').forEach(tr => {{
+        const qual = tr.getAttribute('data-qualified');
+        const cat = tr.getAttribute('data-cat');
+        const text = tr.innerText.toLowerCase();
+
+        const matchMode = (mode === 'ALL') || (mode === 'QUALIFIED' && qual === '1');
+        const matchCat = (currentCat === 'ALL') || (cat === currentCat);
+        const matchText = !q || text.includes(q);
+
+        const show = matchMode && matchCat && matchText;
+        tr.style.display = show ? '' : 'none';
+        if (show) visibleCount++;
+      }});
+
+      const catLabel = (currentCat === 'ALL') ? '全部資料' : currentCat;
+      const modeLabel = (mode === 'QUALIFIED') ? '（僅符合需求 ≥60分）' : '';
+      const qLabel = q ? `｜搜尋：「${{q}}」` : '';
+      document.getElementById('status-bar').innerHTML =
+        `目前檢視：<strong>${{catLabel}}</strong> ${{modeLabel}}${{qLabel}}（顯示 ${{visibleCount}} 筆）`;
+    }}
+
+    function csvEscape(str) {{
+      const s = (str || '').replace(/\\r?\\n/g, ' ').replace(/"/g, '""');
+      return `"${{s}}"`;
+    }}
+
+    function exportVisibleToCSV() {{
+      const rows = [["資料類別", "需求審查", "標題", "來源", "命中維度", "發布時間", "原始連結"]];
+      let count = 0;
+
+      document.querySelectorAll('#tbody tr').forEach(tr => {{
+        if (tr.style.display === 'none') return;
+        const tds = tr.querySelectorAll('td');
+        const linkEl = tds[6].querySelector('a');
+        rows.push([
+          tds[0].innerText.trim(),
+          tds[1].innerText.trim(),
+          tds[2].innerText.trim(),
+          tds[3].innerText.trim(),
+          tds[4].innerText.trim(),
+          tds[5].innerText.trim(),
+          linkEl ? linkEl.href : ''
+        ]);
+        count++;
+      }});
+
+      if (count === 0) {{
+        alert('目前畫面沒有可匯出的資料，請先調整搜尋或分類條件。');
+        return;
+      }}
+
+      const csvContent = '\\uFEFF' + rows.map(r => r.map(csvEscape).join(',')).join('\\r\\n');
+      const blob = new Blob([csvContent], {{ type: 'text/csv;charset=utf-8;' }});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      const dateStr = new Date().toISOString().slice(0, 10);
+      const catTag = (currentCat === 'ALL') ? '全部' : currentCat;
+      a.href = url;
+      a.download = `AI晶片貿易情資_${{catTag}}_${{dateStr}}.csv`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
     }}
   </script>
 </body>
@@ -309,7 +464,7 @@ def export_to_html():
 
     with open(HTML_FILE, "w", encoding="utf-8") as f:
         f.write(page_html)
-    print(f"已更新互動式網頁：{HTML_FILE}")
+    print(f"已更新驗證清單網頁：{HTML_FILE}")
 
 # ================= 主任務（GitHub Actions 單次執行） =================
 def run_all_jobs():
