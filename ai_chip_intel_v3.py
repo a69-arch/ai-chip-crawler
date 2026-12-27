@@ -14,13 +14,19 @@ HTML_FILE = "index.html"
 REQUEST_TIMEOUT = 15
 TW_TZ = timezone(timedelta(hours=8))
 
-# 1. 中英文雙軌搜尋關鍵字（Google News RSS）
+# 1. 中英文雙軌搜尋關鍵字（Google News RSS）—— 雙主題擴充
 KEYWORDS = [
-    {"q": "中美 AI 晶片 管制", "lang": "zh-TW", "gl": "TW", "ceid": "TW:zh-Hant"},
-    {"q": "S.6088 Export Controls Modernization Act", "lang": "en-US", "gl": "US", "ceid": "US:en"},
-    {"q": "TrendForce AI server export control", "lang": "en-US", "gl": "US", "ceid": "US:en"},
-    {"q": "中國 商務部 外交部 晶片 管制", "lang": "zh-TW", "gl": "TW", "ceid": "TW:zh-Hant"},
-    {"q": "BIS AI chip remote access rule", "lang": "en-US", "gl": "US", "ceid": "US:en"},
+    # --- 主題 A：中美 AI 晶片貿易 ---
+    {"q": "中美 AI 晶片 管制", "lang": "zh-TW", "gl": "TW", "ceid": "TW:zh-Hant", "topic": "中美 AI 晶片貿易"},
+    {"q": "S.6088 Export Controls Modernization Act", "lang": "en-US", "gl": "US", "ceid": "US:en", "topic": "中美 AI 晶片貿易"},
+    {"q": "TrendForce AI server export control", "lang": "en-US", "gl": "US", "ceid": "US:en", "topic": "中美 AI 晶片貿易"},
+    {"q": "中國 商務部 外交部 晶片 管制", "lang": "zh-TW", "gl": "TW", "ceid": "TW:zh-Hant", "topic": "中美 AI 晶片貿易"},
+    {"q": "BIS AI chip remote access rule", "lang": "en-US", "gl": "US", "ceid": "US:en", "topic": "中美 AI 晶片貿易"},
+    # --- 主題 B：AI 伺服器與光通訊財經 ---
+    {"q": "AI伺服器 光通訊 CPO 股市", "lang": "zh-TW", "gl": "TW", "ceid": "TW:zh-Hant", "topic": "AI 伺服器與光通訊"},
+    {"q": "矽光子 商業應用 財經", "lang": "zh-TW", "gl": "TW", "ceid": "TW:zh-Hant", "topic": "AI 伺服器與光通訊"},
+    {"q": "AI server optical transceiver market", "lang": "en-US", "gl": "US", "ceid": "US:en", "topic": "AI 伺服器與光通訊"},
+    {"q": "CPO co-packaged optics AI server", "lang": "en-US", "gl": "US", "ceid": "US:en", "topic": "AI 伺服器與光通訊"},
 ]
 
 # 2. 資料類別分類規則（編號對應分布統計）
@@ -43,7 +49,7 @@ CATEGORY_RULES = {
     ],
     "5_台灣本土財經媒體": [
         "經濟日報", "聯合新聞網", "工商時報", "自由財經", "自由時報",
-        "中央社", "鉅亨網", "科技新報", "風傳媒", "北美智權報", "永豐金"
+        "中央社", "鉅亨網", "科技新報", "風傳媒", "北美智權報", "永豐金", "財訊", "今周刊"
     ],
 }
 
@@ -52,10 +58,17 @@ DIMENSION_RULES = {
     "科技前沿競爭力": ["AI 代理", "實體 AI", "算力", "光刻機", "HBM", "先進製程", "先進封裝", "GPU", "semiconductor", "advanced computing", "model"],
     "晶片管制與地緣政治": ["管制", "BIS", "S.6088", "MATCH", "稀土", "走私", "遠端算力", "休戰", "制裁", "export control", "remote access", "tariff"],
     "台廠供應鏈成本價格": ["台積電", "台廠", "供應鏈", "庫存", "記憶體", "代工", "伺服器", "出貨", "成本", "資本支出", "TrendForce", "AI server"],
+    "AI伺服器與光通訊財經": ["光通訊", "矽光子", "CPO", "co-packaged optics", "optical transceiver", "800G", "1.6T", "交換器", "光收發", "聯亞", "華星光", "波若威", "上詮", "光聖", "股市", "財報", "營收"],
     "具名專家與高層": ["劉佩真", "黃紹庭", "Alex Capri", "James Chai", "ISEAS", "盧特尼克", "Howard Lutnick", "貝森特", "Scott Bessent"],
 }
 
 EXPERT_TERMS = DIMENSION_RULES["具名專家與高層"]
+
+# 用於判斷舊資料與新資料屬於哪個主軸（雙主題自動分類）
+OPTICAL_TOPIC_TERMS = [
+    "光通訊", "矽光子", "cpo", "co-packaged optics", "optical transceiver",
+    "800g", "1.6t", "交換器", "光收發", "聯亞", "華星光", "波若威", "上詮", "光聖"
+]
 
 # ================= 資料庫初始化 =================
 def init_db():
@@ -93,7 +106,7 @@ def insert_item(cursor, title, source, published, link, query_used, category_str
         print(f"資料庫寫入錯誤: {e}")
         return False
 
-# ================= 分類、維度與自動審查計分 =================
+# ================= 分類、雙主題判斷與自動審查計分 =================
 def classify_article(title: str, source: str, summary: str):
     combined = f"{title} {source} {summary}".lower()
     matched_categories = [
@@ -103,6 +116,13 @@ def classify_article(title: str, source: str, summary: str):
     has_expert = 1 if any(e.lower() in combined for e in EXPERT_TERMS) else 0
     category_str = ",".join(matched_categories) if matched_categories else "6_其他未分類"
     return category_str, has_expert
+
+def detect_topic(title: str, query_used: str) -> str:
+    """自動判斷文章屬於「中美 AI 晶片貿易」還是「AI 伺服器與光通訊」"""
+    combined = f"{title} {query_used}".lower()
+    if any(term in combined for term in OPTICAL_TOPIC_TERMS):
+        return "AI 伺服器與光通訊"
+    return "中美 AI 晶片貿易"
 
 def evaluate_item(title: str, source: str, category_str: str, has_expert: int):
     """計算需求審查分數（0-100）與命中維度（已相容舊版英文標籤）"""
@@ -200,7 +220,7 @@ def fetch_gov_direct_api():
 
 # ================= Google News RSS 模組 =================
 def fetch_rss_news():
-    print(f"[{datetime.now(TW_TZ).strftime('%Y-%m-%d %H:%M:%S')}] 執行 Google News RSS 模組...")
+    print(f"[{datetime.now(TW_TZ).strftime('%Y-%m-%d %H:%M:%S')}] 執行 Google News RSS 雙主題模組...")
     conn = sqlite3.connect(DB_FILE)
     cursor = conn.cursor()
     new_count = 0
@@ -231,7 +251,7 @@ def fetch_rss_news():
 
     conn.commit()
     conn.close()
-    print(f"RSS 模組完成！新增 {new_count} 筆分類情資。")
+    print(f"RSS 雙主題模組完成！新增 {new_count} 筆分類情資。")
     return new_count
 
 # ================= 匯出 CSV =================
@@ -247,17 +267,19 @@ def export_to_csv():
 
     with open(CSV_FILE, mode="w", newline="", encoding="utf-8-sig") as f:
         writer = csv.writer(f)
-        writer.writerow(["發布時間", "資料類別", "提及專家(1/0)", "來源", "標題", "檢索來源", "連結", "抓取時間"])
-        writer.writerows(rows)
+        writer.writerow(["主題主軸", "發布時間", "資料類別", "提及專家(1/0)", "來源", "標題", "檢索來源", "連結", "抓取時間"])
+        for published, source_category, has_expert, source, title, query_used, link, fetched_at in rows:
+            topic = detect_topic(title or "", query_used or "")
+            writer.writerow([topic, published, source_category, has_expert, source, title, query_used, link, fetched_at])
     print(f"已更新匯出檔：{CSV_FILE}")
 
-# ================= 匯出可點分類 + 搜尋 + 排序 + 一鍵匯出 CSV 網頁 =================
+# ================= 匯出雙主題 + 可點分類 + 搜尋 + 排序 + 一鍵匯出 CSV 網頁 =================
 def export_to_html():
     conn = sqlite3.connect(DB_FILE)
     cursor = conn.cursor()
     cursor.execute("""
-        SELECT published, source_category, has_expert_mention, source, title, link
-        FROM intel_items ORDER BY id DESC LIMIT 500
+        SELECT published, source_category, has_expert_mention, source, title, query_used, link
+        FROM intel_items ORDER BY id DESC LIMIT 600
     """)
     rows = cursor.fetchall()
     conn.close()
@@ -265,11 +287,16 @@ def export_to_html():
     total_count = len(rows)
     qualified_count = 0
     cat_counts = {}
+    topic_counts = {"中美 AI 晶片貿易": 0, "AI 伺服器與光通訊": 0}
     tbody_rows = []
 
-    for published, cat_str, expert, source, title, link in rows:
+    for published, cat_str, expert, source, title, query_used, link in rows:
         primary_cat = (cat_str or "6_其他未分類").split(",")[0]
         cat_counts[primary_cat] = cat_counts.get(primary_cat, 0) + 1
+
+        topic = detect_topic(title or "", query_used or "")
+        topic_counts[topic] = topic_counts.get(topic, 0) + 1
+        topic_class = "topic-optical" if topic == "AI 伺服器與光通訊" else "topic-chip"
 
         score, is_qualified, dims_str = evaluate_item(title or "", source or "", cat_str or "", expert or 0)
         ts = parse_timestamp(published or "")
@@ -280,6 +307,7 @@ def export_to_html():
         else:
             review_html = f'<span class="pending">⚠️ 待覆核({score}分)</span>'
 
+        safe_topic = html.escape(topic)
         safe_cat = html.escape(primary_cat)
         safe_title = html.escape(title or "")
         safe_source = html.escape(source or "—")
@@ -288,7 +316,8 @@ def export_to_html():
         safe_link = html.escape(link or "#")
 
         tbody_rows.append(f"""
-        <tr data-qualified="{'1' if is_qualified else '0'}" data-cat="{safe_cat}" data-score="{score}" data-ts="{ts}">
+        <tr data-topic="{safe_topic}" data-qualified="{'1' if is_qualified else '0'}" data-cat="{safe_cat}" data-score="{score}" data-ts="{ts}">
+          <td class="col-topic"><span class="topic-badge {topic_class}">{safe_topic}</span></td>
           <td class="col-cat"><a href="#cat-{safe_cat}" class="cat-link" onclick="selectCategory('{safe_cat}'); return false;"><strong>{safe_cat}</strong></a></td>
           <td class="col-review">{review_html}</td>
           <td class="col-title">{safe_title}</td>
@@ -315,17 +344,23 @@ def export_to_html():
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>中美 AI 晶片貿易：自動搜爬驗證清單</title>
+  <title>AI 晶片貿易與光通訊財經：雙主題自動搜爬驗證清單</title>
   <style>
     * {{ box-sizing: border-box; }}
     body {{ font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft JhengHei", sans-serif; background: #ffffff; color: #1f2937; margin: 0; padding: 24px 28px; line-height: 1.5; }}
     h1 {{ font-size: 24px; margin: 0 0 10px; color: #111827; }}
     .meta-line {{ font-size: 13.5px; color: #4b5563; margin-bottom: 8px; }}
+    .topic-bar {{ display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }}
+    .topic-btn {{ padding: 8px 16px; border: 1px solid #cbd5e1; background: #f8fafc; border-radius: 999px; cursor: pointer; font-size: 13.5px; font-weight: 600; color: #1e293b; }}
+    .topic-btn.active {{ background: #0f172a; color: #ffffff; border-color: #0f172a; }}
+    .topic-badge {{ display: inline-block; padding: 3px 8px; border-radius: 6px; font-size: 12px; font-weight: 600; white-space: nowrap; }}
+    .topic-chip {{ background: #dbeafe; color: #1e40af; }}
+    .topic-optical {{ background: #ccfbf1; color: #0f766e; }}
     .dist-bar {{ line-height: 1.9; }}
     .dist-link {{ color: #2563eb; text-decoration: none; font-weight: 500; padding: 2px 6px; border-radius: 4px; }}
     .dist-link:hover {{ background: #eff6ff; text-decoration: underline; }}
     .dist-link.active {{ background: #1e293b; color: #ffffff; text-decoration: none; font-weight: 600; }}
-    .controls {{ display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 16px 0 12px; }}
+    .controls {{ display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 14px 0 12px; }}
     .controls input {{ flex: 1; min-width: 220px; padding: 8px 12px; border: 1px solid #d1d5db; border-radius: 6px; font-size: 13.5px; }}
     .controls select {{ padding: 7px 10px; border: 1px solid #d1d5db; border-radius: 6px; font-size: 13px; background: #ffffff; color: #1f2937; cursor: pointer; }}
     .controls button {{ padding: 7px 14px; border: 1px solid #d1d5db; background: #f9fafb; border-radius: 6px; cursor: pointer; font-size: 13px; color: #1f2937; }}
@@ -340,14 +375,15 @@ def export_to_html():
     tbody td {{ padding: 12px 10px; border-bottom: 1px solid #e5e7eb; border-right: 1px solid #e5e7eb; vertical-align: top; }}
     tbody td:last-child {{ border-right: none; }}
     tbody tr:hover {{ background: #f8fafc; }}
-    .col-cat {{ width: 155px; }}
+    .col-topic {{ width: 145px; }}
+    .col-cat {{ width: 150px; }}
     .cat-link {{ color: #1d4ed8; text-decoration: none; }}
     .cat-link:hover {{ text-decoration: underline; }}
     .col-review {{ width: 115px; }}
     .col-title {{ min-width: 240px; }}
-    .col-source {{ width: 150px; }}
+    .col-source {{ width: 140px; }}
     .col-dims {{ width: 190px; color: #374151; }}
-    .col-date {{ width: 150px; color: #4b5563; font-size: 12.5px; }}
+    .col-date {{ width: 145px; color: #4b5563; font-size: 12.5px; }}
     .col-link {{ width: 95px; white-space: nowrap; }}
     .ok {{ color: #166534; font-weight: 600; }}
     .pending {{ color: #9a3412; font-weight: 500; }}
@@ -356,12 +392,19 @@ def export_to_html():
   </style>
 </head>
 <body>
-  <h1>中美 AI 晶片貿易：自動搜爬驗證清單（含 BIS 官方公報與研究報告）</h1>
+  <h1>AI 晶片貿易與光通訊財經：雙主題自動搜爬驗證清單</h1>
   <div class="meta-line">最後更新：{updated_time} (台灣時間) ｜ 累計資料：{total_count} 筆 ｜ 符合需求：{qualified_count} 筆</div>
+
+  <div class="topic-bar">
+    <button class="topic-btn active" onclick="setTopic('ALL', this)">全部主題 ({total_count})</button>
+    <button class="topic-btn" onclick="setTopic('中美 AI 晶片貿易', this)">中美 AI 晶片貿易 ({topic_counts.get('中美 AI 晶片貿易', 0)})</button>
+    <button class="topic-btn" onclick="setTopic('AI 伺服器與光通訊', this)">AI 伺服器與光通訊 ({topic_counts.get('AI 伺服器與光通訊', 0)})</button>
+  </div>
+
   <div class="meta-line dist-bar">各類分布（點擊分類只看該區塊）：{dist_html}</div>
 
   <div class="controls">
-    <input type="text" id="search" placeholder="搜尋標題、來源或命中維度（例如：BIS、TrendForce、S.6088、台積電）..." oninput="applyFilter()">
+    <input type="text" id="search" placeholder="搜尋標題、來源或命中維度（例如：BIS、CPO、矽光子、台積電）..." oninput="applyFilter()">
     <select id="sort-select" onchange="applySort()" aria-label="排序方式">
       <option value="TIME">🕒 按時間排序（最新優先）</option>
       <option value="SCORE">⭐ 按關聯度排序（分數高優先）</option>
@@ -371,12 +414,13 @@ def export_to_html():
     <button class="export-btn" onclick="exportVisibleToCSV()">📥 一鍵匯出 CSV（Excel）</button>
   </div>
 
-  <div class="status-bar" id="status-bar">目前檢視：<strong>全部資料</strong>｜排序：按時間排序（共 {total_count} 筆）</div>
+  <div class="status-bar" id="status-bar">目前檢視：<strong>全部主題 / 全部資料</strong>｜排序：按時間排序（共 {total_count} 筆）</div>
 
   <div class="table-wrap">
     <table>
       <thead>
         <tr>
+          <th>主題主軸</th>
           <th>資料類別</th>
           <th>需求審查</th>
           <th>標題</th>
@@ -395,136 +439,15 @@ def export_to_html():
   <script>
     let mode = 'ALL';
     let currentCat = 'ALL';
+    let currentTopic = 'ALL';
 
-    function setMode(newMode, btn) {{
-      mode = newMode;
-      document.querySelectorAll('#btn-all, #btn-qual').forEach(b => b.classList.remove('active'));
+    function setTopic(newTopic, btn) {{
+      currentTopic = newTopic;
+      document.querySelectorAll('.topic-btn').forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
       applyFilter();
     }}
 
-    function selectCategory(cat) {{
-      currentCat = cat;
-      document.querySelectorAll('.dist-link').forEach(link => {{
-        link.classList.toggle('active', link.getAttribute('data-cat') === cat);
-      }});
-      applyFilter();
-      document.querySelector('.table-wrap').scrollIntoView({{ behavior: 'smooth', block: 'start' }});
-    }}
-
-    function applySort() {{
-      const sortBy = document.getElementById('sort-select').value;
-      const tbody = document.getElementById('tbody');
-      const rows = Array.from(tbody.querySelectorAll('tr'));
-
-      rows.sort((a, b) => {{
-        const tsA = parseInt(a.getAttribute('data-ts') || '0', 10);
-        const tsB = parseInt(b.getAttribute('data-ts') || '0', 10);
-        const scoreA = parseInt(a.getAttribute('data-score') || '0', 10);
-        const scoreB = parseInt(b.getAttribute('data-score') || '0', 10);
-
-        if (sortBy === 'SCORE') {{
-          if (scoreB !== scoreA) return scoreB - scoreA;
-          return tsB - tsA;
-        }} else {{
-          if (tsB !== tsA) return tsB - tsA;
-          return scoreB - scoreA;
-        }}
-      }});
-
-      rows.forEach(tr => tbody.appendChild(tr));
-      applyFilter();
-    }}
-
-    function applyFilter() {{
-      const q = document.getElementById('search').value.toLowerCase();
-      const sortBy = document.getElementById('sort-select').value;
-      let visibleCount = 0;
-
-      document.querySelectorAll('#tbody tr').forEach(tr => {{
-        const qual = tr.getAttribute('data-qualified');
-        const cat = tr.getAttribute('data-cat');
-        const text = tr.innerText.toLowerCase();
-
-        const matchMode = (mode === 'ALL') || (mode === 'QUALIFIED' && qual === '1');
-        const matchCat = (currentCat === 'ALL') || (cat === currentCat);
-        const matchText = !q || text.includes(q);
-
-        const show = matchMode && matchCat && matchText;
-        tr.style.display = show ? '' : 'none';
-        if (show) visibleCount++;
-      }});
-
-      const catLabel = (currentCat === 'ALL') ? '全部資料' : currentCat;
-      const sortLabel = (sortBy === 'SCORE') ? '按關聯度排序' : '按時間排序';
-      const modeLabel = (mode === 'QUALIFIED') ? '（僅符合需求 ≥60分）' : '';
-      const qLabel = q ? `｜搜尋：「${{q}}」` : '';
-      document.getElementById('status-bar').innerHTML =
-        `目前檢視：<strong>${{catLabel}}</strong>｜排序：${{sortLabel}} ${{modeLabel}}${{qLabel}}（顯示 ${{visibleCount}} 筆）`;
-    }}
-
-    function csvEscape(str) {{
-      const s = (str || '').replace(/\\r?\\n/g, ' ').replace(/"/g, '""');
-      return `"${{s}}"`;
-    }}
-
-    function exportVisibleToCSV() {{
-      const rows = [["資料類別", "需求審查", "標題", "來源", "命中維度", "發布時間", "原始連結"]];
-      let count = 0;
-
-      document.querySelectorAll('#tbody tr').forEach(tr => {{
-        if (tr.style.display === 'none') return;
-        const tds = tr.querySelectorAll('td');
-        const linkEl = tds[6].querySelector('a');
-        rows.push([
-          tds[0].innerText.trim(),
-          tds[1].innerText.trim(),
-          tds[2].innerText.trim(),
-          tds[3].innerText.trim(),
-          tds[4].innerText.trim(),
-          tds[5].innerText.trim(),
-          linkEl ? linkEl.href : ''
-        ]);
-        count++;
-      }});
-
-      if (count === 0) {{
-        alert('目前畫面沒有可匯出的資料，請先調整搜尋或分類條件。');
-        return;
-      }}
-
-      const csvContent = '\\uFEFF' + rows.map(r => r.map(csvEscape).join(',')).join('\\r\\n');
-      const blob = new Blob([csvContent], {{ type: 'text/csv;charset=utf-8;' }});
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      const dateStr = new Date().toISOString().slice(0, 10);
-      const catTag = (currentCat === 'ALL') ? '全部' : currentCat;
-      const sortTag = (document.getElementById('sort-select').value === 'SCORE') ? '關聯度' : '時間';
-      a.href = url;
-      a.download = `AI晶片貿易情資_${{catTag}}_${{sortTag}}_${{dateStr}}.csv`;
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      URL.revokeObjectURL(url);
-    }}
-
-    applySort();
-  </script>
-</body>
-</html>"""
-
-    with open(HTML_FILE, "w", encoding="utf-8") as f:
-        f.write(page_html)
-    print(f"已更新驗證清單網頁：{HTML_FILE}")
-
-# ================= 主任務（GitHub Actions 單次執行） =================
-def run_all_jobs():
-    gov_new = fetch_gov_direct_api()
-    rss_new = fetch_rss_news()
-    if (gov_new + rss_new) > 0:
-        export_to_csv()
-    export_to_html()
-
-if __name__ == "__main__":
-    init_db()
-    run_all_jobs()
+    function setMode(newMode, btn) {{
+      mode = newMode;
+      document.
