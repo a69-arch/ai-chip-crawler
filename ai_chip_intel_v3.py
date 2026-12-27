@@ -450,4 +450,138 @@ def export_to_html():
 
     function setMode(newMode, btn) {{
       mode = newMode;
-      document.
+      document.querySelectorAll('#btn-all, #btn-qual').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      applyFilter();
+    }}
+
+    function selectCategory(cat) {{
+      currentCat = cat;
+      document.querySelectorAll('.dist-link').forEach(link => {{
+        link.classList.toggle('active', link.getAttribute('data-cat') === cat);
+      }});
+      applyFilter();
+      document.querySelector('.table-wrap').scrollIntoView({{ behavior: 'smooth', block: 'start' }});
+    }}
+
+    function applySort() {{
+      const sortBy = document.getElementById('sort-select').value;
+      const tbody = document.getElementById('tbody');
+      const rows = Array.from(tbody.querySelectorAll('tr'));
+
+      rows.sort((a, b) => {{
+        const tsA = parseInt(a.getAttribute('data-ts') || '0', 10);
+        const tsB = parseInt(b.getAttribute('data-ts') || '0', 10);
+        const scoreA = parseInt(a.getAttribute('data-score') || '0', 10);
+        const scoreB = parseInt(b.getAttribute('data-score') || '0', 10);
+
+        if (sortBy === 'SCORE') {{
+          if (scoreB !== scoreA) return scoreB - scoreA;
+          return tsB - tsA;
+        }} else {{
+          if (tsB !== tsA) return tsB - tsA;
+          return scoreB - scoreA;
+        }}
+      }});
+
+      rows.forEach(tr => tbody.appendChild(tr));
+      applyFilter();
+    }}
+
+    function applyFilter() {{
+      const q = document.getElementById('search').value.toLowerCase();
+      const sortBy = document.getElementById('sort-select').value;
+      let visibleCount = 0;
+
+      document.querySelectorAll('#tbody tr').forEach(tr => {{
+        const topic = tr.getAttribute('data-topic');
+        const qual = tr.getAttribute('data-qualified');
+        const cat = tr.getAttribute('data-cat');
+        const text = tr.innerText.toLowerCase();
+
+        const matchTopic = (currentTopic === 'ALL') || (topic === currentTopic);
+        const matchMode = (mode === 'ALL') || (mode === 'QUALIFIED' && qual === '1');
+        const matchCat = (currentCat === 'ALL') || (cat === currentCat);
+        const matchText = !q || text.includes(q);
+
+        const show = matchTopic && matchMode && matchCat && matchText;
+        tr.style.display = show ? '' : 'none';
+        if (show) visibleCount++;
+      }});
+
+      const topicLabel = (currentTopic === 'ALL') ? '全部主題' : currentTopic;
+      const catLabel = (currentCat === 'ALL') ? '全部資料' : currentCat;
+      const sortLabel = (sortBy === 'SCORE') ? '按關聯度排序' : '按時間排序';
+      const modeLabel = (mode === 'QUALIFIED') ? '（僅符合需求 ≥60分）' : '';
+      const qLabel = q ? `｜搜尋：「${{q}}」` : '';
+      document.getElementById('status-bar').innerHTML =
+        `目前檢視：<strong>${{topicLabel}} / ${{catLabel}}</strong>｜排序：${{sortLabel}} ${{modeLabel}}${{qLabel}}（顯示 ${{visibleCount}} 筆）`;
+    }}
+
+    function csvEscape(str) {{
+      const s = (str || '').replace(/\\r?\\n/g, ' ').replace(/"/g, '""');
+      return `"${{s}}"`;
+    }}
+
+    function exportVisibleToCSV() {{
+      const rows = [["主題主軸", "資料類別", "需求審查", "標題", "來源", "命中維度", "發布時間", "原始連結"]];
+      let count = 0;
+
+      document.querySelectorAll('#tbody tr').forEach(tr => {{
+        if (tr.style.display === 'none') return;
+        const tds = tr.querySelectorAll('td');
+        const linkEl = tds[7].querySelector('a');
+        rows.push([
+          tds[0].innerText.trim(),
+          tds[1].innerText.trim(),
+          tds[2].innerText.trim(),
+          tds[3].innerText.trim(),
+          tds[4].innerText.trim(),
+          tds[5].innerText.trim(),
+          tds[6].innerText.trim(),
+          linkEl ? linkEl.href : ''
+        ]);
+        count++;
+      }});
+
+      if (count === 0) {{
+        alert('目前畫面沒有可匯出的資料，請先調整搜尋或分類條件。');
+        return;
+      }}
+
+      const csvContent = '\\uFEFF' + rows.map(r => r.map(csvEscape).join(',')).join('\\r\\n');
+      const blob = new Blob([csvContent], {{ type: 'text/csv;charset=utf-8;' }});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      const dateStr = new Date().toISOString().slice(0, 10);
+      const topicTag = (currentTopic === 'ALL') ? '雙主題' : currentTopic;
+      const catTag = (currentCat === 'ALL') ? '全部' : currentCat;
+      const sortTag = (document.getElementById('sort-select').value === 'SCORE') ? '關聯度' : '時間';
+      a.href = url;
+      a.download = `AI情報_${{topicTag}}_${{catTag}}_${{sortTag}}_${{dateStr}}.csv`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }}
+
+    applySort();
+  </script>
+</body>
+</html>"""
+
+    with open(HTML_FILE, "w", encoding="utf-8") as f:
+        f.write(page_html)
+    print(f"已更新驗證清單網頁：{HTML_FILE}")
+
+# ================= 主任務（GitHub Actions 單次執行） =================
+def run_all_jobs():
+    gov_new = fetch_gov_direct_api()
+    rss_new = fetch_rss_news()
+    if (gov_new + rss_new) > 0:
+        export_to_csv()
+    export_to_html()
+
+if __name__ == "__main__":
+    init_db()
+    run_all_jobs()
