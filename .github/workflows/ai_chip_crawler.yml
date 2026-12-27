@@ -7,7 +7,7 @@ on:
   workflow_dispatch: # 保留手動點按鈕測試的功能
 
 permissions:
-  contents: write # 允許 Action 把新抓到的 CSV/DB 推回 Repo
+  contents: write # 允許 Action 把新抓到的 CSV/DB/HTML 推回 Repo
 
 jobs:
   crawl:
@@ -32,6 +32,6 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add ai_chip_intel_v3.db ai_chip_intel_v3_export.csv
-          git diff --staged --quiet || git commit -m "chore(ai-chip): update intel data [skip ci]"
+          git add ai_chip_intel_v3.db ai_chip_intel_v3_export.csv index.html
+          git diff --staged --quiet || git commit -m "chore(ai-chip): update intel data and dashboard [skip ci]"
           git push
