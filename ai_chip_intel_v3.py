@@ -105,14 +105,17 @@ def classify_article(title: str, source: str, summary: str):
     return category_str, has_expert
 
 def evaluate_item(title: str, source: str, category_str: str, has_expert: int):
-    """計算需求審查分數（0-100）與命中維度"""
+    """計算需求審查分數（0-100）與命中維度（已相容舊版英文標籤）"""
     combined = f"{title} {source}".lower()
     hit_dims = []
     score = 0
 
-    if "0_官方一手公報(API)" in category_str:
+    if "0_官方一手公報(API)" in category_str or "DIRECT_API" in category_str:
         score += 50
-    elif any(k in category_str for k in ["1_政府研究與法規", "2_機構研究報告", "3_官方媒體與文宣", "4_國際主流媒體", "5_台灣本土財經媒體"]):
+    elif any(k in category_str for k in [
+        "1_政府研究與法規", "2_機構研究報告", "3_官方媒體與文宣", "4_國際主流媒體", "5_台灣本土財經媒體",
+        "GOV_REPORT", "INSTITUTION_REPORT", "OFFICIAL_MEDIA", "INTL_MEDIA", "TW_MEDIA"
+    ]):
         score += 40
     else:
         score += 10
@@ -136,10 +139,8 @@ def parse_timestamp(pub_str: str) -> int:
     if not pub_str:
         return 0
     try:
-        # 處理 ISO 格式（例如 Federal Register 的 2026-12-20）
         if len(pub_str) == 10 and pub_str[4] == "-" and pub_str[7] == "-":
             return int(datetime.strptime(pub_str, "%Y-%m-%d").replace(tzinfo=timezone.utc).timestamp())
-        # 處理 RSS RFC 2822 格式
         from email.utils import parsedate_to_datetime
         return int(parsedate_to_datetime(pub_str).timestamp())
     except Exception:
@@ -424,10 +425,10 @@ def export_to_html():
 
         if (sortBy === 'SCORE') {{
           if (scoreB !== scoreA) return scoreB - scoreA;
-          return tsB - tsA; // 同分時以較新時間優先
+          return tsB - tsA;
         }} else {{
           if (tsB !== tsA) return tsB - tsA;
-          return scoreB - scoreA; // 同時間時以高分優先
+          return scoreB - scoreA;
         }}
       }});
 
@@ -507,7 +508,6 @@ def export_to_html():
       URL.revokeObjectURL(url);
     }}
 
-    // 網頁載入時預設先按時間排序一次
     applySort();
   </script>
 </body>
