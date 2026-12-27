@@ -131,6 +131,20 @@ def evaluate_item(title: str, source: str, category_str: str, has_expert: int):
     is_qualified = score >= 60
     return score, is_qualified, dims_str
 
+def parse_timestamp(pub_str: str) -> int:
+    """將各類日期格式統一轉成 Unix Timestamp，供前端精準排序"""
+    if not pub_str:
+        return 0
+    try:
+        # 處理 ISO 格式（例如 Federal Register 的 2026-12-20）
+        if len(pub_str) == 10 and pub_str[4] == "-" and pub_str[7] == "-":
+            return int(datetime.strptime(pub_str, "%Y-%m-%d").replace(tzinfo=timezone.utc).timestamp())
+        # 處理 RSS RFC 2822 格式
+        from email.utils import parsedate_to_datetime
+        return int(parsedate_to_datetime(pub_str).timestamp())
+    except Exception:
+        return 0
+
 # ================= 獨立模組：政府官方 API 直連 =================
 def fetch_gov_direct_api():
     print(f"[{datetime.now(TW_TZ).strftime('%Y-%m-%d %H:%M:%S')}] 執行 fetch_gov_direct_api()...")
@@ -236,7 +250,7 @@ def export_to_csv():
         writer.writerows(rows)
     print(f"已更新匯出檔：{CSV_FILE}")
 
-# ================= 匯出可點分類超連結 + 搜尋 + 一鍵匯出 CSV 網頁 =================
+# ================= 匯出可點分類 + 搜尋 + 排序 + 一鍵匯出 CSV 網頁 =================
 def export_to_html():
     conn = sqlite3.connect(DB_FILE)
     cursor = conn.cursor()
@@ -257,6 +271,8 @@ def export_to_html():
         cat_counts[primary_cat] = cat_counts.get(primary_cat, 0) + 1
 
         score, is_qualified, dims_str = evaluate_item(title or "", source or "", cat_str or "", expert or 0)
+        ts = parse_timestamp(published or "")
+
         if is_qualified:
             qualified_count += 1
             review_html = f'<span class="ok">✅ 符合需求({score}分)</span>'
@@ -271,7 +287,7 @@ def export_to_html():
         safe_link = html.escape(link or "#")
 
         tbody_rows.append(f"""
-        <tr data-qualified="{'1' if is_qualified else '0'}" data-cat="{safe_cat}">
+        <tr data-qualified="{'1' if is_qualified else '0'}" data-cat="{safe_cat}" data-score="{score}" data-ts="{ts}">
           <td class="col-cat"><a href="#cat-{safe_cat}" class="cat-link" onclick="selectCategory('{safe_cat}'); return false;"><strong>{safe_cat}</strong></a></td>
           <td class="col-review">{review_html}</td>
           <td class="col-title">{safe_title}</td>
@@ -309,7 +325,8 @@ def export_to_html():
     .dist-link:hover {{ background: #eff6ff; text-decoration: underline; }}
     .dist-link.active {{ background: #1e293b; color: #ffffff; text-decoration: none; font-weight: 600; }}
     .controls {{ display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 16px 0 12px; }}
-    .controls input {{ flex: 1; min-width: 240px; padding: 8px 12px; border: 1px solid #d1d5db; border-radius: 6px; font-size: 13.5px; }}
+    .controls input {{ flex: 1; min-width: 220px; padding: 8px 12px; border: 1px solid #d1d5db; border-radius: 6px; font-size: 13.5px; }}
+    .controls select {{ padding: 7px 10px; border: 1px solid #d1d5db; border-radius: 6px; font-size: 13px; background: #ffffff; color: #1f2937; cursor: pointer; }}
     .controls button {{ padding: 7px 14px; border: 1px solid #d1d5db; background: #f9fafb; border-radius: 6px; cursor: pointer; font-size: 13px; color: #1f2937; }}
     .controls button.active {{ background: #1e293b; color: #fff; border-color: #1e293b; }}
     .controls button.export-btn {{ background: #15803d; color: #ffffff; border-color: #15803d; font-weight: 600; }}
@@ -344,12 +361,16 @@ def export_to_html():
 
   <div class="controls">
     <input type="text" id="search" placeholder="搜尋標題、來源或命中維度（例如：BIS、TrendForce、S.6088、台積電）..." oninput="applyFilter()">
+    <select id="sort-select" onchange="applySort()" aria-label="排序方式">
+      <option value="TIME">🕒 按時間排序（最新優先）</option>
+      <option value="SCORE">⭐ 按關聯度排序（分數高優先）</option>
+    </select>
     <button class="active" id="btn-all" onclick="setMode('ALL', this)">顯示全部</button>
     <button id="btn-qual" onclick="setMode('QUALIFIED', this)">只看符合需求（≥60分）</button>
     <button class="export-btn" onclick="exportVisibleToCSV()">📥 一鍵匯出 CSV（Excel）</button>
   </div>
 
-  <div class="status-bar" id="status-bar">目前檢視：<strong>全部資料</strong>（共 {total_count} 筆）</div>
+  <div class="status-bar" id="status-bar">目前檢視：<strong>全部資料</strong>｜排序：按時間排序（共 {total_count} 筆）</div>
 
   <div class="table-wrap">
     <table>
@@ -390,8 +411,33 @@ def export_to_html():
       document.querySelector('.table-wrap').scrollIntoView({{ behavior: 'smooth', block: 'start' }});
     }}
 
+    function applySort() {{
+      const sortBy = document.getElementById('sort-select').value;
+      const tbody = document.getElementById('tbody');
+      const rows = Array.from(tbody.querySelectorAll('tr'));
+
+      rows.sort((a, b) => {{
+        const tsA = parseInt(a.getAttribute('data-ts') || '0', 10);
+        const tsB = parseInt(b.getAttribute('data-ts') || '0', 10);
+        const scoreA = parseInt(a.getAttribute('data-score') || '0', 10);
+        const scoreB = parseInt(b.getAttribute('data-score') || '0', 10);
+
+        if (sortBy === 'SCORE') {{
+          if (scoreB !== scoreA) return scoreB - scoreA;
+          return tsB - tsA; // 同分時以較新時間優先
+        }} else {{
+          if (tsB !== tsA) return tsB - tsA;
+          return scoreB - scoreA; // 同時間時以高分優先
+        }}
+      }});
+
+      rows.forEach(tr => tbody.appendChild(tr));
+      applyFilter();
+    }}
+
     function applyFilter() {{
       const q = document.getElementById('search').value.toLowerCase();
+      const sortBy = document.getElementById('sort-select').value;
       let visibleCount = 0;
 
       document.querySelectorAll('#tbody tr').forEach(tr => {{
@@ -409,10 +455,11 @@ def export_to_html():
       }});
 
       const catLabel = (currentCat === 'ALL') ? '全部資料' : currentCat;
+      const sortLabel = (sortBy === 'SCORE') ? '按關聯度排序' : '按時間排序';
       const modeLabel = (mode === 'QUALIFIED') ? '（僅符合需求 ≥60分）' : '';
       const qLabel = q ? `｜搜尋：「${{q}}」` : '';
       document.getElementById('status-bar').innerHTML =
-        `目前檢視：<strong>${{catLabel}}</strong> ${{modeLabel}}${{qLabel}}（顯示 ${{visibleCount}} 筆）`;
+        `目前檢視：<strong>${{catLabel}}</strong>｜排序：${{sortLabel}} ${{modeLabel}}${{qLabel}}（顯示 ${{visibleCount}} 筆）`;
     }}
 
     function csvEscape(str) {{
@@ -451,13 +498,17 @@ def export_to_html():
       const a = document.createElement('a');
       const dateStr = new Date().toISOString().slice(0, 10);
       const catTag = (currentCat === 'ALL') ? '全部' : currentCat;
+      const sortTag = (document.getElementById('sort-select').value === 'SCORE') ? '關聯度' : '時間';
       a.href = url;
-      a.download = `AI晶片貿易情資_${{catTag}}_${{dateStr}}.csv`;
+      a.download = `AI晶片貿易情資_${{catTag}}_${{sortTag}}_${{dateStr}}.csv`;
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
       URL.revokeObjectURL(url);
     }}
+
+    // 網頁載入時預設先按時間排序一次
+    applySort();
   </script>
 </body>
 </html>"""
