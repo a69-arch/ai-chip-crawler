@@ -1,0 +1,1470 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>中美 AI 晶片貿易情資看板</title>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #f4f6f8; color: #1f2937; max-width: 960px; margin: 0 auto; padding: 20px; }
+    h1 { margin-bottom: 6px; }
+    .sub { color: #6b7280; font-size: 14px; margin-bottom: 20px; }
+    .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+    .filters button { border: 1px solid #d1d5db; background: #fff; padding: 6px 12px; border-radius: 6px; cursor: pointer; font-size: 13px; }
+    .filters button.active { background: #2563eb; color: #fff; border-color: #2563eb; }
+    #search { width: 100%; padding: 10px 12px; border: 1px solid #d1d5db; border-radius: 8px; margin-bottom: 20px; font-size: 14px; box-sizing: border-box; }
+    .card { background: #fff; border-radius: 10px; padding: 16px; margin-bottom: 12px; box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
+    .meta { display: flex; justify-content: space-between; font-size: 12px; color: #6b7280; margin-bottom: 6px; }
+    .card h3 { margin: 0 0 10px; font-size: 16px; line-height: 1.4; }
+    .card a { color: #111827; text-decoration: none; }
+    .card a:hover { color: #2563eb; text-decoration: underline; }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .badge { font-size: 11px; padding: 2px 8px; border-radius: 999px; background: #e5e7eb; color: #374151; }
+    .badge.cat { background: #dbeafe; color: #1e40af; }
+    .badge.expert { background: #fef3c7; color: #92400e; }
+  </style>
+</head>
+<body>
+  <h1>中美 AI 晶片貿易情資看板</h1>
+  <div class="sub">最後更新時間：2026-12-27 01:12:55（每 4 小時自動更新）｜共顯示 156 筆最新資料</div>
+
+  <div class="filters">
+    <button class="active" onclick="filterCards('ALL', this)">全部</button>
+    <button onclick="filterCards('DIRECT_API', this)">官方一手公報 (API)</button>
+    <button onclick="filterCards('GOV_REPORT', this)">政府報告</button>
+    <button onclick="filterCards('INSTITUTION_REPORT', this)">機構研究</button>
+    <button onclick="filterCards('OFFICIAL_MEDIA', this)">官方文宣</button>
+    <button onclick="filterCards('INTL_MEDIA', this)">國際媒體</button>
+    <button onclick="filterCards('TW_MEDIA', this)">台灣媒體</button>
+    <button onclick="filterCards('EXPERT', this)">專家/高層</button>
+  </div>
+
+  <input type="text" id="search" placeholder="輸入關鍵字即時搜尋（例如：BIS、TrendForce、S.6088、台積電）..." oninput="applyFilters()">
+
+  <div id="list">
+        <div class="card" data-cat="INSTITUTION_REPORT" data-expert="0">
+          <div class="meta">
+            <span>Telecompaper</span>
+            <span>Sun, 06 Dec 2026 08:00:00 GMT</span>
+          </div>
+          <h3><a href="https://news.google.com/rss/articles/CBMipwFBVV95cUxOXzVIRlFGdzBmTl9DWUlkcVpoeUJiVEFBOFBTLThBS0FzZDB4bUNmeHZEZXlsb1E4bzByLUt1S2d1eFdsaFBka2stR2luWjZoaDQzVGFxVERGUWc3T1BHdXdDeEY5M3duS1Q0MVByZno1M3RheFJPcFhkenJYMFltYTZWS1RrZ0h6a3JoZVhya2EzSUZCUUxWQ2UwbU42dFd1UUNhSVFnTQ?oc=5" target="_blank" rel="noopener">TrendForce cuts 2027 AI server shipment growth forecast to 30% - Telecompaper</a></h3>
+          <div class="tags"><span class="badge cat">INSTITUTION_REPORT</span></div>
+        </div>
+        
+        <div class="card" data-cat="INSTITUTION_REPORT" data-expert="0">
+          <div class="meta">
+            <span>Certified Strategic</span>
+            <span>Tue, 17 Nov 2026 08:00:00 GMT</span>
+          </div>
+          <h3><a href="https://news.google.com/rss/articles/CBMipAFBVV95cUxNMk1GNl93SDcySkJBUmo1Wjlla3prRkxLdU5iOGNodnpNd2tMdnNRM1NuOFRrTDY0dWxPM0U3UXl2eFhiV2lWV01pZGVmU0hGZmJkV2h1bU9jTG53dHBtUmdyUDFqT3pzeDdUWWduUUpwX2JRc2gyMktQa05uWDlQOU02YldlMExMVzAtNHVlVjA4UmViNllQM01sOEQ3QVhWcnBHQQ?oc=5" target="_blank" rel="noopener">US acts to stop China renting AI chips in Asian data centres - Certified Strategic</a></h3>
+          <div class="tags"><span class="badge cat">INSTITUTION_REPORT</span></div>
+        </div>
+        
+        <div class="card" data-cat="INSTITUTION_REPORT" data-expert="0">
+          <div class="meta">
+            <span>TrendForce</span>
+            <span>Wed, 18 Nov 2026 08:00:00 GMT</span>
+          </div>
+          <h3><a href="https://news.google.com/rss/articles/CBMiekFVX3lxTFBSX3ozWlNPV1hZeGhGR2NMOUx3TDNtX1hXZjRwQU9PRTVRN3diNFduMnZVOExTbHZEdUIydmwtV21qejEyanliVDlRUi1NREMtMnM0MDBlWVd2Nk1Xdm5DaEZFOVFaVVdoUHJUQ0c0NFA5RG5TSnJ3c0Fn?oc=5" target="_blank" rel="noopener">U.S. Export Controls Extend from Where AI Chips Go to Who Uses the Compute - TrendForce</a></h3>
+          <div class="tags"><span class="badge cat">INSTITUTION_REPORT</span></div>
+        </div>
+        
+        <div class="card" data-cat="INSTITUTION_REPORT" data-expert="0">
+          <div class="meta">
+            <span>Legal 500</span>
+            <span>Wed, 18 Nov 2026 08:00:00 GMT</span>
+          </div>
+          <h3><a href="https://news.google.com/rss/articles/CBMiiwJBVV95cUxNdWN4aE05dW5ORzZ3Mk9ERHpFOFZLdmNYVE13Z0RPcU96eUh5OUpLQ3R2dzhfdjFELS1NdjFrR3A2bjdzQ3VIREFnN0xuVl9tVnRtbDczVzFoeWJZcWNLSkxOSFFIajZnX0xOcTRSMXRhQnAzSDRpMk5RaXNlZldFamE4Y29vZWtQTVpiU1cyMHM2d3RhNUhMdWd2U3FfUm52RGJKNnhkZWh1dmxnWG9UVzVzRGhlUmpnTHRvdWlhb0RsVmpBT2t2cFU3UDZlNTJJdkQ0T0JwTlJ5cG1GeEE4MWN6RlJGNDlEVWQzQ0VhOC15UWlYRmN2N3hVUmJrNXhSZm5qeEJqdDhXeDA?oc=5" target="_blank" rel="noopener">US Government Restricts Remote Access To Advanced AI Chips And Formally Rescinds The AI Diffusion Rule - Legal 500</a></h3>
+          <div class="tags"><span class="badge cat">INSTITUTION_REPORT</span></div>
+        </div>
+        
+        <div class="card" data-cat="OFFICIAL_MEDIA" data-expert="0">
+          <div class="meta">
+            <span>Politico</span>
+            <span>Mon, 16 Nov 2026 08:00:00 GMT</span>
+          </div>
+          <h3><a href="https://news.google.com/rss/articles/CBMiwgFBVV95cUxOeU1jcWtGU0xCZEN1N0RjMEJwTVBTbmRxd2k5QTdZbWpDT1I0b0NkVVpJZ2MzOGxQU1dtcF9rMXdWYmFoM3FKRWlINkVKXy1OTXBsc0tDa3ctTlVpVUQ2c0NuNktMaWRXaHVHd01oRHR4OVoyUlJsbmVkRnd6WVhkOXhfN3lqTVhtVlRqQ3ZZeXphdENpNl9KVmFvV3RqNVYtV0lYYm8yZDJnWXZrTGtCVktwVnI3RUlDZ0lUYzNjdVdKdw?oc=5" target="_blank" rel="noopener">Commerce closes China’s backdoor to Nvidia chips after White House steps in - Politico</a></h3>
+          <div class="tags"><span class="badge cat">OFFICIAL_MEDIA</span></div>
+        </div>
+        
+        <div class="card" data-cat="INSTITUTION_REPORT" data-expert="0">
+          <div class="meta">
+            <span>CSIS | Center for Strategic and International Studies</span>
+            <span>Wed, 18 Nov 2026 08:00:00 GMT</span>
+          </div>
+          <h3><a href="https://news.google.com/rss/articles/CBMiqwFBVV95cUxOVHZYQ1lrcjFIV1p5VUJmWVpJVTRyN3lYelR0ckFoOVZyU0p5TVMzQzFxR0pUcjZwM1Z1WExsRG5KT0J6bWgyaktqQUYzRk93MWlsRURyRE5rUFlDTnJqbHNFbVltazZUYzR5VU12dWZIOTN5RnY5ajJHZktEckRScnVtSnl1cTdxX1FBdlczN1R3cmlEWkpQV29ubWdlNjZrcVJqTXgxOEVrNDA?oc=5" target="_blank" rel="noopener">New Export Controls on Remote Access: The Implications for Industry and Competition with China - CSIS | Center for Strategic and International Studies</a></h3>
+          <div class="tags"><span class="badge cat">INSTITUTION_REPORT</span></div>
+        </div>
+        
+        <div class="card" data-cat="INSTITUTION_REPORT" data-expert="0">
+          <div class="meta">
+            <span>Legal 500</span>
+            <span>Tue, 08 Dec 2026 08:00:00 GMT</span>
+          </div>
+          <h3><a href="https://news.google.com/rss/articles/CBMiwAFBVV95cUxONnBlb1VZcTJ2N014TW9ybDdfWThFUl90NktfTWhIazE4MU8yMThqWG9Ic2UyanhBcXVsdGszRFV5U0dSVlZKd21aUElVamQwQlYxdTJld1QzQWVPLUtqSHdkTlotT3hYSHMzbnF3eWpJMF9xZG5SQ1RrZl9xX1UyQ3VFOE40ZGY5UVQ5eVJUT3BOdGg0VUtlZ2hKZ3NJdk00MGRzdjBvSjFKLVZKY1lVY2dhdnh0ZEUxNl9jcnVVN2w?oc=5" target="_blank" rel="noopener">BIS Interim Final Rule Restricts Remote Access To Advanced SI Chips - Legal 500</a></h3>
+          <div class="tags"><span class="badge cat">INSTITUTION_REPORT</span></div>
+        </div>
+        
+        <div class="card" data-cat="INTL_MEDIA" data-expert="0">
+          <div class="meta">
+            <span>The National Law Review</span>
+            <span>Thu, 17 Dec 2026 15:59:23 GMT</span>
+          </div>
+          <h3><a href="https://news.google.com/rss/articles/CBMiswFBVV95cUxOQ3lpcWNUeVh1Mi1RbFpTY29uYWN5dEFFbmF3TDVrTm90THdDWXNER0VLS0tkckpjc0NXLWwyRDFvaFZPTXNBLVdlOGhQTDFmR05JYWdONVUzVjBGWXB2ODRjNmZIUzJtbjZNQ29zSTEzZFNzRW13N2RDX2FiMW5rdHVYLXlFRFVpTmswamw1SnFIancxRUtudll0ckFlNENGZUtHdThfVG9DRUpiTTF1R0NnSdIBuAFBVV95cUxPNzNIOE9mWkMzeDNQOE5ibHJndnJiWERtQ3RHaHFraUdUcGhEYm1KWnU5VXNYNnA3VE1CcTcyY0Z4cnlERUJqX0dKMlBBckxXQkdfTmtVSWFPaHg0WmViQWhZMVFseXFIRnlWdGV4YXI4LVFLSE5LdGV5djgxOXdyZ0lIeG44cGlfUThmZG9pVzVtUFJpMWs2OUpFR0FGRk14UDJMaVprWmRNQWotQ2ZQUjFHVWRxcGly?oc=5" target="_blank" rel="noopener">BIS AI Chip Rule Targets Overseas Data Centers and Adds License Requirement for Five Countries - The National Law Review</a></h3>
+          <div class="tags"><span class="badge cat">INTL_MEDIA</span></div>
+        </div>
+        
+        <div class="card" data-cat="INSTITUTION_REPORT" data-expert="0">
+          <div class="meta">
+            <span>WilmerHale</span>
+            <span>Tue, 17 Nov 2026 08:00:00 GMT</span>
+          </div>
+          <h3><a href="https://news.google.com/rss/articles/CBMi9wFBVV95cUxNTENidkgzNlk2VWxOSE5OUlVJdVJISkZNU2lTLVhjUFE0b3FaYThNUVlnSnA0Uk8yQy0xTXVxOEgyZ1NOVFd0M01oQWlHX2hNbzJMOG1JcW5HNUR0X09GN1ZCY2NyeGVGdDRobVB2d2IyUzljalp0MVFOYUROWHFuTk0waThtVkpJYXdjTTNBeERGczluVXpvbFlfRjRxVVBIZmdWMHU1bkJCY1NfOEFXSDI3OVVDQjdEUWRha3dYM3JXMk4wTWFKdFE3aU5MNHlQZWF6MEkxTVFvaE43ZDhRVUNYWUdPaU1UZzJlR1lyUmdqMEJhakRr?oc=5" target="_blank" rel="noopener">US Government Restricts Remote Access to Advanced AI Chips and Formally Rescinds the AI Diffusion Rule - WilmerHale</a></h3>
+          <div class="tags"><span class="badge cat">INSTITUTION_REPORT</span></div>
+        </div>
+        
+        <div class="card" data-cat="INSTITUTION_REPORT" data-expert="0">
+          <div class="meta">
+            <span>Legal 500</span>
+            <span>Tue, 22 Dec 2026 15:40:53 GMT</span>
+          </div>
+          <h3><a href="https://news.google.com/rss/articles/CBMivgJBVV95cUxPbXA4SEFubkhJOTBQd3l1azJETi1QQkNTLXN3cGVKcW1oM0FxZEhNNEtmeThSbWU5YnI3UU1rd0VfZThyQkdfUTB0QkhYaWpzcmxZeEw1Ty1EUUxGU1U3LXZXOWV5VTdYalZYdldjOVlySFk5SEhPbjB3eHFzZTZUNVJRd0o2Y2kwd1N0cHBDblV4UldBUlE1R2NvNkJuMnExSGlndTZqS3MxM3hqMVFSV3FGdWpvQUItSU9fN3FZMDl6QU5RdU5qcjlId2dZWVJyYjl3MWRaS0x5Z0VNc0JaT3VQM3lvQmljdkQwbWl2by1NQm5ac2R6U1JwejN6RkhnMUpWSEJBQ181OG5TazhWV2xsVnFhRmhxdkJtLXhyYmxrMGpkTEdVMXhmZmtsaFVPdXdMMzAxX3lhcHViMVE?oc=5" target="_blank" rel="noopener">BIS Interim Final Rule Restricts Remote Access To Advanced Semiconductors Through Overseas Data Centers And Imposes Additional License Requirements - Legal 500</a></h3>
+          <div class="tags"><span class="badge cat">INSTITUTION_REPORT</span></div>
+        </div>
+        
+        <div class="card" data-cat="GOV_REPORT" data-expert="0">
+          <div class="meta">
+            <span>TVB</span>
+            <span>Fri, 13 Nov 2026 08:00:00 GMT</span>
+          </div>
+          <h3><a href="https://news.google.com/rss/articles/CBMi0wNBVV95cUxPY0F2cUpKdWFNUEU0bXluTzB3d3BHTlVnekE1MGRGbkpMaTVSOEpDemtfZTdvVElpaDF3cTJDb2FvZWN6TldsdjFFN3JKQzhaSDZSR3NIQjh2bUlQTy1hMktWTkUxTVo3NWd6WmlsalphWjFFSTZzOU5yYl9vYlo3WG95UUp5bVVTNWM0VjJZeUsxRmtzUFN1OUVHanVFcE5ocG5uXzJIa3owVURUN0JnOEFrdDBzQ1ZiY1NnS0pwa2tEdGVjeHNOMjUyeWxvZVlPMlpFaUUwN0lTQWFheFNzM0NoS2lsZFhhbmZQaUdINGpJaS04QVJXNHVObVRTUFVxQjhSVTI2Q0l0TzZ0LTR2Y0xmRUt2U3RpX2RoN2w3a1BhWXE0cGY1bUNORjN3TEhwQk5zLVZ2Q0VaemZ0anlxSV9tTVBnVTgxaGloZHRMd0tZcnBoaldlMHQwbUVoY05YbUdxNVZ5Yk5JSFhEemhyc3V3aFYtZlZOU3dmMmFlLVE5VW5rTWFySUJqcUNkUFpUOXVSQnJEaHJVTlBULXlraWVEZ3FMZ3c3Y2Z3RmN3LWNnSERaMlJCanA0ajZwQ3h3ZlB3NGJDemNqbEY4OUstM3pNTQ?oc=5" target="_blank" rel="noopener">據報美國國會質疑商務部有否監督輝達對華出口晶片 白宮討論是否撤換部長 - TVB</a></h3>
+          <div class="tags"><span class="badge cat">GOV_REPORT</span></div>
+        </div>
+        
+        <div class="card" data-cat="GOV_REPORT" data-expert="0">
+          <div class="meta">
+            <span>Now 新聞</span>
+            <span>Tue, 24 Nov 2026 08:00:00 GMT</span>
+          </div>
+          <h3><a href="https://news.google.com/rss/articles/CBMibEFVX3lxTE85Rm1wNndacHoydlJsODByUEdTWnNOQ1kxSms5QWpZUU9XUEFCRE1ZS0F3c05MTmVHY0tvZVBzdGpDMHE2d0RwaEhpMVJ1WG5PQ3BpLVdid2RiWWJFQXU4T3oyeDcxMDVMcTNoeg?oc=5" target="_blank" rel="noopener">美國商務部將Megaspeed列入黑名單 - Now 新聞</a></h3>
+          <div class="tags"><span class="badge cat">GOV_REPORT</span></div>
+        </div>
+        
+        <div class="card" data-cat="TW_MEDIA" data-expert="0">
+          <div class="meta">
+            <span>經濟日報</span>
+            <span>Tue, 17 Nov 2026 08:00:00 GMT</span>
+          </div>
+          <h3><a href="https://news.google.com/rss/articles/CBMiWkFVX3lxTE1neTNWejd6MVV1aWQ4aDAyaDRKc0p1ajRMakVvaEhFVWNKWHRnbXByRkEwX21wdnZqcHQxVDI1b3hzc3pyUG9aLWIyS21HSlExMTNKTlVWSTh5Z9IBX0FVX3lxTFBkZEZsMHJOdnlTUVFvVmNaQTVpNlFjSWg2eFB6MU1JcjJDbGRjTTZ2ZkJqMHJWY3hyRG5fTW5KVk5vZ3UtSDNScU1nV2ZUNWdyOWsxU2JWd2JpQXUwWjZV?oc=5" target="_blank" rel="noopener">川習會前美嚴控先進AI晶片出口　北京批經濟脅迫 - 經濟日報</a></h3>
+          <div class="tags"><span class="badge cat">TW_MEDIA</span></div>
+        </div>
+        
+        <div class="card" data-cat="GOV_REPORT" data-expert="0">
+          <div class="meta">
+            <span>Yahoo新聞</span>
+            <span>Mon, 16 Nov 2026 08:00:00 GMT</span>
+          </div>
+          <h3><a href="https://news.google.com/rss/articles/CBMiggNBVV95cUxPNHlDMHRTVWpweTB6YzQ0Ty1BWkdwVXlCdGE2QmxOTFQ1RFhUQ0RRaHE1dkk5ZzZDZDJaWm0wZi1BcHFOOUludG00LVBEeFpUZlNrRVVXMXd2TXJsZG0zR3lGWldmUG54dzJJU0ZhWVRnTlEwVlhHaHJCdDVaNU5xYjk0WGxRdGtPU3JPVTF1VElDUUlqRjNvdDVRZkdlUVdmTmVFUUR4SkN0dWNyNkNZWmhvS3FZOFYzSHkwdXVJNVNDcWpCUjFMSXVHcEZXdmJ6bTZqWlRBS1pQcmlmTXdmQmRYTEpuNy1uOWVzbTZEVEppQlJVbE9jbFRpYzJRb09zWFRkR1RQaFd5cVlNZUppVUg2ZU43ekNVRi1mdXNYNHFyNVdoSUJvTkJENm00QWF5YlNGSUtDY3dVMzJVbkk3b3pqNlFMbGtock53UkgwVHhFNktqeGtjbFYwY2RoNmdxTlZVOHZpWS1NaWpoazRpaDhHSk82ZnN3dnhaZnJ4cndKQQ?oc=5" target="_blank" rel="noopener">終於出手補漏洞！美商務部公布晶片出口新規 嚴防轉運中國 - Yahoo新聞</a></h3>
+          <div class="tags"><span class="badge cat">GOV_REPORT</span></div>
+        </div>
+        
+        <div class="card" data-cat="GOV_REPORT" data-expert="0">
+          <div class="meta">
+            <span>TDM</span>
+            <span>Tue, 15 Dec 2026 09:43:07 GMT</span>
+          </div>
+          <h3><a href="https://news.google.com/rss/articles/CBMijgFBVV95cUxPR0l0aGVQV3d4RXFOV01CYkp1STdyNWVWR3ZvUDFhNGxLWkFjVDlvM2dNY1dQcU1QZDUtNXRVXzNGUjVwdVhFUktCNVZZalpzdVI2UWhtMFhmT0FSZWhHYjR3VDhndE9WUFE3SnR2cWFaeFFPcnlRZExoeFQ5Y2lsa1dGdTVkQmNjakxQbmt3?oc=5" target="_blank" rel="noopener">商務部:堅決反對美對中國等經濟體加徵301關稅 - TDM</a></h3>
+          <div class="tags"><span class="badge cat">GOV_REPORT</span></div>
+        </div>
+        
+        <div class="card" data-cat="GOV_REPORT" data-expert="0">
+          <div class="meta">
+            <span>BigGo 財經</span>
+            <span>Tue, 17 Nov 2026 08:00:00 GMT</span>
+          </div>
+          <h3><a href="https://news.google.com/rss/articles/CBMiekFVX3lxTE92blctVGhDVnVHc3VrVHBXaC1XZDlKSmNOX2hETFdWZ1FXMXlucHc5d1lWZ3ZkTGFfQ3FFMFozU3MxRFcxNHJtYWpDRTl2RHlwam9pR2VWdkdMdG1YdXpySGUxdlhJUERFbEVrWF9MVGl6MlNqck9MSmNR?oc=5" target="_blank" rel="noopener">美國商務部限制先進晶片遠端取得，中國外交部：將採必要措施 - BigGo 財經</a></h3>
+          <div class="tags"><span class="badge cat">GOV_REPORT</span></div>
+        </div>
+        
+        <div class="card" data-cat="GOV_REPORT" data-expert="0">
+          <div class="meta">
+            <span>UDN</span>
+            <span>Wed, 18 Nov 2026 08:00:00 GMT</span>
+          </div>
+          <h3><a href="https://news.google.com/rss/articles/CBMiUEFVX3lxTE9JN080Y2ctUjlqc3F6QWxZWXo1Zk5pUU54RUJPLUVudDdMOWttaEp2d1dTS01ZcnhRUGpqVkhPdmE5b2I1RE5NQWZQZ3p1Y1dI0gFWQVVfeXFMTzdOaVo4NDNyc2NHUUF1Z282Nk9lUjhSV21aLTMycXdLRTY4bmpBdGJ5WDBaM1pmd3JtelRRbjZFT2pmRFkta0tOeVpIMkQySW1jcU1RbWc?oc=5" target="_blank" rel="noopener">美祭晶片新規…陸商務部：美若一意孤行 中方將反制 - UDN</a></h3>
+          <div class="tags"><span class="badge cat">GOV_REPORT</span></div>
+        </div>
+        
+        <div class="card" data-cat="GOV_REPORT" data-expert="0">
+          <div class="meta">
+            <span>新城廣播</span>
+            <span>Fri, 25 Dec 2026 12:28:00 GMT</span>
+          </div>
+          <h3><a href="https://news.google.com/rss/articles/CBMieEFVX3lxTE1vMjVoelNtUV9PQ1Vma0tBWHF1VFJVZzBVcjNqOWVsVHk0WktTR0lpV1JUNWtXQWpOVi1nbDNkWVdXVENaeDI3NmJLMExzbGJGUGtxOVpTU0Z4X3dXTjNaaS1ackhsOEIyNHJ1akVYYm1HbThua0RESQ?oc=5" target="_blank" rel="noopener">美擬簽晶片管制法案 商務部批干涉主權 必堅決反制 - 新城廣播</a></h3>
+          <div class="tags"><span class="badge cat">GOV_REPORT</span></div>
+        </div>
+        
+        <div class="card" data-cat="GOV_REPORT" data-expert="0">
+          <div class="meta">
+            <span>Yahoo新聞</span>
+            <span>Thu, 17 Dec 2026 08:00:00 GMT</span>
+          </div>
+          <h3><a href="https://news.google.com/rss/articles/CBMimARBVV95cUxPeGVnUWxmV0JFRlhYeExNVG9ZeDJtNDB1akJRNFN5SGs5Y3dqLTZ3amJVTUFtLVVaV3NUWW9aMTlJaVVDRFlxcFAzN0QzX0hCN2g1RUNvT3dHOXY3djdTOUVhSzRUNWcza0VEQWp2dHp5dEVlRms3dXZXUS1hWU1NVzdvUUZoYkcxZXdOZWxHZHdyOUQ0dzB0cmNEZEd2eW1VRDlrSkFucllzeUJtaTNFWldSYlFGWnQySnl4Ri02VU9SNVBxQ1BJYnZRNXA3MWwwNU1uQlNYMmhESHZYa2d1NTJMY1VsVU16dmkzRGs4QVAyaG53UW1ITFpUbUdnR19mUDhPQmZrQlotbHVtLWUyU182SlJNTVhvQWtycHFEOV9vSDRqaVlrN3p0MkxiNGltQ1ZhWGZoaV9HaVhqT1ZZRnIzQ1VlalhWS3lHaGxTN09WYmRnSUxyS2NCdVQyQVZva0ZTSTFzblRaZl9ZMXRsYkluWHFkbEszNVZrWE15RzlBLUk3aWdPYWg4aFlOQ0JNYm1OV0ViNl8ybFBSeUFBdDMxR3daT3pOVlNySXg1NUh2cnlXYW0yV1JFanR0Rjg0TFdFY2pDMmlpSWlEcTZ3RlpPdFhrRENzLW5uZnJ6VTZIbUo5SndrUml6VXdTODZZUTVlUk54UlVyTTlNb2tkUlV5T3RNTHFMRjBjYjQ4SWVLVXpwdjhHbQ?oc=5" target="_blank" rel="noopener">商務部才放行85萬顆AI晶片銷中！北京又喊「川普願意多賣中國晶片」，美商務部長今赴參院作證 - Yahoo新聞</a></h3>
+          <div class="tags"><span class="badge cat">GOV_REPORT</span></div>
+        </div>
+        
+        <div class="card" data-cat="TW_MEDIA" data-expert="0">
+          <div class="meta">
+            <span>經濟日報</span>
+            <span>Tue, 22 Dec 2026 12:30:30 GMT</span>
+          </div>
+          <h3><a href="https://news.google.com/rss/articles/CBMigAFBVV95cUxPeXc2bkZMY3NLZFNaSzQzWWZuRVNMVDJYZ0RhcnN0eTRpNVh2dkIyMnlLMHlibzJuVTNKY1Z3ZVE2NDJsdlkxR3Y1X3IxeEkya0duaS1VOGpOQzZLSGVCWmlYSGU0VDlYT3JmY2dYOUExRW1NZFZ1OWw3QjZPQmp4UNIBX0FVX3lxTE84d2FTRDduRk5tZGIwTDNVRWtJN1hVV1Vqc2pUeTN6d2dzQV9BN25IbEZqSjNnR0JfYXViYzBFWDdVcVRNTEVGNW5RT0QtZ3JKVkZWYkxsNExpcjF2blNN?oc=5" target="_blank" rel="noopener">外交部：中國中亞聯合聲明混淆國際視聽　損害台灣主權 - 經濟日報</a></h3>
+          <div class="tags"><span class="badge cat">TW_MEDIA</span></div>
+        </div>
+        
+        <div class="card" data-cat="GOV_REPORT" data-expert="0">
+          <div class="meta">
+            <span>公視新聞</span>
+            <span>Sat, 19 Dec 2026 04:26:00 GMT</span>
+          </div>
+          <h3><a href="https://news.google.com/rss/articles/CBMiT0FVX3lxTE5tbHhYLWw0c01iWENFX21VaTlfejVwR0VBR1ZQcjRIdlE3UjMtdHRuMDhWdEZGTHhiaGRJVDA0bDUzQkc2R05Bb1RqYTlUOWs?oc=5" target="_blank" rel="noopener">美商務部公布最新出口管制名單 台灣12個實體入列 - 公視新聞</a></h3>
+          <div class="tags"><span class="badge cat">GOV_REPORT</span></div>
+        </div>
+        
+        <div class="card" data-cat="GOV_REPORT,TW_MEDIA" data-expert="0">
+          <div class="meta">
+            <span>經濟日報</span>
+            <span>Tue, 22 Dec 2026 06:31:02 GMT</span>
+          </div>
+          <h3><a href="https://news.google.com/rss/articles/CBMiWkFVX3lxTE8wdzV3WEVqMFBpLVdnTDZITzhaSGJhXzVNa3RtVG9GRy1fdzBIai1YQnppTmhFUnZpTVI3alR2eVU3T3NudzlSOVNycUM1THJqemVEN1Y1TFdvZ9IBX0FVX3lxTE1SWHVrbHRqdml5Ym5fSlhaWHFpR3YyRjR5S3NhRnhlVENSY2lfQ1A1V1M0elVnS29sOVlTY0ZtVVZWR2xGak8tendIQ1EtZEpYSWx6NDBjYnVhdF9SY2tZ?oc=5" target="_blank" rel="noopener">美國會通過AI晶片出口管制法案　中國商務部：將採取反制措施 - 經濟日報</a></h3>
+          <div class="tags"><span class="badge cat">GOV_REPORT</span><span class="badge cat">TW_MEDIA</span></div>
+        </div>
+        
+        <div class="card" data-cat="GOV_REPORT" data-expert="0">
+          <div class="meta">
+            <span>信報網站</span>
+            <span>Sat, 26 Dec 2026 02:48:04 GMT</span>
+          </div>
+          <h3><a href="https://news.google.com/rss/articles/CBMizAJBVV95cUxPWFl2dW1KNlQteXFRQklKZ2hxM29FeU0wblhRbjJXdVd5c2VnY21JVnVtRjR6MHM4Skw4d1hfalZmZlAwN2hjMF9WalowYU55Sk1wRjVOcE51RWU0V3JxS1pjNjYzVkdtcFM5R005OXMzT0tTcWI5SjBsbEV4NGg4ZkZ0NG1faVhXeWFwNEVCMm1VRlM0ekU4NTJGYldJM1NOdURQN2l5RlhGWDZnRjNlNUFyVE40NmkxYkxwby1kaVJwd0tuTGk5RTYydW9oNU9pNTlwSXNUOGQ5VjZmR3pySG9KVmFkeTBVVVVNaFhoWVlhLXRHSUdtYm1tUUhDeHZCX1U3eWg2VFFLUGRaWTh4UUIxalJPbFFNY0ZiNldOXzRGSU9QNzJiRFVmby1UUjNQc1BoeEJFZ0Q5VXAyMV85ak5PZzIxZE95azhQMg?oc=5" target="_blank" rel="noopener">晶片管制法案丨中國商務部:必將堅決反制 - 信報網站</a></h3>
+          <div class="tags"><span class="badge cat">GOV_REPORT</span></div>
+        </div>
+        
+        <div class="card" data-cat="GOV_REPORT" data-expert="0">
+          <div class="meta">
+            <span>民視財經網</span>
+            <span>Fri, 25 Dec 2026 12:19:48 GMT</span>
+          </div>
+          <h3><a href="https://news.google.com/rss/articles/CBMiZkFVX3lxTE9SR3Z4TUJLSHNtWGpKTE9OMk9SeHppR3lIanZpaHpKSGd4WGdHeTBqWXZTNU9Pd2hrdmFJOGtKQ1JLMmVZeUV0YUtSMkVSNmdQdU9wRXlVN0xUdXdUUU1nRkZkYWlCZw?oc=5" target="_blank" rel="noopener">美擬收緊AI晶片出口管制 中國商務部警告將堅決反制 - 民視財經網</a></h3>
+          <div class="tags"><span class="badge cat">GOV_REPORT</span></div>
+        </div>
+        
+        <div class="card" data-cat="TW_MEDIA" data-expert="0">
+          <div class="meta">
+            <span>鉅亨網</span>
+            <span>Fri, 25 Dec 2026 13:15:57 GMT</span>
+          </div>
+          <h3><a href="https://news.google.com/rss/articles/CBMiT0FVX3lxTFBBT3U3Vjc0SGJoRzBvM3BwSkdEbzRlQUpIMGFpQ1pOS1JxQ2xOUUhDZjBOS09ORHVnbE1VZm1YdnVMalVldmFRQ2RWd0ZKY2M?oc=5" target="_blank" rel="noopener">中國警告川普若簽法案「必將反制」！陸官媒稱美晶片管制將加速中國自主科技創新 - 鉅亨網</a></h3>
+          <div class="tags"><span class="badge cat">TW_MEDIA</span></div>
+        </div>
+        
+        <div class="card" data-cat="GOV_REPORT" data-expert="0">
+          <div class="meta">
+            <span>樂屋網</span>
+            <span>Fri, 25 Dec 2026 15:04:30 GMT</span>
+          </div>
+          <h3><a href="https://news.google.com/rss/articles/CBMiX0FVX3lxTFBCclFFMFpyaWhYUk1PZTZlNzZKN2ZaZmJob3EwVlp3azFSMTd6NEZUdWRQQnlkR0lEZnVxcEtvN1M5VndQME9XMnpjWGNsVzBOa0t4ZlFhX0tTeDlRVHZJ?oc=5" target="_blank" rel="noopener">中國商務部強硬反擊美晶片法案 嗆必堅決反制、美負全責 - 樂屋網</a></h3>
+          <div class="tags"><span class="badge cat">GOV_REPORT</span></div>
+        </div>
+        
+        <div class="card" data-cat="TW_MEDIA" data-expert="0">
+          <div class="meta">
+            <span>風傳媒</span>
+            <span>Fri, 25 Dec 2026 12:58:00 GMT</span>
+          </div>
+          <h3><a href="https://news.google.com/rss/articles/CBMiTkFVX3lxTE1yQ211UjBjSXU5TGREUUF5OGxyUnBKOHh1YnJrS1c2cWdBRmhEOUQ0WXZRV0lfVl9mUkx3NWc4XzJ5eHEwVDVEbjk4Ymtmdw?oc=5" target="_blank" rel="noopener">圖解》川普將簽晶片管制法！北京轟「5個嚴重」揚言反制，中國晶片國產化是危機還是轉機？大事記一次看| 楊騰凱 | 新聞 - 風傳媒</a></h3>
+          <div class="tags"><span class="badge cat">TW_MEDIA</span></div>
+        </div>
+        
+        <div class="card" data-cat="GOV_REPORT" data-expert="0">
+          <div class="meta">
+            <span>Rti 中央廣播電臺</span>
+            <span>Sat, 26 Dec 2026 02:29:13 GMT</span>
+          </div>
+          <h3><a href="https://news.google.com/rss/articles/CBMiWEFVX3lxTE5SNS1rZEVLQ1NGdlFpYXF3V0FGWjI4VUtNbVpLb3dsMjQzczJaTEo0aUtFT3dWbGhBZXJnbko4QWtrMEFRYWZERnBsOUZuS0FTXzVnaTZhU0s?oc=5" target="_blank" rel="noopener">川普擬簽擴大晶片管制新法 中國商務部：嚴重破壞國際經貿秩序 - Rti 中央廣播電臺</a></h3>
+          <div class="tags"><span class="badge cat">GOV_REPORT</span></div>
+        </div>
+        
+        <div class="card" data-cat="INSTITUTION_REPORT" data-expert="0">
+          <div class="meta">
+            <span>XenoSpectrum</span>
+            <span>Wed, 23 Dec 2026 23:36:33 GMT</span>
+          </div>
+          <h3><a href="https://news.google.com/rss/articles/CBMicEFVX3lxTE5wdVRQbWx6bFZlb0xaTlZ4STlMS1ZRbEM2ektIVTg5S3lFTjlHc2s2dURVX2NGdmp6ZWRidVhZNmxJWkxER1VGcUpudHNNSFR4NjlXejBnV3Z3R2FoeTdPc1d5NzhVdmtRZ3hiZDFzbXk?oc=5" target="_blank" rel="noopener">TrendForce Cuts AI Server Shipment Forecast Again as US Curbs on Remote GPU Access Bite - XenoSpectrum</a></h3>
+          <div class="tags"><span class="badge cat">INSTITUTION_REPORT</span></div>
+        </div>
+        
+        <div class="card" data-cat="INSTITUTION_REPORT" data-expert="0">
+          <div class="meta">
+            <span>TOKENPOST</span>
+            <span>Thu, 24 Dec 2026 03:39:00 GMT</span>
+          </div>
+          <h3><a href="https://news.google.com/rss/articles/CBMiWEFVX3lxTE9MYzVBQVdKQUNvQ2NFellxV1lxbFJ4U2FZeFlrc0d1UWdiTEM2UnlJamk0REppYTA0SFdDWWktZ25wdmxQaUIyaE9xQ1RzY0pVTUIySHFqTi0?oc=5" target="_blank" rel="noopener">TrendForce Cuts 2027 AI Server Shipment Growth Forecast to 28%–29% - TOKENPOST</a></h3>
+          <div class="tags"><span class="badge cat">INSTITUTION_REPORT</span></div>
+        </div>
+        
+        <div class="card" data-cat="INSTITUTION_REPORT" data-expert="0">
+          <div class="meta">
+            <span>news.lavx.hu</span>
+            <span>Mon, 02 Nov 2026 08:00:00 GMT</span>
+          </div>
+          <h3><a href="https://news.google.com/rss/articles/CBMikgFBVV95cUxPdHJxZzdpb1Y4UHlzcE5rcC1fMndxT2FwNk1vWXk3WXplMUpOamRkbDF4Rmo4aFRMUWx1M2Nub1NjVXRSMUwtVU83azYwdEhuOURKcG1lUWJxWE5DNUN5QUFiMmw0c1VUR2cyMGw4SnZDWnJiVEJHN0ZteDhWVGFlVWV4czJrUkk2dVZSRFFmT0lzZw?oc=5" target="_blank" rel="noopener">YC Labs Open Source AI Projects Expand Tooling for Founders - news.lavx.hu</a></h3>
+          <div class="tags"><span class="badge cat">INSTITUTION_REPORT</span></div>
+        </div>
+        
+        <div class="card" data-cat="INSTITUTION_REPORT" data-expert="0">
+          <div class="meta">
+            <span>The Manila Times</span>
+            <span>Thu, 15 May 2025 07:00:00 GMT</span>
+          </div>
+          <h3><a href="https://news.google.com/rss/articles/CBMi0AJBVV95cUxQMmRYcnI4SWdQOEs1Uk52aTFpN21nbmJGZ2tjdFVreFlhQkFCQTliSGY3TjJJM2w2T0tCNFZGOUZmVVFXRWpoYUZoZWRWZ291MVdXUWRqd3IzLXhlLWptOGc2R29GMnVzbTEtR2xvYUlrMlZqVUlvVHJBQldaLVRrdHpIUWJVOHQ4RlBhazBySk8xekdkbGFJbzdHaktQb3VGUHNwdXVqZE51Ry0taVpUelVvLXRyT1o0R3c2b21pOGdFUmhfbjVuSGpiYkJZYlIyaWs0QXdfcG5BSUE2aDI2ZjA4bFRWTDNRdEhjSEd0SGFkb0FtdE10Ym4ycFA3TGpXQjVGOEoyTkswMEt1RkNxVTdYc3o1UElSMjJMNlhRZ0YxbEZQdFNVRGgxMXp0SjdEaElSeER0VmZlQktOaVNYa3g0WU9uNHQ4SlY2NkRiWXbSAdYCQVVfeXFMUFlOcGJLWWFxRkMwbmJ1SVA3d1loUDExQS1lMnRpSmd0UVVDVm5RNUtsSm14S2RyYk5MX3VGN3o3N0xNdGhBdXYyWFp6b1hmdDd4Y2dpallvTktuZ1VmZjdVMlF0dXJDNWRtMGFrT2VpMVB3SkM4WEM5b1JxNU9MREswRTFybnhDSjBPTWFBY3dnTjBBbjVFZ1dFS2hZaFRBRGtWOWxKNFNFWDU3RTY0MGJUTWxmNGxfSWVzNGgwcU1qQXVOaVRvQnFOX2QtQUNwY3pTMlpUaUE3X29vSzh3QldwYlpWT0REQWdRdk45ZnNHdGJXSTBZZ1ZfQVB2cTFqdU9HRl9CVXpVZjZJajFDQ1lXNTBoUFpNUzUyMjlyV1c4WDNyYUNRVUJvRUc0QnZ1SGZqR2tYdHo5MWI0SnVZZTQ2Yk1PQ3JQRU9fenpDWDRHZTVIV21n?oc=5" target="_blank" rel="noopener">Geopolitical Tensions Fuel a Wave of AI Chip Independence as US and Chinese CSPs Race to Develop In-House ASICs, Redefining the Market Landscape, Says TrendForce - The Manila Times</a></h3>
+          <div class="tags"><span class="badge cat">INSTITUTION_REPORT</span></div>
+        </div>
+        
+        <div class="card" data-cat="INSTITUTION_REPORT" data-expert="0">
+          <div class="meta">
+            <span>TrendForce</span>
+            <span>Wed, 08 Mar 2023 08:00:00 GMT</span>
+          </div>
+          <h3><a href="https://news.google.com/rss/articles/CBMicEFVX3lxTFBvXzVSeGZ3X01wVDBJOEJvX2Z5SkV1alo0WDdYNTItOXprTHk4WlQ0VFg3OGFLRUFGZDVmS04zUW9aYTJLZHNRdndKd0lQMC1JTmxzYXJRM1JfYWJCRV9RWld2RzVVQ1cwRjJ1eVl2VHA?oc=5" target="_blank" rel="noopener">Shipments of AI Servers Will Climb at CAGR of 10.8% from 2022 to 2026, Says TrendForce - TrendForce</a></h3>
+          <div class="tags"><span class="badge cat">INSTITUTION_REPORT</span></div>
+        </div>
+        
+        <div class="card" data-cat="INSTITUTION_REPORT" data-expert="0">
+          <div class="meta">
+            <span>TrendForce</span>
+            <span>Wed, 05 Jul 2023 07:00:00 GMT</span>
+          </div>
+          <h3><a href="https://news.google.com/rss/articles/CBMicEFVX3lxTE4wa3dPR01nbFYyVzJFY1pLQVNXNDBfeURzUGJKeHZIVVpKVnlKdjJINjNlLTFjNFQ3ZlZVdEJGNWt6YnJXYktYd3ZNdFNhTkJWc0lidGJERkI3RW5sMzZrczFZakdNYnpmRTV3aV9YT24?oc=5" target="_blank" rel="noopener">Despite Export Ban on Equipment, China’s Semiconductor Expansion in Mature Processes Remains Strong, Says TrendForce - TrendForce</a></h3>
+          <div class="tags"><span class="badge cat">INSTITUTION_REPORT</span></div>
+        </div>
+        
+        <div class="card" data-cat="INSTITUTION_REPORT" data-expert="0">
+          <div class="meta">
+            <span>TrendForce</span>
+            <span>Fri, 14 Feb 2025 08:00:00 GMT</span>
+          </div>
+          <h3><a href="https://news.google.com/rss/articles/CBMiZkFVX3lxTFBHYmlMODJia0lwRWpMVU9nOFJfTnhhZzdZcGtmZGVwNDNSMDh1OTl3dlpGQi1oV2ZuTnhMTmVMNV93SVgwWGNHbHdHbjVaal84SDd5WlI5V0JBeFVmQVhoa29leXZ2Zw?oc=5" target="_blank" rel="noopener">CXMT’s Rapid Expansions Impacted by US Export Controls; Challenges Arise for Advanced Processes and Market Deployment - TrendForce</a></h3>
+          <div class="tags"><span class="badge cat">INSTITUTION_REPORT</span></div>
+        </div>
+        
+        <div class="card" data-cat="INSTITUTION_REPORT" data-expert="0">
+          <div class="meta">
+            <span>TrendForce</span>
+            <span>Fri, 05 Dec 2025 08:00:00 GMT</span>
+          </div>
+          <h3><a href="https://news.google.com/rss/articles/CBMiZkFVX3lxTFBINUhERWtXZnFjb1NLYTJjY25WM0I5czR4THB0VlRLRllwMXlhbE5vMGsyTG5ZTUVHbFZGNmYtUGt4b2IzbU93eXBjUTRVbFpXUUJTMVNfb0tMUzRxUDRpN3d2LXgzZw?oc=5" target="_blank" rel="noopener">2026 Outlook: CSP &amp; NVIDIA Drive Arm Server Rise - TrendForce</a></h3>
+          <div class="tags"><span class="badge cat">INSTITUTION_REPORT</span></div>
+        </div>
+        
+        <div class="card" data-cat="INSTITUTION_REPORT" data-expert="0">
+          <div class="meta">
+            <span>TrendForce</span>
+            <span>Thu, 16 Oct 2025 07:00:00 GMT</span>
+          </div>
+          <h3><a href="https://news.google.com/rss/articles/CBMiZkFVX3lxTE5rZ1J4NXNkM01kTkl2VE5GdExoVFI2TTRkVVJwck53T2FiUTd1bmJYbjhpZm1wZDh0X0haNXh6LVo1bWE0bFhoUWVoSUo5THg1UHNyQ29EdEJiN3ZiRUYwWEtZbl9Cdw?oc=5" target="_blank" rel="noopener">AI Data Center Capex Breakdown and Future Outlook - TrendForce</a></h3>
+          <div class="tags"><span class="badge cat">INSTITUTION_REPORT</span></div>
+        </div>
+        
+        <div class="card" data-cat="INSTITUTION_REPORT" data-expert="0">
+          <div class="meta">
+            <span>EE Times Asia</span>
+            <span>Mon, 14 Dec 2026 03:22:39 GMT</span>
+          </div>
+          <h3><a href="https://news.google.com/rss/articles/CBMingFBVV95cUxPb0pSTUdPdm5RM0VfY0dKN0lpSTV0MUFRWXNveGV1bU5TWFZBdXlfaVBJNXlQeEZDbmViY0lrZEwzYXBNNlI1ZWhOQS1DYXh6XzNHajRQcVFuem5BQTVyakk5U1J5T0xnaW8zWDI5ZnZNM0prNXd6ZnFJV1FjclI5QXdPek1RRVZzdW10c1BkNGV5TTY1OUY0X3lTeTdvZw?oc=5" target="_blank" rel="noopener">TrendForce: AI Will Continue to Reshape the Global Tech Landscape in 2027 - EE Times Asia</a></h3>
+          <div class="tags"><span class="badge cat">INSTITUTION_REPORT</span></div>
+        </div>
+        
+        <div class="card" data-cat="INSTITUTION_REPORT" data-expert="0">
+          <div class="meta">
+            <span>TrendForce</span>
+            <span>Fri, 26 Sep 2025 07:00:00 GMT</span>
+          </div>
+          <h3><a href="https://news.google.com/rss/articles/CBMiZkFVX3lxTFA3Nnd1OGUtaGl2bkpLaHdNbjJDVlAyRFBuUnVmNFF6V0JodG13U3dlMFVjX3Jxc1NUc2ZZcU9Hc0tuemNmTEVsbGg5QkpDT3djeHBYd3EwTnZlTmVReDBzRk80MmpMdw?oc=5" target="_blank" rel="noopener">Global AI Server Trend for 2025: CSPs Expediting Investment and In-House ASICs - TrendForce</a></h3>
+          <div class="tags"><span class="badge cat">INSTITUTION_REPORT</span></div>
+        </div>
+        
+        <div class="card" data-cat="INSTITUTION_REPORT" data-expert="0">
+          <div class="meta">
+            <span>TrendForce</span>
+            <span>Mon, 24 Nov 2025 08:00:00 GMT</span>
+          </div>
+          <h3><a href="https://news.google.com/rss/articles/CBMiygFBVV95cUxOVldnU09XVWNISGNsYmt0TW5NVk15ZVdwYU9kMHdtaC1ZenJQOEg1MEdmVjlFXzJucnNNdFJJYzVqa2Vqam1NcXhNY0Q3SWc2YldPeU52dWZkUDRnM18xcXdBNnQ2SHpTQ3VfcjJLTlA1SkhqZ3U0cG5MTXFlQ1JWZXRLUm1udnNqUm5uMk0wcHJNbTI0SWZfMXNVd1R5RlVFTlUxZ0I4OFZXMXFMNE92TGpMb0ZwSFppMEJpVlc5VUR5M3VhM1A5OWdn?oc=5" target="_blank" rel="noopener">[News] What Is Glass Fiber Fabric and Why Is T-Glass Critical for AI Servers? A Deep Dive - TrendForce</a></h3>
+          <div class="tags"><span class="badge cat">INSTITUTION_REPORT</span></div>
+        </div>
+        
+        <div class="card" data-cat="INSTITUTION_REPORT" data-expert="0">
+          <div class="meta">
+            <span>TrendForce</span>
+            <span>Mon, 20 Oct 2025 07:00:00 GMT</span>
+          </div>
+          <h3><a href="https://news.google.com/rss/articles/CBMiZkFVX3lxTE1IUC1aY0t6Y1h1b0RNc0k3Unl0ckdULWc0blYtbk9JZXI1MFM5UFFaZ2dQeGx2NHZubTBQUnNqSXB2MHMwVWNVSE85Rzh5Q25UX3ozTWo0RldZX1NYbzdJZWdlTllSdw?oc=5" target="_blank" rel="noopener">2025 Global AI Data Center Interconnect Trends - TrendForce</a></h3>
+          <div class="tags"><span class="badge cat">INSTITUTION_REPORT</span></div>
+        </div>
+        
+        <div class="card" data-cat="INSTITUTION_REPORT" data-expert="0">
+          <div class="meta">
+            <span>TrendForce</span>
+            <span>Mon, 17 Nov 2025 08:00:00 GMT</span>
+          </div>
+          <h3><a href="https://news.google.com/rss/articles/CBMi4wFBVV95cUxPWGdKbXI0WkpLN2pkN3F2MWQtZGlRWngzVlF2Wldsb2lQcVNCN3l6SkVJS0M1VWJZZUJCZzhjQ3Fjck5TMFlnZ0VHWHh3MG1fV25rOEZxT21RU0VfZnJjSVFsOHExbDJzczhWbURHMFd2QXFZMHNiaEZrWVdLd1dPRVhkeUJqM1N5dXhLay1CU1J2TjlfYXBhYUt4ZnBNdkNQUDZQd0k3Z3NSNzBnaGVQa3R0bUlYWndnRDVmUnRrTkRtNkN6QnB4QXJHRm9uYVE3RUpIb0s4ZUh5QUlGdi1rUW9hTQ?oc=5" target="_blank" rel="noopener">[News] NVIDIA Reportedly Preparing to Sell Full AI Server Systems in 2026, Raising Margin Risks for Partners - TrendForce</a></h3>
+          <div class="tags"><span class="badge cat">INSTITUTION_REPORT</span></div>
+        </div>
+        
+        <div class="card" data-cat="INSTITUTION_REPORT" data-expert="0">
+          <div class="meta">
+            <span>TrendForce</span>
+            <span>Mon, 21 Sep 2026 07:00:00 GMT</span>
+          </div>
+          <h3><a href="https://news.google.com/rss/articles/CBMiX0FVX3lxTE9WSW5HUy1UMW1MLUVvTjNaQV9PQTc4LWNfazRTcWZvYkFpZnlnSjdKMTdRdkhoX1dUR2NON3VNMGVsVmtGcmZtSldTUGg2dThWcktUR1B3SjVCZm84WWRn?oc=5" target="_blank" rel="noopener">Weekly Radar 002: eSSD Demand is Reshaping NAND Supply - TrendForce</a></h3>
+          <div class="tags"><span class="badge cat">INSTITUTION_REPORT</span></div>
+        </div>
+        
+        <div class="card" data-cat="INSTITUTION_REPORT" data-expert="0">
+          <div class="meta">
+            <span>TrendForce</span>
+            <span>Thu, 20 Nov 2025 08:00:00 GMT</span>
+          </div>
+          <h3><a href="https://news.google.com/rss/articles/CBMiZkFVX3lxTFA2VXJXWjl1LWNhWmNRSHBFVUcxMk1ZOTh4UUZreW5MOG1aTV9UaG1PbFBlQ1Y2T1R5ZVhQdUFiXzZTVGZ3UTZOZGMxOG1NSlJtazgzOG02bGVhN2xRMERwZjlHMFZPUQ?oc=5" target="_blank" rel="noopener">2026 Global Data Center Trends: Rack Solutions - TrendForce</a></h3>
+          <div class="tags"><span class="badge cat">INSTITUTION_REPORT</span></div>
+        </div>
+        
+        <div class="card" data-cat="INSTITUTION_REPORT" data-expert="0">
+          <div class="meta">
+            <span>TrendForce</span>
+            <span>Fri, 20 Nov 2026 08:00:00 GMT</span>
+          </div>
+          <h3><a href="https://news.google.com/rss/articles/CBMi4wFBVV95cUxPdDJnRWRweEEwOVhERGNpUzBXbXU1VFpYd0V1bWNfdnZVcUNFejlqU01yTTh5LW84VE10cjZvQmh5US1nWHFzaEFBZTBQdlZkWElNVXZfb1lCcW81R0laWkhtVm4zYm9xRUlobTlNWUNXdi05OTJJa2JtOFljaUR0X3oxaTZwUk5GVGxjSlo2Z25FbEhfUXJWRUVmTXNDOGpRd2FpcWg3dEJtSUZObDhFWHBPZDNjOVotOW9ZQUpSQWJuT1RlQlE0ajZTZlNWanF0V0dfaW50UFlGWTNXbm10VHFFdw?oc=5" target="_blank" rel="noopener">[News] TSMC, Samsung Reportedly Pause China Consumer Chip Shipments Under New U.S. Rules; 16nm Orders Affected - TrendForce</a></h3>
+          <div class="tags"><span class="badge cat">INSTITUTION_REPORT</span></div>
+        </div>
+        
+        <div class="card" data-cat="INSTITUTION_REPORT" data-expert="0">
+          <div class="meta">
+            <span>TrendForce</span>
+            <span>Mon, 21 Dec 2026 04:34:48 GMT</span>
+          </div>
+          <h3><a href="https://news.google.com/rss/articles/CBMi9wFBVV95cUxOekNJb1Vybl9HLVN0VU5mdkMxQ3pkaDJPdzEyMHdVS3NVT2dBVm92MGJMekFMdFlwenh1ZHNRTmVoVmZnbF9ta1NfUy01N0dQNVRpZmZTWWNuVW5ZTGFSUXVMalY3TUpXekd2VTA3RkJnVUtDSDZQSFFmcWwzaEh6OGc4aXB3ckx6SHJoRks3dF90cTRrVVdNU3FWOWYyNU9Jal9PM3pfNzgxbm5McXRkVlNoblhaQ3VweTJBU2JsS2VzWnRzTGxuMlpPNWJ4Xzg5Q0pHSm43QkZQSVUzNEFJYnEwVS1JaG13TDJVU0xla1FBRU9qRTFN?oc=5" target="_blank" rel="noopener">[News] U.S. Senate Clears Semiconductor Export Curbs in Surprise Move, House Vote Expected Monday - TrendForce</a></h3>
+          <div class="tags"><span class="badge cat">INSTITUTION_REPORT</span></div>
+        </div>
+        
+        <div class="card" data-cat="INSTITUTION_REPORT" data-expert="0">
+          <div class="meta">
+            <span>TrendForce</span>
+            <span>Tue, 08 Dec 2026 08:00:00 GMT</span>
+          </div>
+          <h3><a href="https://news.google.com/rss/articles/CBMi5gFBVV95cUxNYlluWkVMOXplM0VfNVEtZDlDc3RiNVJQM2tsd0g0ejZWZkV4dC1iUnowTUhkSjQzLUNoNnJJeW5GdzBUdzFGTDhKNDk3amxwQ2tWVlViVVRoUU9aSDNab3lFeVlqbjI3TU1hUnJiejJuMEQtZVhkelVDbGlKV2VkYmFmcXpDU0xubzZOa1RhT0ItYjAxYktmM1p1cHBnNllncjlpc0FETmpkdWdCbkR0cnAydklyY0JvdWZKdXhtU1JTSmVlMHFpb0xhVUtTMWNpUkVLendHMUNCOXhRMXNFWXpYN2JZdw?oc=5" target="_blank" rel="noopener">[News] AMD Sees Less China AI Exposure Than NVIDIA, Cites PC and Gaming Sales, Maintains 80%+ 2027 Growth Outlook - TrendForce</a></h3>
+          <div class="tags"><span class="badge cat">INSTITUTION_REPORT</span></div>
+        </div>
+        
+        <div class="card" data-cat="INSTITUTION_REPORT" data-expert="0">
+          <div class="meta">
+            <span>TrendForce</span>
+            <span>Thu, 25 Jun 2026 07:00:00 GMT</span>
+          </div>
+          <h3><a href="https://news.google.com/rss/articles/CBMi0gFBVV95cUxQSzNNcHc2TmZ1S2RmbThZY1hDM0x3VGJUdzBlN3BaOER1UUtwUTg0b1FtS3ZGTzR1N003SjBocnlSeUtZUTJiRC12UmQzUjhOS3RLS09CUDRTNmhKcnJua3Y4bjVFVk92X2lvaFF6QTJtaXE5Tmtld3V3UWxoby1nMnQ2OTJKTkxPY2hvT2drc0h6dlktQi05SzE1QXlQSFFPNzZoU1RwNGZqbjFRZTU0Qmd3ZGVybmNBVGJ3ZU1wUVFMNkw4blBqY3J1MTNIT0dRTkE?oc=5" target="_blank" rel="noopener">[News] Qualcomm Reportedly Plans China AI Chip Push With Export-Control-Compliant Custom Chips - TrendForce</a></h3>
+          <div class="tags"><span class="badge cat">INSTITUTION_REPORT</span></div>
+        </div>
+        
+        <div class="card" data-cat="INSTITUTION_REPORT" data-expert="0">
+          <div class="meta">
+            <span>EE Times Asia</span>
+            <span>Wed, 16 Sep 2026 07:00:00 GMT</span>
+          </div>
+          <h3><a href="https://news.google.com/rss/articles/CBMijgFBVV95cUxNSzEydUdXMmpaYzZDd3FPVXRRQTdxQWhKNUlXNDViNXF4MmVxdWFWVDVDZG5xWnBnWWdrN0ZsMVlleEVJS0FSdlU1NThpTUtzV3d5NGc5RGxrVlphQlVhdk1xbTZaek54WG1qTkVDRTg2ekFnZHRLQkRWcTlranNrOGJTTVZHZWtRVTJiUHJB?oc=5" target="_blank" rel="noopener">TrendForce: AI Demand Drives Sharp Split in NOR Flash Pricing - EE Times Asia</a></h3>
+          <div class="tags"><span class="badge cat">INSTITUTION_REPORT</span></div>
+        </div>
+        
+        <div class="card" data-cat="INSTITUTION_REPORT" data-expert="0">
+          <div class="meta">
+            <span>finance.biggo.com</span>
+            <span>Fri, 04 Dec 2026 08:00:00 GMT</span>
+          </div>
+          <h3><a href="https://news.google.com/rss/articles/CBMidkFVX3lxTE1qTGZUb0N5akJsaFIwdHdRRTkydjdnZS1SLTFnRUp1LWFSaDRKVEFGNzBfYTRLQS1xeDZ5YWJNVGhCQUI3RTg3WnhCMnBnRC1pREV6LThSMkdjbHRYdEc3aVFYMHBsWFNsM1I4MmRLMkR0ampQREE?oc=5" target="_blank" rel="noopener">TrendForce Cuts AI Server Outlook, Trims 2027 Shipment Growth to About 30% - finance.biggo.com</a></h3>
+          <div class="tags"><span class="badge cat">INSTITUTION_REPORT</span></div>
+        </div>
+        
+        <div class="card" data-cat="INSTITUTION_REPORT" data-expert="0">
+          <div class="meta">
+            <span>EE Times Asia</span>
+            <span>Mon, 30 Nov 2026 08:00:00 GMT</span>
+          </div>
+          <h3><a href="https://news.google.com/rss/articles/CBMiigFBVV95cUxPMGpOeGdKYjd1SjJFaWNjOWdicUUxOFJLeVhNSkNqbGViY2VTX2g1SmlmNmd2TDlFWEZTaVo0dks5SURKUmxsc2g0Q0U2blNYeE4zV0NxN1JtVFJXemo0OFhDRjNoWF90c3drN2M3cEh1SmlFWU9ENGRhMVJ5UDhUVXhVd3hzNkMydkE?oc=5" target="_blank" rel="noopener">TrendForce Warns of Potential DRAM Price Declines in 2028 - EE Times Asia</a></h3>
+          <div class="tags"><span class="badge cat">INSTITUTION_REPORT</span></div>
+        </div>
+        
+        <div class="card" data-cat="INSTITUTION_REPORT" data-expert="0">
+          <div class="meta">
+            <span>Taipei Times</span>
+            <span>Tue, 20 Oct 2026 07:00:00 GMT</span>
+          </div>
+          <h3><a href="https://news.google.com/rss/articles/CBMidkFVX3lxTE5KQmI2NXQ2RnpKMkl0RWFxcWwzNHhnN01CU1F6VTcxWS1LQk9yaGgycnFyaURpWE56bUZ0Wm5aNF95cHJEOXpzaU9DSTYwUGlaNk43d2poWjg3YlZsMTNqUEdIVmw0Y2VQYzV0ZFpZeWMxNEw4eUE?oc=5" target="_blank" rel="noopener">Shipments of AI servers expected to grow: TrendForce - Taipei Times</a></h3>
+          <div class="tags"><span class="badge cat">INSTITUTION_REPORT</span></div>
+        </div>
+        
+        <div class="card" data-cat="INSTITUTION_REPORT" data-expert="0">
+          <div class="meta">
+            <span>TrendForce</span>
+            <span>Mon, 21 Sep 2026 07:00:00 GMT</span>
+          </div>
+          <h3><a href="https://news.google.com/rss/articles/CBMiZ0FVX3lxTE8wbmR1cDhWdlFRNWUwR1ZhTkN5VVRUcktqQ0loekh6MDRYVDJqY1dja3pMcTdISjFFeEdnTGVtYVQ1WnVZcVBqeF9INnF2dDBVRk5NSElETGh1MFZhQ21vdzVjSGRyZG8?oc=5" target="_blank" rel="noopener">NVIDIA Rubin Ramp Delayed to 2027 on HBM Snag - TrendForce</a></h3>
+          <div class="tags"><span class="badge cat">INSTITUTION_REPORT</span></div>
+        </div>
+        
+        <div class="card" data-cat="INSTITUTION_REPORT" data-expert="0">
+          <div class="meta">
+            <span>news.lavx.hu</span>
+            <span>Mon, 14 Dec 2026 00:32:11 GMT</span>
+          </div>
+          <h3><a href="https://news.google.com/rss/articles/CBMi0gFBVV95cUxQdWNHZDAyWkNTRU1tRW9BRTlVRlFWOUZYUWFwR2EzTW1OMjRlVkktdmk3YXQ4cUlqWGlvOVdXdldKay1CSWhzcXZtRVRia0lWSlFHb0F3RDBuMDNfNG5pOERmdmtyclZ6ZE8tREZiNWs2bkdoX1hNUURmRllhUlAtWk1sR0tWN3dha3FTY0xQanJoQnQwbmg5Nkhya1ZTdV9pQVFibzNjbFpRVEo3MzlCd2RsZG90amJqSkRjSUxnbnN1eTFJQTlaRzlYYTRSSXJpOWc?oc=5" target="_blank" rel="noopener">TrendForce Cuts 2027 AI Server Growth to 30% as US Export Rules and Midterm Politics Cloud Data Center Plans - news.lavx.hu</a></h3>
+          <div class="tags"><span class="badge cat">INSTITUTION_REPORT</span></div>
+        </div>
+        
+        <div class="card" data-cat="INSTITUTION_REPORT" data-expert="0">
+          <div class="meta">
+            <span>TrendForce</span>
+            <span>Thu, 30 Apr 2026 07:00:00 GMT</span>
+          </div>
+          <h3><a href="https://news.google.com/rss/articles/CBMiZkFVX3lxTE5mbDdQNW9pYm9kcVItNWZWSGlmNmFpMXh1ZnB4NEt0V0FSLWdxSGpYLVBGQmxDX1gyOVRlTTFlMS0xZzdNc2VtTDlWZjVORW05V3RPR3F4V0VaZzkyWEFhNE9TZTMzUQ?oc=5" target="_blank" rel="noopener">Optical Interconnect Supply Chain Restructuring and Opportunities in Response to Expanded US Export Controls - TrendForce</a></h3>
+          <div class="tags"><span class="badge cat">INSTITUTION_REPORT</span></div>
+        </div>
+        
+        <div class="card" data-cat="INSTITUTION_REPORT" data-expert="0">
+          <div class="meta">
+            <span>TrendForce</span>
+            <span>Wed, 10 Jun 2026 07:00:00 GMT</span>
+          </div>
+          <h3><a href="https://news.google.com/rss/articles/CBMi_gFBVV95cUxNTy1fSy1iQlQyS3MtRXVvdThlSDVMT1NhUVJqQXBZc21WUlRUa0dRdWU1bEhaSlM3cVNnZHgyV1VKSFJxeVI5TEh6OV81d0Z5MkhmeFJPQmstZDVvNXhuVTBVYjlhRUpDZUtLaUhhZS1jcldubDZQdXRDRU1qSlZqSWhHeUN3eFZSOXl6ZmxKR01ROWtQNXU2WjBpODRqdlAyQWhUd3FvU0pBT2lGMW1Ob2h1NkNua1A0RTI4MVMtSnV4ZVZEaG53dXRLcmQ3OEdjVjZ1cExYZWZzbmhBb0VmVWZ1SGh0ZlB2dlZndjVSYlJYanRFUWhIenlQV3hHQQ?oc=5" target="_blank" rel="noopener">[News] Taiwan Reportedly Mulls Tighter AI Chip Export Rules on China Beyond Huawei, Raising Risks for Server Makers - TrendForce</a></h3>
+          <div class="tags"><span class="badge cat">INSTITUTION_REPORT</span></div>
+        </div>
+        
+        <div class="card" data-cat="INSTITUTION_REPORT" data-expert="0">
+          <div class="meta">
+            <span>BigGo Finance</span>
+            <span>Fri, 04 Dec 2026 08:00:00 GMT</span>
+          </div>
+          <h3><a href="https://news.google.com/rss/articles/CBMidkFVX3lxTFB2M0tOQWZZaU1VTUVkSGpRXzRUbmNwVFNIdHB3NnUwVktYSHd1ZFA1aGUtVXBPOEF1bkVEWnJHdTZVdnJTS3ZwNXBXMXRuaGVyT2VsSlZTU01nSmFQQ09PREVKQXN6OEJhM1pBcDR0aVpNTG5CQnc?oc=5" target="_blank" rel="noopener">TrendForce Cuts 2027 AI Server Shipment Growth Forecast to 30% as Component Shortages and Export Controls Bite - BigGo Finance</a></h3>
+          <div class="tags"><span class="badge cat">INSTITUTION_REPORT</span></div>
+        </div>
+        
+        <div class="card" data-cat="INSTITUTION_REPORT" data-expert="0">
+          <div class="meta">
+            <span>TrendForce</span>
+            <span>Wed, 18 Nov 2026 08:00:00 GMT</span>
+          </div>
+          <h3><a href="https://news.google.com/rss/articles/CBMi3gFBVV95cUxPYXBpT2JmTlNxLURMcjVkeUY1VFo0VXVTMzJwNjRSRDlxZEdDdElCMVJjUW52OFFHbmhobTFaY2VWT0cyenZaNG0xU2xKTjI4S0o0V2NKODZOUF9UQ3pOeVNlZTkxeWlzLUZnWkJhTXBYdFk5U3QwUHZqWjEwMHBjRUdPVVVOX05qVFNpc2xrUVgwZnFRbnVaOUlZOGI0Um5TZVpFR1pTaFR6YklUc0EyVXJQSWtkcHRpMFlOTlJNRDJHa21WTXRBbXlHY2NjdkNuWFBkS1V6NDRGc3N0UXc?oc=5" target="_blank" rel="noopener">[News] U.S. Tightens AI Chip Export Rules: What the Changes Mean for TSMC, ASE, and Taiwan’s AI Supply Chain - TrendForce</a></h3>
+          <div class="tags"><span class="badge cat">INSTITUTION_REPORT</span></div>
+        </div>
+        
+        <div class="card" data-cat="INSTITUTION_REPORT" data-expert="0">
+          <div class="meta">
+            <span>TrendForce</span>
+            <span>Mon, 16 Nov 2026 08:00:00 GMT</span>
+          </div>
+          <h3><a href="https://news.google.com/rss/articles/CBMiZ0FVX3lxTE9QekQ4S3NEaUVVVFczRVdPZmRteDJPa2hiZXVsT0pLQ1AwdjRKd0ZEYzRHN2pqa0lxOFFfNllEUlFVUVhtQ0hhUy05UzFON3RPWG5YTW9ERUpBaDJybEZoLXN1UVJiZlk?oc=5" target="_blank" rel="noopener">AI Server Outlook: 30% Growth Expected in 2027, but Supply Chain Prospects Diverge - TrendForce</a></h3>
+          <div class="tags"><span class="badge cat">INSTITUTION_REPORT</span></div>
+        </div>
+        
+        <div class="card" data-cat="INSTITUTION_REPORT" data-expert="0">
+          <div class="meta">
+            <span>TrendForce</span>
+            <span>Mon, 30 Nov 2026 08:00:00 GMT</span>
+          </div>
+          <h3><a href="https://news.google.com/rss/articles/CBMiX0FVX3lxTE9TOENXRkZXV092VUtJREUybXNoUHQwT0JLeW55cFF2UFdpZTFqcFI1LUNWdjNHTmZJOHdmTUdqY0hEZER4eHlBM0JFUzZiTEgtc01VRFRQcldmZVhtYkV3?oc=5" target="_blank" rel="noopener">Weekly Radar 012: MLCC Prices Expected to Rise Despite Weaker Consumer Orders - TrendForce</a></h3>
+          <div class="tags"><span class="badge cat">INSTITUTION_REPORT</span></div>
+        </div>
+        
+        <div class="card" data-cat="INSTITUTION_REPORT" data-expert="0">
+          <div class="meta">
+            <span>MLQ.ai</span>
+            <span>Wed, 23 Dec 2026 15:09:19 GMT</span>
+          </div>
+          <h3><a href="https://news.google.com/rss/articles/CBMimAFBVV95cUxOTmNxRW02cEpfalZFaW1xRkJHOFJjakg4d2N2WVY0Q3NGa080UHBHbC1JM1EwWnRacEF3TXRGXzM4emw4ejVIckdzRHI0cWR1QTlXV0lwOVlGbG5EUDREa1FyaFNiSENjbTVFQ21xTXB5eGhRUDk2cEJjSmdnSXVGeWN2R0liaERXbnJkaWUzRnBEOHp4S3FwTQ?oc=5" target="_blank" rel="noopener">TrendForce cuts 2027 AI server growth forecast to 28-29% on US chip curbs - MLQ.ai</a></h3>
+          <div class="tags"><span class="badge cat">INSTITUTION_REPORT</span></div>
+        </div>
+        
+        <div class="card" data-cat="INSTITUTION_REPORT" data-expert="0">
+          <div class="meta">
+            <span>news.lavx.hu</span>
+            <span>Wed, 23 Dec 2026 10:32:28 GMT</span>
+          </div>
+          <h3><a href="https://news.google.com/rss/articles/CBMirgFBVV95cUxQQmFrRjJDZ2JSX1ducnlrc2lIQ3BXUXlzc2g2TGU4Z3pfZV9qd2pBZ2RFUzU0OGJoOEVxWm5HMS1KUUp5emxnUnN3TDVpVHAzb0V5QTAyMGpzUDdMWlpYaGZFbmNLWkMxWjZhTVU3VE52M3NNYTJzNEQ5XzNtaU9ybElIMTRwTnZrT3JUS0RBVF9PWEhfSFNZeFlUNGNsRW1RRS1Yc0tYR1Z2WGVZdnc?oc=5" target="_blank" rel="noopener">TrendForce Cuts 2027 AI Server Growth Forecast to 28-29% Amid U.S. Export Controls - news.lavx.hu</a></h3>
+          <div class="tags"><span class="badge cat">INSTITUTION_REPORT</span></div>
+        </div>
+        
+        <div class="card" data-cat="INSTITUTION_REPORT" data-expert="0">
+          <div class="meta">
+            <span>TrendForce</span>
+            <span>Thu, 26 Nov 2026 08:00:00 GMT</span>
+          </div>
+          <h3><a href="https://news.google.com/rss/articles/CBMi9AFBVV95cUxPS1JMVTNIalFoQmxGQ3pyS2tTazJBanNIYWNjTmxfay1YYlJhNmN1VXQwc3pZblgzeGhXU2FyMFk4c2xOcXF3Z0Q5UE1QWG5hMnB0bHhLbzJnSEF0UHhVOVVhNnRHM0hCc25oaGlJZGVXMzBRMzdtNS1mRnc5UElTT0JFMDdLa2M5U0lTcUNlVHlPZy1QaTJTNDRzZ3RMRzJYZGxYNEhIWVAyR3JsWklKS0FYMmlSRG54Ymt2ZG00X1JDeDdrTkZHRmtMT0xXU1hNU1JXTmVGbkRvRC1OWXZsRjRqSFhvQ0g0TTBmcl9iQ2dPR0R6?oc=5" target="_blank" rel="noopener">[News] NVIDIA Reportedly Suspends AI Server Shipments to Four Southeast Asian Countries amid Tighter U.S. Curbs - TrendForce</a></h3>
+          <div class="tags"><span class="badge cat">INSTITUTION_REPORT</span></div>
+        </div>
+        
+        <div class="card" data-cat="INSTITUTION_REPORT" data-expert="0">
+          <div class="meta">
+            <span>TrendForce</span>
+            <span>Thu, 10 Dec 2026 10:11:25 GMT</span>
+          </div>
+          <h3><a href="https://news.google.com/rss/articles/CBMi2AFBVV95cUxPc0xkX1ZPbEt2T3JIR2xYOWJhZW0xV1B5ZTVMQnp6bjYwSERLTktXckdkYkVxZUNZQVdIM0tZSDh6dmUydFVZYWdrTnV4NU40VV84YXI1Q25meHpnTkRDTHdYcjUzR2ExZGJRNHZHVlk1aFNYYnl4XzROQ3d4MkNfWlRjeGxodVFTRVZWcFZaUGR3YVFPeGNxU1hMMDhrUjBWTFN3REh2MnRQMEVWR0kwQnBjWm4xYkhvU2RNNVR1OV9VMnVlS2plUkhlYmZULV9yWEVVSlJKN2E?oc=5" target="_blank" rel="noopener">[News] U.S. NDAA Heads for House Vote, Eyes 18-Month Blackwell Ban on China and Tighter Curbs on ASML - TrendForce</a></h3>
+          <div class="tags"><span class="badge cat">INSTITUTION_REPORT</span></div>
+        </div>
+        
+        <div class="card" data-cat="INSTITUTION_REPORT" data-expert="0">
+          <div class="meta">
+            <span>TrendForce</span>
+            <span>Mon, 07 Dec 2026 03:57:55 GMT</span>
+          </div>
+          <h3><a href="https://news.google.com/rss/articles/CBMi4wFBVV95cUxPd3BQM3dwM1paOFJRUnN0cjh1TWo5UFgxTFBEelVWRlpFd3VLeWNrdC1BS1FBTzcxLTdFR3ZIVFNRdjUyemxWS0k0T1A5TTZFX3Fld083ZWhKdDRRMkxFNDhsaXNpUjdkVzNMQ3JlUHJoRzBLazVUVGxYcTUzaGVBSzN6TjB0SEdTUWRaMmMzeGZnd1F2cjhfQkRxWW9GOEFIWThPamRRdXpnZjlrOVpxVUZ1ak9HS1NPM25MUVpVYnpvY212RXB0ZldiOFZjLU42VDRFVGpXRjc1V3FEY0k5dk52Zw?oc=5" target="_blank" rel="noopener">[News] NVIDIA Probes Taiwan Shipments: AI Server Reportedly Freeze in 5 Markets, Foxconn, Wistron Largely Shielded - TrendForce</a></h3>
+          <div class="tags"><span class="badge cat">INSTITUTION_REPORT</span></div>
+        </div>
+        
+        <div class="card" data-cat="INSTITUTION_REPORT" data-expert="0">
+          <div class="meta">
+            <span>EE Times Asia</span>
+            <span>Mon, 07 Dec 2026 08:00:00 GMT</span>
+          </div>
+          <h3><a href="https://news.google.com/rss/articles/CBMirgFBVV95cUxOeXdZV1l1aGtlcDhFWGluVGZzemNBUU90SGMwbFJfLUFncGpOMlMxZG40VEZOYXdPRjVjRm9nRTFxWlJiRS1ELU1WTkMwY0trdjFVaTNlTXVIX2JkNk05QkpyYmNUZlk5Sk5oTGRabXhvelcwa0d0b0YyWkFyQ2o2d2MyaTNsaVNzTGhVOHVabXhna3kwQ1lkQlJ1TkVybi1nWnJZYkR1SG1TcHFwT0E?oc=5" target="_blank" rel="noopener">TrendForce Cuts 2027 AI Server Growth Forecast to 30% on Export Controls - EE Times Asia</a></h3>
+          <div class="tags"><span class="badge cat">INSTITUTION_REPORT</span></div>
+        </div>
+        
+        <div class="card" data-cat="INSTITUTION_REPORT" data-expert="0">
+          <div class="meta">
+            <span>TrendForce</span>
+            <span>Fri, 18 Dec 2026 08:00:00 GMT</span>
+          </div>
+          <h3><a href="https://news.google.com/rss/articles/CBMiZkFVX3lxTE95SGh3ZTNlN2tJV2IzVVJacnpOcmFfQjlpTHc3NzV6T0RMLTZ1eGRvMXpudGJ3SThjaFJBYV85MnAxX3RSSmFfNFE2M2FiZ2NzUG80ZzdjTU1EWDZjZ0pWQS15S01Edw?oc=5" target="_blank" rel="noopener">Neoclouds Under Pressure: AI Server Outlook Cut - TrendForce</a></h3>
+          <div class="tags"><span class="badge cat">INSTITUTION_REPORT</span></div>
+        </div>
+        
+        <div class="card" data-cat="INSTITUTION_REPORT" data-expert="0">
+          <div class="meta">
+            <span>TrendForce</span>
+            <span>Thu, 03 Dec 2026 08:00:00 GMT</span>
+          </div>
+          <h3><a href="https://news.google.com/rss/articles/CBMi9AFBVV95cUxNVkdQMU9hb3JJaWRKVWMxOWJObTItSDh5WXFvRDhmRTRfd1N1RnNKZmM2U0ltYWxvTjRCZk8zWlVNaWEzZEh1NkRzTWt5WDRGWjF6eVU4eVNaaWI2Z3BnOEQ5ZTJ2OHF1X2RfR21UU2hUT2xCREl3UWhUR0pFcm1lb1VaWXFCVU1PTm12QXBBOE1Mb0h3QVk2bHA3S3hhQWVqX0NyWUlDVTJVVWdxcGVaVml1RXRKZ21Idm84MGF2S3VmSXpNcWFjVTZzcTJscFQxdExLTWlYVENzVGlzREI5dEVOMWtwMmc2aDBGd0l5dWVrSDVU?oc=5" target="_blank" rel="noopener">[News] NVIDIA AI Server Suppliers Reportedly Seek Up to 100% Upfront Payment as Export Reviews Take 8+ Weeks - TrendForce</a></h3>
+          <div class="tags"><span class="badge cat">INSTITUTION_REPORT</span></div>
+        </div>
+        
+        <div class="card" data-cat="INSTITUTION_REPORT" data-expert="0">
+          <div class="meta">
+            <span>TrendForce</span>
+            <span>Thu, 24 Dec 2026 08:30:52 GMT</span>
+          </div>
+          <h3><a href="https://news.google.com/rss/articles/CBMid0FVX3lxTE9MNTM5aUZqNERfaFVWOXdFbktiNkVjMUZ3dzg5eDViNU9MNWJUa3pDeVFHam5xZENKRjBOcUJIMV90Vk1aSktaZTZYanhsWVpvb1hyWW10d09Uc1FwMFo2MHNVWXRoUVFIUWNCWGliOG11QktzcWJZ?oc=5" target="_blank" rel="noopener">New US Rule Leaves Chinese AI Data Centers in Southeast Asia with Few Options - TrendForce</a></h3>
+          <div class="tags"><span class="badge cat">INSTITUTION_REPORT</span></div>
+        </div>
+        
+        <div class="card" data-cat="INSTITUTION_REPORT" data-expert="0">
+          <div class="meta">
+            <span>TrendForce</span>
+            <span>Tue, 22 Dec 2026 10:23:15 GMT</span>
+          </div>
+          <h3><a href="https://news.google.com/rss/articles/CBMi4AFBVV95cUxPWmg3Vzg1UlBBaU9TNzVHbVJrd2hNYk10cTNSUzZyV1hyWWlKTFFpT2hxS3gzbkpReVdjaDJlc3A2d2lWWkExRHlUMW5OQnJhYUt4Z2hxbjRMVVExM2FpZ1h5OTVlWENmVEpCTFBMci1BZG12am9va1FiX3I3LUZrWWhTaDM4ZVJqZ1dJVjUzVUJtU21PVTJQY0FnOEtoeVQ5aVVHV1NkMU1MVmJURC1kLWJZT2NHcXpIQnhpZF83QjVoMGJXZlp4VnBEUm1VYmxZeW9QTDEzQUE0ZmhpUjNjMA?oc=5" target="_blank" rel="noopener">[News] Intel Reportedly Secures Up to US$22B in China AI Chip Commitments amid NVIDIA Shipment Disruptions - TrendForce</a></h3>
+          <div class="tags"><span class="badge cat">INSTITUTION_REPORT</span></div>
+        </div>
+        
+        <div class="card" data-cat="INSTITUTION_REPORT" data-expert="0">
+          <div class="meta">
+            <span>TrendForce</span>
+            <span>Fri, 04 Dec 2026 08:00:00 GMT</span>
+          </div>
+          <h3><a href="https://news.google.com/rss/articles/CBMicEFVX3lxTFBZdmhjLWtxOUZiNUVkWDdXYlZ0UXhCRWhlb0Y1NU9DSmk2SFdsQXViZlhnMTREREJpTHRiMEtZdGlKUlFyaFpYLU9zb2N6VnR2MGUyQU9DZEYydDVLNXd2MHpwSE5RdlNhYWwzVG1EekY?oc=5" target="_blank" rel="noopener">Tighter US Chip Export Controls and Midterm Election Outcomes Introduce Uncertainties in Data Center Construction, Weighing on AI Supply Chain Growth, Says TrendForce - TrendForce</a></h3>
+          <div class="tags"><span class="badge cat">INSTITUTION_REPORT</span></div>
+        </div>
+        
+        <div class="card" data-cat="INSTITUTION_REPORT" data-expert="0">
+          <div class="meta">
+            <span>TrendForce</span>
+            <span>Tue, 22 Dec 2026 04:18:13 GMT</span>
+          </div>
+          <h3><a href="https://news.google.com/rss/articles/CBMi3wFBVV95cUxNRE1iRnpWamlVY3ZyMXNMcHhjMnFBQzZNNWY3ZXRHcndmWTRXZWViNEJjeXVRRTEwc3Z3Y2RHUmJmSGZENjFpb1pBdXV3SmhJYzlna3NKRVYxQVYyVEJORlpvbTUzZFZOUllrS2JnM1A4aGVhLWVOd3BCbVROVmFEOXJscURLMkkzYTdTUDRQS3NFTzFGTkZFMVR5MnJLZHR5NGd3d1VBS1FGZXo1MThCVTJFejgyX2E3dXBMcHlGVUZmVThZMnVwZXlobEZRQmtIb2RScnRiaWZ2blh2SHpV?oc=5" target="_blank" rel="noopener">[News] U.S. House Passes Chip Export Bill, Taiwan’s ASIC, AI Server and Foundry Orders Face Potential Shifts - TrendForce</a></h3>
+          <div class="tags"><span class="badge cat">INSTITUTION_REPORT</span></div>
+        </div>
+        
+        <div class="card" data-cat="INSTITUTION_REPORT" data-expert="0">
+          <div class="meta">
+            <span>BigGo Finance</span>
+            <span>Wed, 23 Dec 2026 01:08:16 GMT</span>
+          </div>
+          <h3><a href="https://news.google.com/rss/articles/CBMidkFVX3lxTFBxWDhmWjhNckJKb1V4UndEOG5YZ25KMFNwWTFFX0JIcndySVFEUWtzQ25XelRQb0U2Y1hJLWtKWUZkeUFqMnhBZkZ1QndsY0xUc3hGOTd5bldkWHV4aVFLSHhZdWt2UTRzOWZWdVkzUWozQmpHbXc?oc=5" target="_blank" rel="noopener">JD.com Injects Capital to Stabilize Dreame Technology; China Semiconductor Industry Association Urges Countermeasures Against New U.S. Export Control Law - BigGo Finance</a></h3>
+          <div class="tags"><span class="badge cat">INSTITUTION_REPORT</span></div>
+        </div>
+        
+        <div class="card" data-cat="GOV_REPORT" data-expert="0">
+          <div class="meta">
+            <span>FinanceFeeds</span>
+            <span>Tue, 22 Dec 2026 12:06:35 GMT</span>
+          </div>
+          <h3><a href="https://news.google.com/rss/articles/CBMicEFVX3lxTFA0OWhkamdwaUNNZDM5NXlpMTloUENHay00MkN4MkMySFJPM3pmd3ZjbUNlODZKT0w5SzB5MVVMZ2pBbllYOGY4TzRRZC1qeHlqbjljYXV5ZkpPTk5sZC1NQk8wRjVPMmRTTzFYbnU5dHU?oc=5" target="_blank" rel="noopener">AMD Stock Slides 5% Premarket After the House Passes S.6088 China Chip Curbs, 331-0 - FinanceFeeds</a></h3>
+          <div class="tags"><span class="badge cat">GOV_REPORT</span></div>
+        </div>
+        
+        <div class="card" data-cat="INSTITUTION_REPORT" data-expert="0">
+          <div class="meta">
+            <span>TrendForce</span>
+            <span>Thu, 17 Dec 2026 10:00:45 GMT</span>
+          </div>
+          <h3><a href="https://news.google.com/rss/articles/CBMifEFVX3lxTE1oZ0ozVEFldWN2eU9GR0J5ZHduWGlsTUhJRHk1TENxdGNDVkpZLXA5SG5tNWs0MDdPZWJtZDBGZEVBb1U2MTdETkJWdHdJdkFHNkxhWnRsNHlGNEpfblRMRFRTVnNYSm0yeUdxWEZwdmpCVF9ONnR6UGdhbmE?oc=5" target="_blank" rel="noopener">How the MATCH Act Could Reshape China’s Lithography Supply Chain - TrendForce</a></h3>
+          <div class="tags"><span class="badge cat">INSTITUTION_REPORT</span></div>
+        </div>
+        
+        <div class="card" data-cat="GOV_REPORT" data-expert="0">
+          <div class="meta">
+            <span>Quiver Quantitative</span>
+            <span>Mon, 21 Dec 2026 23:21:56 GMT</span>
+          </div>
+          <h3><a href="https://news.google.com/rss/articles/CBMiV0FVX3lxTE9wNzZxc191WmpwUVA1cXFYeVJ6Z1dRa28yQXBsM1VoV2RNZHhLRGpLMWxXX1NURmZfbk16ajdPWkR3WHZrajRfaVpCbGdDYUd6MWg2Ynk1UQ?oc=5" target="_blank" rel="noopener">S. 6088: Export Controls Modernization Act of 2026 (119th Congress) Bill Summary - Quiver Quantitative</a></h3>
+          <div class="tags"><span class="badge cat">GOV_REPORT</span></div>
+        </div>
+        
+        <div class="card" data-cat="INSTITUTION_REPORT" data-expert="0">
+          <div class="meta">
+            <span>SemiAnalysis</span>
+            <span>Wed, 23 Dec 2026 14:03:11 GMT</span>
+          </div>
+          <h3><a href="https://news.google.com/rss/articles/CBMie0FVX3lxTE1mMlN6ZDh6LUgzQmxVWV9wMWVwTUN4SUhTbGFDb1NmcXFCQ0xCemxCU3llTEZZTUp0T09Nc1ZISElBdHNPaENnQjhzRFQ4UGd5VUdYVjZ2OXVqdzJQTXJZdVRqN19rdmJYU0NxSVEtVEJrZUJWcXFtWkFTQQ?oc=5" target="_blank" rel="noopener">Congress Is Sleepwalking Into War With China - SemiAnalysis</a></h3>
+          <div class="tags"><span class="badge cat">INSTITUTION_REPORT</span></div>
+        </div>
+        
+        <div class="card" data-cat="GOV_REPORT" data-expert="0">
+          <div class="meta">
+            <span>Quiver Quantitative</span>
+            <span>Mon, 21 Dec 2026 23:02:00 GMT</span>
+          </div>
+          <h3><a href="https://news.google.com/rss/articles/CBMiwAFBVV95cUxPa2JIaGxJRFVJZk1ueENYaHBtaGstUF9BUkUzQy1ZTG5PbHM3UU9JNzhzeUZhRlN4RkhxSUlUY0VmNElEX3FLSU5wWkZtOWRPUDNwMFExN2lCR0dpRURtRVVBTENsbzJOcDRFTVFQT2R6dE5UbFNCMlpkMko4X2RxODgySHFtaFRCZkZ0OGRPSnZPY0l0c1JmNTY1d0VMWUluYmxTbjJCa3NVQVIzbllVZmtFOVZWeC1BbDBJN2ZXLUI?oc=5" target="_blank" rel="noopener">Congress Vote: The House has passed S. 6088 - Export Controls Modernization Act of 2026 - Quiver Quantitative</a></h3>
+          <div class="tags"><span class="badge cat">GOV_REPORT</span></div>
+        </div>
+        
+        <div class="card" data-cat="INTL_MEDIA" data-expert="0">
+          <div class="meta">
+            <span>Asia Times</span>
+            <span>Thu, 24 Dec 2026 18:45:24 GMT</span>
+          </div>
+          <h3><a href="https://news.google.com/rss/articles/CBMimgFBVV95cUxQRWFfRXIxX3hEdnhZZnYwUXdIcS1PZFNZeDBxRy1tTDNZWUNhY0p6SU92Nko0aERzdHc3Qm91SHFvNkJfVGlzTVlWRmNUa3hlNVdzZ0hVM2lpYVJwMGZnZjNfNzBBck5OSjhXTmlsUmRLWk1fdUw2UWtMMzlfVGN6YWYwbEppUUo2MGNleWVURmdsTjA1NVllYU13?oc=5" target="_blank" rel="noopener">Watch out for the groupthink of America’s bipartisan China hawks - Asia Times</a></h3>
+          <div class="tags"><span class="badge cat">INTL_MEDIA</span></div>
+        </div>
+        
+        <div class="card" data-cat="INSTITUTION_REPORT" data-expert="0">
+          <div class="meta">
+            <span>AI Weekly</span>
+            <span>Wed, 23 Dec 2026 18:31:11 GMT</span>
+          </div>
+          <h3><a href="https://news.google.com/rss/articles/CBMijwFBVV95cUxOVDREc0wwTGxXS0NrQnUyYkIzR0Zhbm1pekxwNzRUMXI4MEdjMFFDeHZLbkw4LXJ0SnZQOE1XTGNkZjBDNGtjd0RnTW9VdGhHUy1JSUtWQXVGOUVmWVFobjY5WjdoYUJoUy1XVnFTQWtyY0NVN0U5ZV9ESWMxQ0hrbVpUcDRaZEFmUmNranBETQ?oc=5" target="_blank" rel="noopener">SemiAnalysis Says Congress Sleepwalking Into War With China - AI Weekly</a></h3>
+          <div class="tags"><span class="badge cat">INSTITUTION_REPORT</span></div>
+        </div>
+        
+        <div class="card" data-cat="GOV_REPORT" data-expert="0">
+          <div class="meta">
+            <span>Asia Times</span>
+            <span>Thu, 24 Dec 2026 17:49:50 GMT</span>
+          </div>
+          <h3><a href="https://news.google.com/rss/articles/CBMid0FVX3lxTE1jY3c0WlVxUk1yMjdhcVAyQW1JWGxBVjBzSTNPZlFPSHRoV1NNdWJLMG01V2wxb0FzM1VUWURTS2R6bDgyMUtjenBXVUxLNkd3djBaelJ2Zk9BWEpWVlJWVXNpclVrcU94MTMwekNjYVI4SXdGRUNn?oc=5" target="_blank" rel="noopener">Export Controls Modernization Act of 2026 - Asia Times</a></h3>
+          <div class="tags"><span class="badge cat">GOV_REPORT</span></div>
+        </div>
+        
+        <div class="card" data-cat="GOV_REPORT" data-expert="0">
+          <div class="meta">
+            <span>Global Sanctions and Export Controls Blog</span>
+            <span>Thu, 24 Dec 2026 11:40:07 GMT</span>
+          </div>
+          <h3><a href="https://news.google.com/rss/articles/CBMi6wFBVV95cUxQZ2tRTzE1M0RjVHpRTkdsdkFJQ1UzV1RhT2tQcWd1MU9sLUIybEJfdVBHODVyVzY5WDFTb3o5alZ0V0xkZy1hN2pZLU9raVJ1UnhfQXkzSjV2LTEyODdzQWRHMmFzQ2l4LXJ1ZERVZGVmMFJQcWRoN2xzT2xNNmJ6cUROSF83aDkzY2JJLUQ0TVo0N3otbXoxTkpIMWJSNUNRNEE1UW0wb3B4YjVadmdLZllFeGp5clFsR3YtVExuQXBpeE9Qc0g5SzJQVXFfQnl5c21peHBLU25zV1dKVmYtNDcxRDVOaFl5WHpj?oc=5" target="_blank" rel="noopener">The Export Controls Modernization Act Passes Congress: Tighter AI Chip Controls, Chip Security Requirements and More - Global Sanctions and Export Controls Blog</a></h3>
+          <div class="tags"><span class="badge cat">GOV_REPORT</span></div>
+        </div>
+        
+        <div class="card" data-cat="TW_MEDIA" data-expert="0">
+          <div class="meta">
+            <span>經濟日報</span>
+            <span>Thu, 10 Dec 2026 08:00:00 GMT</span>
+          </div>
+          <h3><a href="https://news.google.com/rss/articles/CBMiWkFVX3lxTE9zMFFlcC1weGZYaDZQbFlqVldfMkc0YnI3WWRYV3hiakEyVEMzMVA1bWZfcGh4aDJna3Jua0N5RnNQaXV3cmJ5U2lVamdxZW9vVzA3cHpidklqUdIBX0FVX3lxTE5jdF8yQUhaUmV4Rm81OFA1TEpYQXZkbjItNnBDNkI3R0lSM1RzY2Vwb2NmTTRvaEZVeGM2cTJZTFBEZldVNlNXemxSYWxmb08wMjBnTHFCR3lPdW1DeFBF?oc=5" target="_blank" rel="noopener">美國防授權法案擬加強對中晶片管制 北京揚言反制 - 經濟日報</a></h3>
+          <div class="tags"><span class="badge cat">TW_MEDIA</span></div>
+        </div>
+        
+        <div class="card" data-cat="TW_MEDIA" data-expert="0">
+          <div class="meta">
+            <span>鉅亨網</span>
+            <span>Tue, 15 Dec 2026 08:00:00 GMT</span>
+          </div>
+          <h3><a href="https://news.google.com/rss/articles/CBMiT0FVX3lxTE9iTTZXMFVDNS1oLV9uRl9jS3lTLUJMdVJHVW5FZjJsdkVSZUJhV3RZZzRvQ0RjQW1PdXZLS19PR3dua2lwTTNfdVppREpfZVE?oc=5" target="_blank" rel="noopener">輝達對中銷售策略急轉彎！傳4款合規AI晶片暫停出貨 - 鉅亨網</a></h3>
+          <div class="tags"><span class="badge cat">TW_MEDIA</span></div>
+        </div>
+        
+        <div class="card" data-cat="TW_MEDIA" data-expert="0">
+          <div class="meta">
+            <span>鉅亨網</span>
+            <span>Tue, 15 Dec 2026 08:00:00 GMT</span>
+          </div>
+          <h3><a href="https://news.google.com/rss/articles/CBMiT0FVX3lxTE0wZGFVTzVmSE9aNGZ3YzQ3cnVIUWY3QjllLVZKOUs2OUdJNVl1LUo0bFRyVVYxSDJFSXBEU2NQSnFhR0ZldEJQbjhKenhjWEk?oc=5" target="_blank" rel="noopener">Counterpoint：中美AI模型差距僅2至4個月 但中國AI晶片仍落後輝達約兩年 - 鉅亨網</a></h3>
+          <div class="tags"><span class="badge cat">TW_MEDIA</span></div>
+        </div>
+        
+        <div class="card" data-cat="TW_MEDIA" data-expert="0">
+          <div class="meta">
+            <span>自由時報</span>
+            <span>Thu, 17 Dec 2026 08:00:00 GMT</span>
+          </div>
+          <h3><a href="https://news.google.com/rss/articles/CBMiWEFVX3lxTE9GQi02VTVfLTlTdDV4Z0wzQlhTRUJPYTJ0MU9kT2JWWV9JQ3VfbmtzWWlUTUFRTW5YbXBsZXp6V29DYUJyaWdLQXFWUTRlY29fQzduRUdkeEg?oc=5" target="_blank" rel="noopener">最危險的地方最安全？美國嚴堵AI晶片 中國2巨頭竟打算「赴美租算力」 - 自由時報</a></h3>
+          <div class="tags"><span class="badge cat">TW_MEDIA</span></div>
+        </div>
+        
+        <div class="card" data-cat="TW_MEDIA" data-expert="0">
+          <div class="meta">
+            <span>鉅亨網</span>
+            <span>Sat, 19 Dec 2026 00:40:06 GMT</span>
+          </div>
+          <h3><a href="https://news.google.com/rss/articles/CBMiT0FVX3lxTE5qUzNScFZUS0wxTUpPcnA1blhidU85ZjVSLXprWFliVkVHaFB0Y19pRE5pTHBwdHR2WTk3NXI2c3pOZEItajk5NXNjakg5bEU?oc=5" target="_blank" rel="noopener">川普談晶片出口管制 才說「台灣製造」下一句又說是「中國製造」 - 鉅亨網</a></h3>
+          <div class="tags"><span class="badge cat">TW_MEDIA</span></div>
+        </div>
+        
+        <div class="card" data-cat="INTL_MEDIA,TW_MEDIA" data-expert="0">
+          <div class="meta">
+            <span>自由財經</span>
+            <span>Sun, 13 Dec 2026 08:00:00 GMT</span>
+          </div>
+          <h3><a href="https://news.google.com/rss/articles/CBMiX0FVX3lxTE9ja1NfaFdFaWt2cFVEODJEWDV0TGx4cnU1bXNDeDQwQjFCQUJYdlRNYVZ5cDBBcjV0amtMTDZ3bFlKWU9hM2hHa29WeWEySEppMEl4MjVQY20yaXZyVWx30gFkQVVfeXFMTXl1WDhoMVBYbVNjUG1JSDhuUTlZRFhvdExpb3dLaXhjbzM0dVlnOTFHcS1xUVczNWZtWFpYYkIwdWZZb1dCSEdfUk5HUmhTY1ZRdDVFZ3BBS0xrdlQ3NkU0ekt5Yg?oc=5" target="_blank" rel="noopener">對立氛圍升高！美中AI安全對話陷停滯 晶片管制成導火線 - 自由財經</a></h3>
+          <div class="tags"><span class="badge cat">INTL_MEDIA</span><span class="badge cat">TW_MEDIA</span></div>
+        </div>
+        
+        <div class="card" data-cat="TW_MEDIA" data-expert="0">
+          <div class="meta">
+            <span>自由財經</span>
+            <span>Thu, 17 Dec 2026 08:18:48 GMT</span>
+          </div>
+          <h3><a href="https://news.google.com/rss/articles/CBMiX0FVX3lxTE5OZ0RmTFdYMzdsQ1NSOHVPTTY2ZUpRMVlmT2VzMmZUdk1sLWM1OGhTWmFEM0p2amtNcTZFZGtqaFk3Mm84YUZtNEJhMm5kNHllUV83S3lmeGlwQ3lRT3Bj0gFkQVVfeXFMTmVPWF9XdnQxa2xIdmFiSkItUVU2blJnbHpWamhoN1p3MDNadmNYNnl6Zk5sYzEwNkFLQWxIQzZzUlBSMldVRGl1TGR4YkQxV1RFd2x6aXlpc2hmVjM2VlM0U05ubg?oc=5" target="_blank" rel="noopener">美國晶片禁令擋不住？中國AI算力竟有另一條路「底牌」全曝光了 - 自由財經</a></h3>
+          <div class="tags"><span class="badge cat">TW_MEDIA</span></div>
+        </div>
+        
+        <div class="card" data-cat="TW_MEDIA" data-expert="0">
+          <div class="meta">
+            <span>鉅亨網</span>
+            <span>Fri, 18 Dec 2026 21:28:44 GMT</span>
+          </div>
+          <h3><a href="https://news.google.com/rss/articles/CBMiT0FVX3lxTFBIUzhwSGFMVVNwTmZQNE1FSzBObWNSOTJPRnRoUlRGN0U4YWlFRGpTWGhJcnFZUkViYUVmcTlyblRiM0JGZTFQN3dTcmczUjQ?oc=5" target="_blank" rel="noopener">美晶片黑名單加碼！台灣2企業遭祭更嚴出口管制 連海外製產品也受管制 - 鉅亨網</a></h3>
+          <div class="tags"><span class="badge cat">TW_MEDIA</span></div>
+        </div>
+        
+        <div class="card" data-cat="TW_MEDIA" data-expert="0">
+          <div class="meta">
+            <span>自由時報</span>
+            <span>Thu, 17 Dec 2026 08:18:48 GMT</span>
+          </div>
+          <h3><a href="https://news.google.com/rss/articles/CBMiWEFVX3lxTE1SN3ZBaGEtUFFEZ0k5MEVvMlYxRGktdFBBMEFkdWVFWW5xTkppNVJOWDJ3Zmp1dmdsaTJEQW82UkpKVURZTkxHVUhrQl9DWmRZMVEtQmdLcFM?oc=5" target="_blank" rel="noopener">美國晶片禁令擋不住？中國AI算力竟有另一條路「底牌」全曝光了 - 自由時報</a></h3>
+          <div class="tags"><span class="badge cat">TW_MEDIA</span></div>
+        </div>
+        
+        <div class="card" data-cat="TW_MEDIA" data-expert="0">
+          <div class="meta">
+            <span>永豐金證券</span>
+            <span>Tue, 15 Dec 2026 08:00:00 GMT</span>
+          </div>
+          <h3><a href="https://news.google.com/rss/articles/CBMi3ANBVV95cUxPVVljemt2Y3NBdFN6SnhTb1kxZG04UHo2Y1FWZ2JsNGtJcXBpWVNDQlVUY1piNXk0YUkyNF81MDdudzRQZm9nVmtnV21aQTgwS1dFVi1QNDdZTXVrX2NUQW9zel9GR1FYdExGdmUxdXFlUTZnX2plNXpGdm5LbVRDd21EZ3d6YnJlY01Sc2I0LUpzNHFrbmVGNVFlY3k1Vzlfb2N5aVh4N3NMVHNwUU5zY1BoM2dzczZZcURJUm1XenR4TjBROXNFd0NxZmdSRWVJNGNOY0tBc1Q3dkJ6d2RuYWRBSFJsM1U1YlppQjluejhjYUxfTHp1eGY2XzJjMVg3aHZmcXhObTZXSGR1bXF0Z1Q0S3l3N05MX19BbVRfT2lRVGI4RDVCYUZsUHlOYUw1d0szZi1JQjVpclpZcXppb2dQN0VBV09HUjhXMGNaa0VpTVJ6bE5xU2xKQ1lDRUVrQkNibG8tUHJfQkwyeDBTc2l1WUtOcmFET1pDc1pudUZ3WkRfejRlcVNsRkRud0FxcE1jYzJPRmd5WHVtQ3plQk5BTE1yQnNmUWdSVDZwY1RFYTFleVpWUUg3ZENUSWJoTldoZEREdmtiaVJDbjZCMUNFNUxGc3hhOUhhUw?oc=5" target="_blank" rel="noopener">G20 川習會談了什麼？2027 美中關稅、晶片管制與台灣供應鏈全解析｜股市話題｜豐雲學堂2026 年 12 月 - 永豐金證券</a></h3>
+          <div class="tags"><span class="badge cat">TW_MEDIA</span></div>
+        </div>
+        
+        <div class="card" data-cat="TW_MEDIA" data-expert="0">
+          <div class="meta">
+            <span>鉅亨網</span>
+            <span>Mon, 21 Dec 2026 00:14:38 GMT</span>
+          </div>
+          <h3><a href="https://news.google.com/rss/articles/CBMiT0FVX3lxTFBrOHhwSHpWQmV3ZERQOTlIWWpQOEE5QzdodW9IU0dSOHhfV2d2TXBXdkNrNzFqLWFuOEtnY0NFNGk4R1NHY3hya0xWYnFZcHc?oc=5" target="_blank" rel="noopener">美參院通過史上最強AI晶片出口管制！防堵中國取得先進技術 鎖定輝達Blackwell、ASML設備 - 鉅亨網</a></h3>
+          <div class="tags"><span class="badge cat">TW_MEDIA</span></div>
+        </div>
+        
+        <div class="card" data-cat="TW_MEDIA" data-expert="0">
+          <div class="meta">
+            <span>風傳媒</span>
+            <span>Fri, 25 Dec 2026 23:20:00 GMT</span>
+          </div>
+          <h3><a href="https://news.google.com/rss/articles/CBMiTkFVX3lxTE5YTGRVckFKdWVud1dRMlRfZURVQ1VDaUZEMkhvVExodEktZEQzTXNKVmpNdUhEV2ppT095WlI4RFVMZE03dUJINXFzd080QQ?oc=5" target="_blank" rel="noopener">風評：休戰延半年無礙中美晶片稀土角力，台灣等國只能結伴作炮灰 | 主筆室 | 評論 - 風傳媒</a></h3>
+          <div class="tags"><span class="badge cat">TW_MEDIA</span></div>
+        </div>
+        
+        <div class="card" data-cat="INSTITUTION_REPORT" data-expert="0">
+          <div class="meta">
+            <span>CMoney投資網誌</span>
+            <span>Thu, 24 Dec 2026 07:07:00 GMT</span>
+          </div>
+          <h3><a href="https://news.google.com/rss/articles/CBMiggFBVV95cUxNMVl1bVY2M2pRSnVUdE5oRkVwUTYteFlOQkhPSThNWFRkT2prQ3QzaW1zbE1uYmN1N1prc0RVOWJfT3RlOU1NeXZ3QmpFNXctcU55RXl3Y1NldTJNX3Q4MGsxZ1ZSSlMtM3ZxSHlGUnJJb2ptMVl3Q3k1MzBUTGtiRzhR?oc=5" target="_blank" rel="noopener">智通最高2,800萬美元投資大馬AIDC，獲威剛簽約承租-財經焦點情報站 - CMoney投資網誌</a></h3>
+          <div class="tags"><span class="badge cat">INSTITUTION_REPORT</span></div>
+        </div>
+        
+        <div class="card" data-cat="TW_MEDIA" data-expert="0">
+          <div class="meta">
+            <span>鉅亨網</span>
+            <span>Mon, 21 Dec 2026 18:32:03 GMT</span>
+          </div>
+          <h3><a href="https://news.google.com/rss/articles/CBMiT0FVX3lxTFBsMHVPM3ppa1Q4d1h0aGNRa0s0VEMzNEFBOUJpVVFoVEtUQ2Q4d0xqRzhvTVhfUDBxZWhRMWpTektpbmJRVzAyS1F6OTdhWWM?oc=5" target="_blank" rel="noopener">美國擬收緊對中晶片管制 輝達為何還能漲？ - 鉅亨網</a></h3>
+          <div class="tags"><span class="badge cat">TW_MEDIA</span></div>
+        </div>
+        
+        <div class="card" data-cat="TW_MEDIA" data-expert="0">
+          <div class="meta">
+            <span>自由財經</span>
+            <span>Tue, 22 Dec 2026 08:41:11 GMT</span>
+          </div>
+          <h3><a href="https://news.google.com/rss/articles/CBMiX0FVX3lxTE1NdC1qcjJ5dnJERGZvTWlpTmMyREhJd2NGNEptcFpDZHRoejNQdWxWZkwtbm9GOGZBZmpraW9OVUdXd3ZrenQ5RC1KazNxZ1d2Rm9jWF9aSUs2WVVBZXpF0gFkQVVfeXFMUEhpRmoxR1cxWGo2Y2s0OG1IMWd0UlQ3YlU4emdCWDFRMFVtU2JtZThsTzNyWDNDSGg4TTZqM1J0VXZSdG5iY0dnYWQ0LVBjZlBOck5adUdQREs4SDhRa0N4Xy1DNg?oc=5" target="_blank" rel="noopener">美AI晶片出口管制升級 法人看AI供應鏈面臨獲利分化 - 自由財經</a></h3>
+          <div class="tags"><span class="badge cat">TW_MEDIA</span></div>
+        </div>
+        
+        <div class="card" data-cat="TW_MEDIA" data-expert="0">
+          <div class="meta">
+            <span>鉅亨網</span>
+            <span>Tue, 22 Dec 2026 22:32:28 GMT</span>
+          </div>
+          <h3><a href="https://news.google.com/rss/articles/CBMiT0FVX3lxTE05MEZJdW5tYkhvSjNXbmxSZXAza18xSFg1OXBKbW55dG1Nbnl4TGU0R2NCWkEtcG1ESkxrU05FNzl5NXRlZzdvd19xUjJfdkE?oc=5" target="_blank" rel="noopener">美升級晶片管制！三星、SK海力士輸中設備許可年底到期 「續證」添變數 - 鉅亨網</a></h3>
+          <div class="tags"><span class="badge cat">TW_MEDIA</span></div>
+        </div>
+        
+        <div class="card" data-cat="TW_MEDIA" data-expert="0">
+          <div class="meta">
+            <span>風傳媒</span>
+            <span>Tue, 22 Dec 2026 04:17:00 GMT</span>
+          </div>
+          <h3><a href="https://news.google.com/rss/articles/CBMiTkFVX3lxTFA4dy0zSkh1Rmt0UDhqOS14eWZMNjU4QW9Edkd4ZVU5U0V1c1k1TTR1Y2hQZTIyRWpXWDJzYzUtV0tCVkdHdFlCOWxIeGJBUQ?oc=5" target="_blank" rel="noopener">美國參議員形容為「史上最強出口管制措施」！國會兩院一致通過三項晶片管制法案， 川普尚未表明是否簽署 - 風傳媒</a></h3>
+          <div class="tags"><span class="badge cat">TW_MEDIA</span></div>
+        </div>
+        
+        <div class="card" data-cat="TW_MEDIA" data-expert="0">
+          <div class="meta">
+            <span>鉅亨網</span>
+            <span>Tue, 22 Dec 2026 07:22:28 GMT</span>
+          </div>
+          <h3><a href="https://news.google.com/rss/articles/CBMiT0FVX3lxTE1maUhwVUwzbnZkT3RRTDNGeUUtTmF3ekU5Q0laWEJjRFdKLTlDSGpoZzVTT2RfOVpKTFhyazV1eVJLT0tqR2U5ZzBzLURiaE0?oc=5" target="_blank" rel="noopener">美國會通過兩大晶片禁令 中國怒批「瘋狂設限」揚言報復 - 鉅亨網</a></h3>
+          <div class="tags"><span class="badge cat">TW_MEDIA</span></div>
+        </div>
+        
+        <div class="card" data-cat="TW_MEDIA" data-expert="0">
+          <div class="meta">
+            <span>工商時報</span>
+            <span>Wed, 23 Dec 2026 04:03:00 GMT</span>
+          </div>
+          <h3><a href="https://news.google.com/rss/articles/CBMiX0FVX3lxTE4tWXVVa2J1UXVXQTdGOTBWVldCWlBjT3pyTlJmdXp1ZmRpWEdTWjEza1d2VzFCZEFZcEI2THFPdk1nSzAxMkJXTW9qS1hFZmliQW1zYmlCblR6UEFnSl9r?oc=5" target="_blank" rel="noopener">美收緊AI晶片監管 施振榮：AI晶片到基建高度依賴台灣 AI產業前景仍樂觀 - 工商時報</a></h3>
+          <div class="tags"><span class="badge cat">TW_MEDIA</span></div>
+        </div>
+        
+        <div class="card" data-cat="TW_MEDIA" data-expert="0">
+          <div class="meta">
+            <span>鉅亨網</span>
+            <span>Mon, 21 Dec 2026 13:48:48 GMT</span>
+          </div>
+          <h3><a href="https://news.google.com/rss/articles/CBMiT0FVX3lxTE82WmJOTlhZZWFjaFJSN0pKN2FRTTNYTzBtVU9JTjA2LV9zYXRtbUJzMnN4SGdWMkU4Vm9pOVBISko3SkkwYm93VkRxT3MyQmM?oc=5" target="_blank" rel="noopener">美晶片管制若過關 北京除了稀土還有哪兩張牌？ - 鉅亨網</a></h3>
+          <div class="tags"><span class="badge cat">TW_MEDIA</span></div>
+        </div>
+        
+        <div class="card" data-cat="TW_MEDIA" data-expert="0">
+          <div class="meta">
+            <span>鉅亨網</span>
+            <span>Tue, 22 Dec 2026 14:39:49 GMT</span>
+          </div>
+          <h3><a href="https://news.google.com/rss/articles/CBMiT0FVX3lxTE10Mmlvd2taUkg1WnI2djludzZycGNmREQxN05tbFkxaUlZTi1Ka1FHMzgyVWo2NUNtVlpxZlppRUN6X0pPdTd4MGVZVlduU00?oc=5" target="_blank" rel="noopener">〈美股早盤〉美對中晶片管制再升級！那指、標普雙雙開低 年底行情遇亂流 - 鉅亨網</a></h3>
+          <div class="tags"><span class="badge cat">TW_MEDIA</span></div>
+        </div>
+        
+        <div class="card" data-cat="TW_MEDIA" data-expert="0">
+          <div class="meta">
+            <span>鉅亨網</span>
+            <span>Mon, 21 Dec 2026 17:43:36 GMT</span>
+          </div>
+          <h3><a href="https://news.google.com/rss/articles/CBMiT0FVX3lxTFBvNklrN3drcEloWTRveE5WczlSRFZXcGlmelhRTlI1R1lySElDMHlZMmdLOHBsdnlacmllcGJ1czhnclozbjNNQm9NalNycGc?oc=5" target="_blank" rel="noopener">美眾院辯論落幕！對中晶片管制案預計台灣周二清晨5時表決 - 鉅亨網</a></h3>
+          <div class="tags"><span class="badge cat">TW_MEDIA</span></div>
+        </div>
+        
+        <div class="card" data-cat="TW_MEDIA" data-expert="0">
+          <div class="meta">
+            <span>鉅亨網</span>
+            <span>Mon, 21 Dec 2026 08:40:02 GMT</span>
+          </div>
+          <h3><a href="https://news.google.com/rss/articles/CBMiT0FVX3lxTE1MRVZiNFVuRFE2RnhkdVdfRmVhdGpFQWU5NFJ0eUFJZEZUeUI3V2V1d0FhQ0p1by12X01PTVh0NUdOTHNNaEppbGdaZk1BdW8?oc=5" target="_blank" rel="noopener">比爾蓋茲批美國對中AI晶片管制「可笑」：中國仍能遠端使用大量輝達晶片 - 鉅亨網</a></h3>
+          <div class="tags"><span class="badge cat">TW_MEDIA</span></div>
+        </div>
+        
+        <div class="card" data-cat="TW_MEDIA" data-expert="0">
+          <div class="meta">
+            <span>鉅亨網</span>
+            <span>Tue, 22 Dec 2026 13:30:09 GMT</span>
+          </div>
+          <h3><a href="https://news.google.com/rss/articles/CBMiT0FVX3lxTFBNTUZpV3lXNlBvaUhtTEd0clR5QVBUT21zV0N5aGJ6V1pUWjNaQVBZNG1VM2FKT2JpLWttaUpmV05FNmtoU2thRHlLLWowOUU?oc=5" target="_blank" rel="noopener">美國祭史上最嚴晶片管制！美中休兵恐只剩關稅 習近平會再打稀土牌？ - 鉅亨網</a></h3>
+          <div class="tags"><span class="badge cat">TW_MEDIA</span></div>
+        </div>
+        
+        <div class="card" data-cat="GOV_REPORT" data-expert="0">
+          <div class="meta">
+            <span>Rti 中央廣播電臺</span>
+            <span>Tue, 22 Dec 2026 06:41:15 GMT</span>
+          </div>
+          <h3><a href="https://news.google.com/rss/articles/CBMiWEFVX3lxTE9ob3hxRXZRc1JPdnlxQWxtR0tfUHZzVmtEaHZ2UXZwNmRlam9MTm5kcW92LURlUFBJbHFCSDNna0pHZlVHTjBneTZDc1NrYmc1MmNsMjRWblg?oc=5" target="_blank" rel="noopener">美國會通過AI晶片出口管制法案 中國商務部：將採取反制措施 - Rti 中央廣播電臺</a></h3>
+          <div class="tags"><span class="badge cat">GOV_REPORT</span></div>
+        </div>
+        
+        <div class="card" data-cat="TW_MEDIA" data-expert="0">
+          <div class="meta">
+            <span>鉅亨網</span>
+            <span>Thu, 24 Dec 2026 19:03:24 GMT</span>
+          </div>
+          <h3><a href="https://news.google.com/rss/articles/CBMiT0FVX3lxTE9KMTJLbDByTUxDWkE2aE1fbEgwbnJFeEJ5ZG5DbUZsNlFXcHNvODJ5RjgxWFhYYmhOQ0t2eWtRdUt6ZHB3aHZSOFdqV29NT28?oc=5" target="_blank" rel="noopener">〈美股盤後〉美中貿易休戰推升道瓊漲432點！川普證實將簽AI晶片管制法 費半尾盤收黑 - 鉅亨網</a></h3>
+          <div class="tags"><span class="badge cat">TW_MEDIA</span></div>
+        </div>
+        
+        <div class="card" data-cat="TW_MEDIA" data-expert="0">
+          <div class="meta">
+            <span>經濟日報</span>
+            <span>Mon, 21 Dec 2026 12:11:30 GMT</span>
+          </div>
+          <h3><a href="https://news.google.com/rss/articles/CBMiWkFVX3lxTE1XQmh1b08xZ2l2SzZXNkV2R19kSGtlNnhPYlY4VXc4bzVuUXloNUZucXgxTHhLcEY3ZHBrMTAtYndQVmU1dURlenhoX3p2NWVHSG1aQXpNaGV6d9IBX0FVX3lxTE9tTGR0T2Z4SWRiXzZ2UW1oT29kbU5YQWx5Ump2TnZHZmo4SWkzSHhMdmducm4yY3hFbmo0MWRRMndYTVh1RWw2OXV2Y3RZUlJsV0hyU1UyMWxjMUJsRFZv?oc=5" target="_blank" rel="noopener">美緊縮晶片管制在即 中國準備哪些大招反擊？ - 經濟日報</a></h3>
+          <div class="tags"><span class="badge cat">TW_MEDIA</span></div>
+        </div>
+        
+        <div class="card" data-cat="OFFICIAL_MEDIA,TW_MEDIA" data-expert="0">
+          <div class="meta">
+            <span>鉅亨網</span>
+            <span>Tue, 22 Dec 2026 14:00:55 GMT</span>
+          </div>
+          <h3><a href="https://news.google.com/rss/articles/CBMiT0FVX3lxTFBzYzhNd3Q2QTF2aTN1YnBYTlVaVVFtOWtFUkQtdFl1NzE3NnBnYkxKclQxMFpJNE1xUzJjajFtc0lNbHQ1aEpyREt1Ylp0VDg?oc=5" target="_blank" rel="noopener">美國眾院331比0通過AI晶片管制法案 中國半導體行業協會發聲明 - 鉅亨網</a></h3>
+          <div class="tags"><span class="badge cat">OFFICIAL_MEDIA</span><span class="badge cat">TW_MEDIA</span></div>
+        </div>
+        
+        <div class="card" data-cat="TW_MEDIA" data-expert="0">
+          <div class="meta">
+            <span>經濟日報</span>
+            <span>Sun, 20 Dec 2026 23:45:48 GMT</span>
+          </div>
+          <h3><a href="https://news.google.com/rss/articles/CBMiWkFVX3lxTE41SVlyTTdEaHk4S0Q0N2RTRm93OUFNQnlPM1NSbmZncmlCODdYN0wzNzRwN1FXQWhITHlRbld1ZFhHNDJ4dnliMzUyR2VXcUtrNEJRekVKMldid9IBX0FVX3lxTFBEeE0tdE9ocHRHc29rREcwdXFKb3UtRGdTSkEzdW5Bcl9jSGxnSDBaNmhZUFUxdTJSNllxWDVBZ2JtR1ZIUDRZbFcwVnlrelNYMEphN1k1MVFnNFlXRVZn?oc=5" target="_blank" rel="noopener">美國參議院連夜通過「史上最嚴」晶片出口管制法案 劍指中國 - 經濟日報</a></h3>
+          <div class="tags"><span class="badge cat">TW_MEDIA</span></div>
+        </div>
+        
+        <div class="card" data-cat="TW_MEDIA" data-expert="0">
+          <div class="meta">
+            <span>鉅亨網</span>
+            <span>Tue, 22 Dec 2026 13:37:22 GMT</span>
+          </div>
+          <h3><a href="https://news.google.com/rss/articles/CBMiT0FVX3lxTE5HMHhYT2hQaXgzeWRlSW9JNU9BNkZtMnhhT3M5Y1RSRWc5Mm42d2w0dUd2ZEFIOWk1R2IwRkZ0a2d1UGdTU0xqTG1VbllFTFU?oc=5" target="_blank" rel="noopener">美晶片管制法案只差川普簽字！為何歐盟不滿、南韓卻鬆口氣？ - 鉅亨網</a></h3>
+          <div class="tags"><span class="badge cat">TW_MEDIA</span></div>
+        </div>
+        
+        <div class="card" data-cat="TW_MEDIA" data-expert="0">
+          <div class="meta">
+            <span>鉅亨網</span>
+            <span>Wed, 23 Dec 2026 10:16:07 GMT</span>
+          </div>
+          <h3><a href="https://news.google.com/rss/articles/CBMiS0FVX3lxTFBsZ3RFU1lKS3YxU01VaHRpdi1ESkVvYjlqUllDdlpObi1oSThEMHlJdS1Sd2dpVDhFSEJHUTVmbnZMT2FjWDFScW5PWQ?oc=5" target="_blank" rel="noopener">美升級晶片管制 傳中國正考慮全面禁運稀土進行反制 - 鉅亨網</a></h3>
+          <div class="tags"><span class="badge cat">TW_MEDIA</span></div>
+        </div>
+        
+        <div class="card" data-cat="TW_MEDIA" data-expert="0">
+          <div class="meta">
+            <span>鉅亨網</span>
+            <span>Mon, 21 Dec 2026 22:31:51 GMT</span>
+          </div>
+          <h3><a href="https://news.google.com/rss/articles/CBMiT0FVX3lxTE0zWExfeDRUYlBkT3BPeFZNa2JySHhkQ21VWlJJZnZ3LTNRWkpLNFF5OFZnMlhIU3F3UFMxOHVPVXk1QWN4elpZS0hsODA4LU0?oc=5" target="_blank" rel="noopener">美眾院331比0通過AI晶片管制法案 送交川普簽署 - 鉅亨網</a></h3>
+          <div class="tags"><span class="badge cat">TW_MEDIA</span></div>
+        </div>
+        
+        <div class="card" data-cat="TW_MEDIA" data-expert="0">
+          <div class="meta">
+            <span>經濟日報</span>
+            <span>Wed, 23 Dec 2026 11:45:41 GMT</span>
+          </div>
+          <h3><a href="https://news.google.com/rss/articles/CBMiWkFVX3lxTE1JdWZGcWVaZHVrT1A5T1F1NjZQdjVNNU5RZlhSRWcxNGppRkt0MkFzTDNNd2hWaHZWa0JlU0hLQVlTdHF6Tk50WEFxcFB4RlEyRWNIZmt1TjlaUQ?oc=5" target="_blank" rel="noopener">美國晶片管制動搖中美休戰一大支柱 反制分寸如何把握考驗北京智慧 | 國際焦點 | 國際 - 經濟日報</a></h3>
+          <div class="tags"><span class="badge cat">TW_MEDIA</span></div>
+        </div>
+        
+        <div class="card" data-cat="TW_MEDIA" data-expert="0">
+          <div class="meta">
+            <span>經濟日報</span>
+            <span>Tue, 22 Dec 2026 09:12:24 GMT</span>
+          </div>
+          <h3><a href="https://news.google.com/rss/articles/CBMiWkFVX3lxTE1zandoWDJQdWY3SWFzRHhIOTBUTzl0aHVZQmMwQ3dlbzZzd0FrUENhUkxWZDd2eFhUM3lzRlZJSHdzeWFCb0lqcUlpVXpLUTBvNGpFNUxFWTdkQdIBX0FVX3lxTE9nQ1l1cG5zUVJrZWx6OXJWWlBCVDhtbHFHd3hWRGRzMnduV0NDRVVjLXZNMWw1LW9JSTgwNTVfR0gzQ2p0LUNKS1V0S2tRbHVCQXBPV2ZwWWNqOWxQQXBz?oc=5" target="_blank" rel="noopener">美晶片管制從直接出口延伸海外　中企所受衝擊一次看 - 經濟日報</a></h3>
+          <div class="tags"><span class="badge cat">TW_MEDIA</span></div>
+        </div>
+        
+        <div class="card" data-cat="TW_MEDIA" data-expert="0">
+          <div class="meta">
+            <span>TechNews 科技新報</span>
+            <span>Wed, 23 Dec 2026 00:40:32 GMT</span>
+          </div>
+          <h3><a href="https://news.google.com/rss/articles/CBMikwFBVV95cUxPWmJYRGF3OVRNeTVHZFMybjRQZVJFZVdEbjh4aG9mdjFWUkQ3cnZoR2t5YUVJaVFCNmpwN2JURkFBOXBoanA3Sl8tRV95VXRuTlN3VUVKOEEtOUhkc3pGVHdQSXRLbm0weDNlcDVmVlA0cVVodEhTMkc0RzBRYVc5cWZtdGNOX2l0d3VWYnl0S3h5RnM?oc=5" target="_blank" rel="noopener">美國會通過最嚴晶片管制法案，學者：中國 AI 發展恐放緩 - TechNews 科技新報</a></h3>
+          <div class="tags"><span class="badge cat">TW_MEDIA</span></div>
+        </div>
+        
+        <div class="card" data-cat="TW_MEDIA" data-expert="0">
+          <div class="meta">
+            <span>鉅亨網</span>
+            <span>Fri, 25 Dec 2026 12:10:03 GMT</span>
+          </div>
+          <h3><a href="https://news.google.com/rss/articles/CBMiT0FVX3lxTFBDaFdQczFid1ZZNkthTDZ3MW8wU1Jub3ZHZ2lEeFhheTV5V0g1TU1PX0FWaGlvcXNvMFFtZ3Q5djV6cFd0eFNXSnptQmc0Y1E?oc=5" target="_blank" rel="noopener">川普改口將簽署晶片限制法案！收緊中國AI晶片取得管道、曾憂引發美中貿易戰 - 鉅亨網</a></h3>
+          <div class="tags"><span class="badge cat">TW_MEDIA</span></div>
+        </div>
+        
+        <div class="card" data-cat="TW_MEDIA" data-expert="0">
+          <div class="meta">
+            <span>經濟日報</span>
+            <span>Tue, 22 Dec 2026 12:57:14 GMT</span>
+          </div>
+          <h3><a href="https://news.google.com/rss/articles/CBMiWkFVX3lxTE5STGZxTXZuYVpzRnZEYlo0MmIyQWlVWnp4SFowMjlOQjNWbGxDRHJyeHpBQ0tmeFJvRTFULWJkOEtQOUxIZDZXaXVzcEFUQktiRTR6bzRzSFhDdw?oc=5" target="_blank" rel="noopener">日本表示美國晶片出口管制法案可能損害其他國家主權 | 國際焦點 | 國際 - 經濟日報</a></h3>
+          <div class="tags"><span class="badge cat">TW_MEDIA</span></div>
+        </div>
+        
+        <div class="card" data-cat="TW_MEDIA" data-expert="0">
+          <div class="meta">
+            <span>自由財經</span>
+            <span>Wed, 23 Dec 2026 05:43:17 GMT</span>
+          </div>
+          <h3><a href="https://news.google.com/rss/articles/CBMiX0FVX3lxTE9DYU9ZOVlnWVhtUUpqeEp0MkZMRWZhZGpNVmtmd1YtX1NKTEViNldTNmlvV29FakRWd0ZGNFdhamRsY3pwOXV4MG96dUp2ZnM2SlpzbzI3SXVRQ2MzNWJv0gFkQVVfeXFMUFdHc1lCQS1McWNRT1Zyb3Z6czk5ckVWRWtjS2NDWVlEMWJ3U0x6WHpnU2o1TWRyWDdGQmhPMEg1WXhORVR1dlFhNDYxa1JMLTZ4TkZHY3dwcWw4TWxJazkwM21IMw?oc=5" target="_blank" rel="noopener">美國管制AI晶片出口 施振榮：欲限制中國發展的手段 - 自由財經</a></h3>
+          <div class="tags"><span class="badge cat">TW_MEDIA</span></div>
+        </div>
+        
+        <div class="card" data-cat="TW_MEDIA" data-expert="0">
+          <div class="meta">
+            <span>鉅亨網</span>
+            <span>Sat, 26 Dec 2026 02:10:03 GMT</span>
+          </div>
+          <h3><a href="https://news.google.com/rss/articles/CBMiT0FVX3lxTE8zTkM1WDlhcDFXUFpQak4ycFJwb0d2NDFFMWhrMjUtU0t4alUxNXVGdVc0R0c4eG9Sa0JXSHZpeHJSLXd3czV5SHEtU1JYZ2s?oc=5" target="_blank" rel="noopener">川普擬簽署晶片出口管制引爆稀土反制疑慮！MP材料、USA Rare Earth股價反彈 - 鉅亨網</a></h3>
+          <div class="tags"><span class="badge cat">TW_MEDIA</span></div>
+        </div>
+        
+        <div class="card" data-cat="TW_MEDIA" data-expert="0">
+          <div class="meta">
+            <span>經濟日報</span>
+            <span>Thu, 24 Dec 2026 19:48:26 GMT</span>
+          </div>
+          <h3><a href="https://news.google.com/rss/articles/CBMiWkFVX3lxTFA4SDFMLXlUVE1fY2dCTUtIZVdmNFMwQ1laT1ExVm5PdjNSVXFXank2Q2dpWkJQdmlCMGRBUTVsT3lxTl84LXJmSG5EWXBCUEhGSFFtYjloemR1d9IBX0FVX3lxTE85RVJDSWVSYWM4M0UtVWJtQWtNdjV5SGhHRmhUUVhEdUJyMzJFQzJuSU9hQUhtZ0pkeUV2eXlpTFV1M0pfTm5SelhRcFhpZ1IxRDl6R2QyNEo1RHBZcFo0?oc=5" target="_blank" rel="noopener">美AI晶片出口管制 波及企業融資 - 經濟日報</a></h3>
+          <div class="tags"><span class="badge cat">TW_MEDIA</span></div>
+        </div>
+        
+        <div class="card" data-cat="INTL_MEDIA" data-expert="0">
+          <div class="meta">
+            <span>UDN</span>
+            <span>Tue, 22 Dec 2026 06:41:08 GMT</span>
+          </div>
+          <h3><a href="https://news.google.com/rss/articles/CBMiUEFVX3lxTE5rNGNDLWN6WFdEc1A0RWg3QTkwZlVfTUphY0tQRDhISXhVVUpCYVIyd05DaFlKR0NUanU3NEJSSXRfM0VfYThJYnZYVERINm5o?oc=5" target="_blank" rel="noopener">北京反制美晶片管制不只稀土…彭博盤點三大手段連美AI基建都可能受創| 全球財經| 全球 - UDN</a></h3>
+          <div class="tags"><span class="badge cat">INTL_MEDIA</span></div>
+        </div>
+        
+        <div class="card" data-cat="TW_MEDIA" data-expert="0">
+          <div class="meta">
+            <span>鉅亨網</span>
+            <span>Wed, 23 Dec 2026 11:21:02 GMT</span>
+          </div>
+          <h3><a href="https://news.google.com/rss/articles/CBMiT0FVX3lxTFBSSHZlaWVWaXFFQjNabFMwczlVOU1PanlsQi1kdnBjUUJXSk5DRUEtbGVTbUpMWEwtVkRfNllmQ3VmQk5tVUZaSDZyUzI4TEk?oc=5" target="_blank" rel="noopener">「晶片市場正在崩盤！」川普警告對中出口管制恐引爆大規模貿易戰 - 鉅亨網</a></h3>
+          <div class="tags"><span class="badge cat">TW_MEDIA</span></div>
+        </div>
+        
+        <div class="card" data-cat="INSTITUTION_REPORT,INTL_MEDIA,TW_MEDIA" data-expert="0">
+          <div class="meta">
+            <span>經濟日報</span>
+            <span>Fri, 25 Dec 2026 18:54:15 GMT</span>
+          </div>
+          <h3><a href="https://news.google.com/rss/articles/CBMiWkFVX3lxTE9rdkVRaVFvUWVPV0VhaUc3VW44QVFpdG5CX1d3RUtTdk5fWFZJUTdvbjZWNWdydFhKYUtxM1VsX3VrdWdOZ0psVFVFYmhqX0MtRkhMdWFtNEp4QdIBX0FVX3lxTE9FcWRFWG9yc1hZbUw1dnl4NFhRVlhoQjFPWHBOV0NzaHZzSnd0a3VUcDdlZVRPWThLVjctSFlHLXFsUWtnSEl5Wk5iSlgyUExJelpUM0hKWVNKVldtbmtF?oc=5" target="_blank" rel="noopener">BBC質疑美晶片管制成效 長臂管轄…三個不可能任務 - 經濟日報</a></h3>
+          <div class="tags"><span class="badge cat">INSTITUTION_REPORT</span><span class="badge cat">INTL_MEDIA</span><span class="badge cat">TW_MEDIA</span></div>
+        </div>
+        
+        <div class="card" data-cat="TW_MEDIA" data-expert="0">
+          <div class="meta">
+            <span>鉅亨網</span>
+            <span>Wed, 23 Dec 2026 22:08:07 GMT</span>
+          </div>
+          <h3><a href="https://news.google.com/rss/articles/CBMiS0FVX3lxTE5VazBpZVZ3cUhYSkx2WG0zSTUwYUMzUE1sZGVaclFDWmd2QmJYaHZLUEVqbnNpekdidU9PZ3pHX1pZQlg1TG9vS1hjRQ?oc=5" target="_blank" rel="noopener">美中貿易休兵再延半年！川普承諾關稅不再升級 AI晶片禁令成變數 - 鉅亨網</a></h3>
+          <div class="tags"><span class="badge cat">TW_MEDIA</span></div>
+        </div>
+        
+        <div class="card" data-cat="TW_MEDIA" data-expert="0">
+          <div class="meta">
+            <span>經濟日報</span>
+            <span>Thu, 24 Dec 2026 23:49:35 GMT</span>
+          </div>
+          <h3><a href="https://news.google.com/rss/articles/CBMiWkFVX3lxTFA4Z0FSbDdqMGpROE1jYUxpQzJhWEdFemxfdVVMNzBfZmFUajVLbi1fbjJwQUdEWFowd002cVFNeTZvOU5oNm00aDhSQ19ZcVhLYTl2cFZseG9Jd9IBX0FVX3lxTE5hSFZ5am11dXVqY0NrdE92MDMyamEyWVMtQ2E0SkpaMDBrUUE0dmstVS13bm1NRlVUdGsxbWF0aUs1M0JYajJCOW1obkw2eEdlYk8zcVc4MFVQUS01aUZV?oc=5" target="_blank" rel="noopener">整理包／川普將簽晶片管制法案！輝達會受惠？四大措施一次看 - 經濟日報</a></h3>
+          <div class="tags"><span class="badge cat">TW_MEDIA</span></div>
+        </div>
+        
+        <div class="card" data-cat="TW_MEDIA" data-expert="0">
+          <div class="meta">
+            <span>經濟日報</span>
+            <span>Wed, 23 Dec 2026 22:33:58 GMT</span>
+          </div>
+          <h3><a href="https://news.google.com/rss/articles/CBMiXEFVX3lxTE1UYlJidU5DZUlxYy1rWW9LNWtzWWtDeEFiMkxoLTBlSE1kMGZnWk96YmRFaEd2cjZ2bUJfQTcyU2NTMFF0b2JsTkxIMlJybk5fa29iSVFsTGlJZTlq0gFiQVVfeXFMTTNFeTlVYTNmamJTX1R0UEg2RVgyVkdlc1VLRkQtdFoxSWpPcGJxTnlKWDFhM254TmZtMUliZHVPZFVuaTJtYnFYN0Z5U2RMWXRxcnZVTEtVWkxmcTQ2cXp2Snc?oc=5" target="_blank" rel="noopener">美股收盤／川普暗示否決晶片管制法案 美中延長休戰半年 輝達大漲4.4% - 經濟日報</a></h3>
+          <div class="tags"><span class="badge cat">TW_MEDIA</span></div>
+        </div>
+        
+        <div class="card" data-cat="TW_MEDIA" data-expert="0">
+          <div class="meta">
+            <span>經濟日報</span>
+            <span>Fri, 25 Dec 2026 00:54:46 GMT</span>
+          </div>
+          <h3><a href="https://news.google.com/rss/articles/CBMiWkFVX3lxTE83UHhPbElWWXZmYVdVMTVjNUN3VTJSQ2VrRUVhdHZLc1dQVTFfMVpXc0FnTVpnOS1DNTdILTZacTBLdThwZmphbTFLNzItaHpzU2UyOE4tSkxsZ9IBX0FVX3lxTFAwM3RCYlhnZVdnYVBCRnp4UnUwR2MxcXl6RkU4STNlMmtwVUh6V1JYVTdjbzhYUnpKYXl1blBad0h4RE5TYlpyZ0M0cjFaMllyU3hEUUxIX2ZVclZDelow?oc=5" target="_blank" rel="noopener">美通過AI晶片管制案牽連艾司摩爾　擬遊說爭取中國設備維修權 - 經濟日報</a></h3>
+          <div class="tags"><span class="badge cat">TW_MEDIA</span></div>
+        </div>
+        
+        <div class="card" data-cat="TW_MEDIA" data-expert="0">
+          <div class="meta">
+            <span>鉅亨網</span>
+            <span>Tue, 22 Dec 2026 08:40:03 GMT</span>
+          </div>
+          <h3><a href="https://news.google.com/rss/articles/CBMiT0FVX3lxTE4wQV9oRjlBYkJPTFNCVVVYMm5SUm5LSzEtSWNWdWRoMDVmSy1EcGI3M3Fva2E4bFNUeEFoZ2ZOYVhUMGhIWENrTjZNWDdaOVU?oc=5" target="_blank" rel="noopener">美國會通過AI晶片管制法案 輝達獲利恐遭打壓、美中貿易休戰添變數 - 鉅亨網</a></h3>
+          <div class="tags"><span class="badge cat">TW_MEDIA</span></div>
+        </div>
+        
+        <div class="card" data-cat="TW_MEDIA" data-expert="0">
+          <div class="meta">
+            <span>自由財經</span>
+            <span>Wed, 23 Dec 2026 12:34:18 GMT</span>
+          </div>
+          <h3><a href="https://news.google.com/rss/articles/CBMiX0FVX3lxTE42djl1M244RV9GRTBnbFBSUHRYd1VvVDFXSDFNVlRSd1dsQmN3RmlwRWVUNXQ5dkFlSERESkhWTFJnRmwyc2tkWEc0WncxQi1CTk04X211ek1SMGtrWl9F0gFkQVVfeXFMTlllckE4U01tY3huTUxTd2YyZmxJYzY2ZVF3STF4QUpzajcyRTV6cjN4M1pPTFFCRlgwenlOYjdCcENzUHh5eFRnVy1yWTR1X1RzZFJCUXlVSS1NbTNGODBxSjQ1RQ?oc=5" target="_blank" rel="noopener">川普頭大！美升級AI晶片管制 中擬祭稀土新規含外國半導體設備 - 自由財經</a></h3>
+          <div class="tags"><span class="badge cat">TW_MEDIA</span></div>
+        </div>
+        
+        <div class="card" data-cat="TW_MEDIA" data-expert="0">
+          <div class="meta">
+            <span>經濟日報</span>
+            <span>Fri, 25 Dec 2026 18:58:32 GMT</span>
+          </div>
+          <h3><a href="https://news.google.com/rss/articles/CBMiWkFVX3lxTE1hLWRDZjZSRTdiVFJfUG03LXRZWGdIZkxad3IzZmNSV0RIdVI5LWwwU2Vwdm9wSkZZcnlLNWM0aHdXOXNSOVlNRzNpVEtOMkttNXlhZ0pZdEFnZ9IBX0FVX3lxTFA0cnM3cW44Z1J4T2xCU3ZmSWkzLU1Ua3lGSEF3allEa3hQS0drckI5TXRxSmdGeFVva2RCWWVER1N2NkwyQUZIRU8wX0NBMnJTdHh3MlJXam9oc3NtMTBF?oc=5" target="_blank" rel="noopener">美晶片管制恐成「反向七傷拳」 威剛董座陳立白質疑加速大陸科技自主 - 經濟日報</a></h3>
+          <div class="tags"><span class="badge cat">TW_MEDIA</span></div>
+        </div>
+        
+        <div class="card" data-cat="TW_MEDIA" data-expert="0">
+          <div class="meta">
+            <span>自由財經</span>
+            <span>Fri, 25 Dec 2026 21:30:00 GMT</span>
+          </div>
+          <h3><a href="https://news.google.com/rss/articles/CBMiVkFVX3lxTE1GS1IwSzRLRlpVbG9NZ2MxMW5qWXAzV1ZGbjhnRDBIOWJSb2pjckpRY0ZzalFCNDdodUNTWmd5NFpEMDRFbGpqZE51N0RUa3AxbkZGNmVR0gFbQVVfeXFMTmYtSU0wRE11TGlPNzEwbDBCNmVRdE5VRWZJZU1jbVQwNXFwX3JMT2tMNDgtMXBaZ0VqSEw1bzdOUUt4VC1sQ29QV0R3alZQeUhJN3IwSmZRbUlzUQ?oc=5" target="_blank" rel="noopener">美晶片管制升級 中股科創50淪重災區 - 自由財經</a></h3>
+          <div class="tags"><span class="badge cat">TW_MEDIA</span></div>
+        </div>
+        
+        <div class="card" data-cat="TW_MEDIA" data-expert="0">
+          <div class="meta">
+            <span>經濟日報</span>
+            <span>Thu, 24 Dec 2026 08:00:00 GMT</span>
+          </div>
+          <h3><a href="https://news.google.com/rss/articles/CBMiWkFVX3lxTFBCbEt4UktzMDV3YS1GbExVcmtYY1FQWkFxdnRDSVA0RlB0aWFZb1VFWkliY2JyX1o1dGVLUE9aeDR0dGR2V193TW9UVGpWYlVoeG0xX2owYVpRQdIBX0FVX3lxTE9MdU5JVEpHX21MdnppZUJrOWdpNTJWODdMQlMtUXZIV3J5X3hYbjllNU15dTBjSHd6MV90WExLeTJMVUdnNVdDd2dhX0F3N2VweUhsd19USW55dmZoeks0?oc=5" target="_blank" rel="noopener">美參院出重手！三大晶片管制法案過關 台積電、鴻海影響有別 - 經濟日報</a></h3>
+          <div class="tags"><span class="badge cat">TW_MEDIA</span></div>
+        </div>
+        
+        <div class="card" data-cat="TW_MEDIA" data-expert="0">
+          <div class="meta">
+            <span>鉅亨網</span>
+            <span>Thu, 24 Dec 2026 20:01:59 GMT</span>
+          </div>
+          <h3><a href="https://news.google.com/rss/articles/CBMiT0FVX3lxTE9fd2hQellzUDVBTmpnQUIwNlZyenRJbTZBem02bDBwYTlTZ0RRSFhHbmJ0NnBUYWRHLU9YODZpdVd4eHpXSHZ3a2dxV2pMUFU?oc=5" target="_blank" rel="noopener">川普打破沉默！表態將簽AI晶片出口管制法案 坦言恐引發貿易戰 - 鉅亨網</a></h3>
+          <div class="tags"><span class="badge cat">TW_MEDIA</span></div>
+        </div>
+        
+        <div class="card" data-cat="TW_MEDIA" data-expert="0">
+          <div class="meta">
+            <span>鉅亨網</span>
+            <span>Fri, 25 Dec 2026 00:31:49 GMT</span>
+          </div>
+          <h3><a href="https://news.google.com/rss/articles/CBMiT0FVX3lxTFBVbW9FRXpWOTRIWEk0NW8zc3c3WUtvWVBTRDBpQTZMQUhuRXVsZnVZRl9qbG56OEs0YW9haHhDalZVQ0s2QWJBVGNZVWhra1U?oc=5" target="_blank" rel="noopener">川普將簽署對中晶片管制法案！4大措施一次看：擴大監管、追蹤AI晶片流向 - 鉅亨網</a></h3>
+          <div class="tags"><span class="badge cat">TW_MEDIA</span></div>
+        </div>
+        
+        <div class="card" data-cat="TW_MEDIA" data-expert="0">
+          <div class="meta">
+            <span>經濟日報</span>
+            <span>Sat, 26 Dec 2026 17:49:07 GMT</span>
+          </div>
+          <h3><a href="https://news.google.com/rss/articles/CBMiWkFVX3lxTE9XbUw4d1Z1YmxIUVdkOWlLejVMREFySFN2bWZEOGl3bUZvZWJSVXk0RzdRX19xVjh4ZlRWdzdrN1pPS3BjNmU5NVFtZjhyaDRuZHRlSXdnS0JBQdIBX0FVX3lxTE9YNzl3RTNTX0lNRi01U0ZIemhKcWlTRGg1UGJTZDZmcnUxaV83bFNlVldyNkVSZkc5bGJ6TUs3WlIwN2labkwxTkpXajA3bGhsS0k2ZWF0SHF0ODIwVE9j?oc=5" target="_blank" rel="noopener">紐時：白宮新晶片管制效應 美對中 AI 領先優勢將擴大至八個月 - 經濟日報</a></h3>
+          <div class="tags"><span class="badge cat">TW_MEDIA</span></div>
+        </div>
+        
+        <div class="card" data-cat="TW_MEDIA" data-expert="0">
+          <div class="meta">
+            <span>自由財經</span>
+            <span>Sat, 26 Dec 2026 21:30:00 GMT</span>
+          </div>
+          <h3><a href="https://news.google.com/rss/articles/CBMiVkFVX3lxTE5PcUNJMFhLM1lsOGRuNzZWeGFOelROaHNBS2pTNmtFV09QYS04VXo4UnlTZWp1bEliTDNPRlJlNkp1a25Dbnc0Tm4xWVVQTWNZbDVyRFdR0gFbQVVfeXFMTUpHRUVyYkNaYUhJa0dwUlJnb3RiaExMWkNQTmsyYWVkNEpBaVAzN0Y0MHV1cGFPTUZubWNMS0I1ZWVJN202Rl82UFZDT3N3Q09YRVQ0ZmVtYVE4aw?oc=5" target="_blank" rel="noopener">川普將簽署最嚴晶片管制法 紐時：美AI對中領先估拉大至8個月 - 自由財經</a></h3>
+          <div class="tags"><span class="badge cat">TW_MEDIA</span></div>
+        </div>
+        
+        <div class="card" data-cat="GOV_REPORT,DIRECT_API" data-expert="0">
+          <div class="meta">
+            <span>U.S. Federal Register / BIS</span>
+            <span>2022-10-13</span>
+          </div>
+          <h3><a href="https://www.federalregister.gov/documents/2022/10/13/2022-21658/implementation-of-additional-export-controls-certain-advanced-computing-and-semiconductor" target="_blank" rel="noopener">[Rule] Implementation of Additional Export Controls: Certain Advanced Computing and Semiconductor Manufacturing Items; Supercomputer and Semiconductor End Use; Entity List Modification</a></h3>
+          <div class="tags"><span class="badge cat">GOV_REPORT</span><span class="badge cat">DIRECT_API</span></div>
+        </div>
+        
+        <div class="card" data-cat="GOV_REPORT,DIRECT_API" data-expert="0">
+          <div class="meta">
+            <span>U.S. Federal Register / BIS</span>
+            <span>2023-01-18</span>
+          </div>
+          <h3><a href="https://www.federalregister.gov/documents/2023/01/18/2023-00888/implementation-of-additional-export-controls-certain-advanced-computing-and-semiconductor" target="_blank" rel="noopener">[Rule] Implementation of Additional Export Controls: Certain Advanced Computing and Semiconductor Manufacturing Items; Supercomputer and Semiconductor End Use; Entity List Modification; Updates to the Controls To Add Macau</a></h3>
+          <div class="tags"><span class="badge cat">GOV_REPORT</span><span class="badge cat">DIRECT_API</span></div>
+        </div>
+        
+        <div class="card" data-cat="GOV_REPORT,DIRECT_API" data-expert="0">
+          <div class="meta">
+            <span>U.S. Federal Register / BIS</span>
+            <span>2023-10-19</span>
+          </div>
+          <h3><a href="https://www.federalregister.gov/documents/2023/10/19/2023-23048/entity-list-additions" target="_blank" rel="noopener">[Rule] Entity List Additions</a></h3>
+          <div class="tags"><span class="badge cat">GOV_REPORT</span><span class="badge cat">DIRECT_API</span></div>
+        </div>
+        
+        <div class="card" data-cat="GOV_REPORT,DIRECT_API" data-expert="0">
+          <div class="meta">
+            <span>U.S. Federal Register / BIS</span>
+            <span>2023-10-25</span>
+          </div>
+          <h3><a href="https://www.federalregister.gov/documents/2023/10/25/2023-23049/export-controls-on-semiconductor-manufacturing-items" target="_blank" rel="noopener">[Rule] Export Controls on Semiconductor Manufacturing Items</a></h3>
+          <div class="tags"><span class="badge cat">GOV_REPORT</span><span class="badge cat">DIRECT_API</span></div>
+        </div>
+        
+        <div class="card" data-cat="GOV_REPORT,DIRECT_API" data-expert="0">
+          <div class="meta">
+            <span>U.S. Federal Register / BIS</span>
+            <span>2023-10-25</span>
+          </div>
+          <h3><a href="https://www.federalregister.gov/documents/2023/10/25/2023-23055/implementation-of-additional-export-controls-certain-advanced-computing-items-supercomputer-and" target="_blank" rel="noopener">[Rule] Implementation of Additional Export Controls: Certain Advanced Computing Items; Supercomputer and Semiconductor End Use; Updates and Corrections</a></h3>
+          <div class="tags"><span class="badge cat">GOV_REPORT</span><span class="badge cat">DIRECT_API</span></div>
+        </div>
+        
+        <div class="card" data-cat="GOV_REPORT,DIRECT_API" data-expert="0">
+          <div class="meta">
+            <span>U.S. Federal Register / BIS</span>
+            <span>2024-04-04</span>
+          </div>
+          <h3><a href="https://www.federalregister.gov/documents/2024/04/04/2024-07004/implementation-of-additional-export-controls-certain-advanced-computing-items-supercomputer-and" target="_blank" rel="noopener">[Rule] Implementation of Additional Export Controls: Certain Advanced Computing Items; Supercomputer and Semiconductor End Use; Updates and Corrections; and Export Controls on Semiconductor Manufacturing Items; Corrections and Clarifications</a></h3>
+          <div class="tags"><span class="badge cat">GOV_REPORT</span><span class="badge cat">DIRECT_API</span></div>
+        </div>
+        
+        <div class="card" data-cat="GOV_REPORT,DIRECT_API" data-expert="0">
+          <div class="meta">
+            <span>U.S. Federal Register / BIS</span>
+            <span>2024-10-02</span>
+          </div>
+          <h3><a href="https://www.federalregister.gov/documents/2024/10/02/2024-22587/expansion-of-validated-end-user-authorization-data-center-validated-end-user-authorization" target="_blank" rel="noopener">[Rule] Expansion of Validated End User Authorization: Data Center Validated End User Authorization</a></h3>
+          <div class="tags"><span class="badge cat">GOV_REPORT</span><span class="badge cat">DIRECT_API</span></div>
+        </div>
+        
+        <div class="card" data-cat="GOV_REPORT,DIRECT_API" data-expert="0">
+          <div class="meta">
+            <span>U.S. Federal Register / BIS</span>
+            <span>2024-12-05</span>
+          </div>
+          <h3><a href="https://www.federalregister.gov/documents/2024/12/05/2024-28267/additions-and-modifications-to-the-entity-list-removals-from-the-validated-end-user-veu-program" target="_blank" rel="noopener">[Rule] Additions and Modifications to the Entity List; Removals From the Validated End-User (VEU) Program</a></h3>
+          <div class="tags"><span class="badge cat">GOV_REPORT</span><span class="badge cat">DIRECT_API</span></div>
+        </div>
+        
+        <div class="card" data-cat="GOV_REPORT,DIRECT_API" data-expert="0">
+          <div class="meta">
+            <span>U.S. Federal Register / BIS</span>
+            <span>2024-12-05</span>
+          </div>
+          <h3><a href="https://www.federalregister.gov/documents/2024/12/05/2024-28270/foreign-produced-direct-product-rule-additions-and-refinements-to-controls-for-advanced-computing" target="_blank" rel="noopener">[Rule] Foreign-Produced Direct Product Rule Additions, and Refinements to Controls for Advanced Computing and Semiconductor Manufacturing Items</a></h3>
+          <div class="tags"><span class="badge cat">GOV_REPORT</span><span class="badge cat">DIRECT_API</span></div>
+        </div>
+        
+        <div class="card" data-cat="GOV_REPORT,DIRECT_API" data-expert="0">
+          <div class="meta">
+            <span>U.S. Federal Register / BIS</span>
+            <span>2025-01-15</span>
+          </div>
+          <h3><a href="https://www.federalregister.gov/documents/2025/01/15/2025-00636/framework-for-artificial-intelligence-diffusion" target="_blank" rel="noopener">[Rule] Framework for Artificial Intelligence Diffusion</a></h3>
+          <div class="tags"><span class="badge cat">GOV_REPORT</span><span class="badge cat">DIRECT_API</span></div>
+        </div>
+        
+        <div class="card" data-cat="GOV_REPORT,DIRECT_API" data-expert="0">
+          <div class="meta">
+            <span>U.S. Federal Register / BIS</span>
+            <span>2025-01-16</span>
+          </div>
+          <h3><a href="https://www.federalregister.gov/documents/2025/01/16/2025-00711/implementation-of-additional-due-diligence-measures-for-advanced-computing-integrated-circuits" target="_blank" rel="noopener">[Rule] Implementation of Additional Due Diligence Measures for Advanced Computing Integrated Circuits; Amendments and Clarifications; and Extension of Comment Period</a></h3>
+          <div class="tags"><span class="badge cat">GOV_REPORT</span><span class="badge cat">DIRECT_API</span></div>
+        </div>
+        
+        <div class="card" data-cat="GOV_REPORT,DIRECT_API" data-expert="0">
+          <div class="meta">
+            <span>U.S. Federal Register / BIS</span>
+            <span>2025-09-16</span>
+          </div>
+          <h3><a href="https://www.federalregister.gov/documents/2025/09/16/2025-17893/additions-and-revisions-to-the-entity-list" target="_blank" rel="noopener">[Rule] Additions and Revisions to the Entity List</a></h3>
+          <div class="tags"><span class="badge cat">GOV_REPORT</span><span class="badge cat">DIRECT_API</span></div>
+        </div>
+        
+        <div class="card" data-cat="GOV_REPORT,DIRECT_API" data-expert="0">
+          <div class="meta">
+            <span>U.S. Federal Register / BIS</span>
+            <span>2026-01-15</span>
+          </div>
+          <h3><a href="https://www.federalregister.gov/documents/2026/01/15/2026-00789/revision-to-license-review-policy-for-advanced-computing-commodities" target="_blank" rel="noopener">[Rule] Revision to License Review Policy for Advanced Computing Commodities</a></h3>
+          <div class="tags"><span class="badge cat">GOV_REPORT</span><span class="badge cat">DIRECT_API</span></div>
+        </div>
+        
+        <div class="card" data-cat="GOV_REPORT,DIRECT_API" data-expert="0">
+          <div class="meta">
+            <span>U.S. Federal Register / BIS</span>
+            <span>2026-07-14</span>
+          </div>
+          <h3><a href="https://www.federalregister.gov/documents/2026/07/14/2026-14132/enhanced-favorable-treatment-for-the-united-arab-emirates-under-the-export-administration" target="_blank" rel="noopener">[Rule] Enhanced Favorable Treatment for the United Arab Emirates Under the Export Administration Regulations</a></h3>
+          <div class="tags"><span class="badge cat">GOV_REPORT</span><span class="badge cat">DIRECT_API</span></div>
+        </div>
+        
+        <div class="card" data-cat="GOV_REPORT,DIRECT_API" data-expert="0">
+          <div class="meta">
+            <span>U.S. Federal Register / BIS</span>
+            <span>2026-11-19</span>
+          </div>
+          <h3><a href="https://www.federalregister.gov/documents/2026/11/19/2026-23529/addressing-remote-access-to-advanced-semiconductors" target="_blank" rel="noopener">[Rule] Addressing Remote Access to Advanced Semiconductors</a></h3>
+          <div class="tags"><span class="badge cat">GOV_REPORT</span><span class="badge cat">DIRECT_API</span></div>
+        </div>
+        
+        <div class="card" data-cat="GOV_REPORT,DIRECT_API" data-expert="0">
+          <div class="meta">
+            <span>U.S. Federal Register / BIS</span>
+            <span>2026-12-10</span>
+          </div>
+          <h3><a href="https://www.federalregister.gov/documents/2026/12/10/2026-25027/revisions-to-syrias-country-group-status-under-the-export-administration-regulations" target="_blank" rel="noopener">[Rule] Revisions to Syria&#x27;s Country Group Status Under the Export Administration Regulations</a></h3>
+          <div class="tags"><span class="badge cat">GOV_REPORT</span><span class="badge cat">DIRECT_API</span></div>
+        </div>
+        
+        <div class="card" data-cat="GOV_REPORT,DIRECT_API" data-expert="0">
+          <div class="meta">
+            <span>U.S. Federal Register / BIS</span>
+            <span>2026-12-15</span>
+          </div>
+          <h3><a href="https://www.federalregister.gov/documents/2026/12/15/2026-25447/implementation-of-certain-controls-on-critical-quantum-and-semiconductor-technologies" target="_blank" rel="noopener">[Rule] Implementation of Certain Controls on Critical Quantum and Semiconductor Technologies</a></h3>
+          <div class="tags"><span class="badge cat">GOV_REPORT</span><span class="badge cat">DIRECT_API</span></div>
+        </div>
+        
+        <div class="card" data-cat="GOV_REPORT,DIRECT_API" data-expert="0">
+          <div class="meta">
+            <span>U.S. Federal Register / BIS</span>
+            <span>2026-12-22</span>
+          </div>
+          <h3><a href="https://www.federalregister.gov/documents/2026/12/22/2026-26009/additions-and-revisions-to-the-entity-list" target="_blank" rel="noopener">[Rule] Additions and Revisions to the Entity List</a></h3>
+          <div class="tags"><span class="badge cat">GOV_REPORT</span><span class="badge cat">DIRECT_API</span></div>
+        </div>
+        </div>
+
+  <script>
+    let currentCat = 'ALL';
+    function filterCards(cat, btn) {
+      currentCat = cat;
+      document.querySelectorAll('.filters button').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      applyFilters();
+    }
+    function applyFilters() {
+      const q = document.getElementById('search').value.toLowerCase();
+      document.querySelectorAll('.card').forEach(card => {
+        const cat = card.getAttribute('data-cat');
+        const expert = card.getAttribute('data-expert');
+        const text = card.innerText.toLowerCase();
+        const matchCat = (currentCat === 'ALL') || (currentCat === 'EXPERT' && expert === '1') || cat.includes(currentCat);
+        const matchQuery = !q || text.includes(q);
+        card.style.display = (matchCat && matchQuery) ? '' : 'none';
+      });
+    }
+  </script>
+</body>
+</html>
