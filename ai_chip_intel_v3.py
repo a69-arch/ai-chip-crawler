@@ -1,4 +1,5 @@
 import csv
+import html
 import sqlite3
 import time
 from datetime import datetime
@@ -9,6 +10,7 @@ import requests
 # ================= 設定區 =================
 DB_FILE = "ai_chip_intel_v3.db"
 CSV_FILE = "ai_chip_intel_v3_export.csv"
+HTML_FILE = "index.html"
 REQUEST_TIMEOUT = 15
 
 # 1. 中英文雙軌搜尋關鍵字（Google News RSS）
@@ -98,10 +100,6 @@ def classify_article(title: str, source: str, summary: str):
 
 # ================= 獨立模組：政府官方 API 直連 =================
 def fetch_gov_direct_api():
-    """
-    直接呼叫美國聯邦公報（Federal Register）官方免費 JSON API，
-    鎖定 BIS（美國商務部工業暨安全局）發布的半導體與出口管制文件。
-    """
     print(f"[{datetime.now().strftime('%Y-%m-%d %H:%M:%S')}] 執行 fetch_gov_direct_api()...")
     conn = sqlite3.connect(DB_FILE)
     cursor = conn.cursor()
@@ -209,12 +207,117 @@ def export_to_csv():
         writer.writerows(rows)
     print(f"已更新匯出檔：{CSV_FILE}")
 
+# ================= 匯出互動式網頁 index.html =================
+def export_to_html():
+    conn = sqlite3.connect(DB_FILE)
+    cursor = conn.cursor()
+    cursor.execute("""
+        SELECT published, source_category, has_expert_mention, source, title, link, fetched_at
+        FROM intel_items ORDER BY id DESC LIMIT 300
+    """)
+    rows = cursor.fetchall()
+    conn.close()
+
+    cards_html = []
+    for published, cat, expert, source, title, link, fetched_at in rows:
+        safe_title = html.escape(title or "")
+        safe_source = html.escape(source or "")
+        safe_pub = html.escape(published or "")
+        safe_link = html.escape(link or "#")
+        safe_cat = cat or "UNCLASSIFIED"
+        expert_badge = '<span class="badge expert">專家/高層</span>' if expert else ""
+        cat_badges = "".join(f'<span class="badge cat">{html.escape(c)}</span>' for c in safe_cat.split(",") if c)
+
+        cards_html.append(f"""
+        <div class="card" data-cat="{html.escape(safe_cat)}" data-expert="{expert}">
+          <div class="meta">
+            <span>{safe_source}</span>
+            <span>{safe_pub}</span>
+          </div>
+          <h3><a href="{safe_link}" target="_blank" rel="noopener">{safe_title}</a></h3>
+          <div class="tags">{cat_badges}{expert_badge}</div>
+        </div>
+        """)
+
+    updated_time = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+    page_html = f"""<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>中美 AI 晶片貿易情資看板</title>
+  <style>
+    body {{ font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #f4f6f8; color: #1f2937; max-width: 960px; margin: 0 auto; padding: 20px; }}
+    h1 {{ margin-bottom: 6px; }}
+    .sub {{ color: #6b7280; font-size: 14px; margin-bottom: 20px; }}
+    .filters {{ display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }}
+    .filters button {{ border: 1px solid #d1d5db; background: #fff; padding: 6px 12px; border-radius: 6px; cursor: pointer; font-size: 13px; }}
+    .filters button.active {{ background: #2563eb; color: #fff; border-color: #2563eb; }}
+    #search {{ width: 100%; padding: 10px 12px; border: 1px solid #d1d5db; border-radius: 8px; margin-bottom: 20px; font-size: 14px; box-sizing: border-box; }}
+    .card {{ background: #fff; border-radius: 10px; padding: 16px; margin-bottom: 12px; box-shadow: 0 1px 3px rgba(0,0,0,0.08); }}
+    .meta {{ display: flex; justify-content: space-between; font-size: 12px; color: #6b7280; margin-bottom: 6px; }}
+    .card h3 {{ margin: 0 0 10px; font-size: 16px; line-height: 1.4; }}
+    .card a {{ color: #111827; text-decoration: none; }}
+    .card a:hover {{ color: #2563eb; text-decoration: underline; }}
+    .tags {{ display: flex; flex-wrap: wrap; gap: 6px; }}
+    .badge {{ font-size: 11px; padding: 2px 8px; border-radius: 999px; background: #e5e7eb; color: #374151; }}
+    .badge.cat {{ background: #dbeafe; color: #1e40af; }}
+    .badge.expert {{ background: #fef3c7; color: #92400e; }}
+  </style>
+</head>
+<body>
+  <h1>中美 AI 晶片貿易情資看板</h1>
+  <div class="sub">最後更新時間：{updated_time}（每 4 小時自動更新）｜共顯示 {len(rows)} 筆最新資料</div>
+
+  <div class="filters">
+    <button class="active" onclick="filterCards('ALL', this)">全部</button>
+    <button onclick="filterCards('DIRECT_API', this)">官方一手公報 (API)</button>
+    <button onclick="filterCards('GOV_REPORT', this)">政府報告</button>
+    <button onclick="filterCards('INSTITUTION_REPORT', this)">機構研究</button>
+    <button onclick="filterCards('OFFICIAL_MEDIA', this)">官方文宣</button>
+    <button onclick="filterCards('INTL_MEDIA', this)">國際媒體</button>
+    <button onclick="filterCards('TW_MEDIA', this)">台灣媒體</button>
+    <button onclick="filterCards('EXPERT', this)">專家/高層</button>
+  </div>
+
+  <input type="text" id="search" placeholder="輸入關鍵字即時搜尋（例如：BIS、TrendForce、S.6088、台積電）..." oninput="applyFilters()">
+
+  <div id="list">{''.join(cards_html)}</div>
+
+  <script>
+    let currentCat = 'ALL';
+    function filterCards(cat, btn) {{
+      currentCat = cat;
+      document.querySelectorAll('.filters button').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      applyFilters();
+    }}
+    function applyFilters() {{
+      const q = document.getElementById('search').value.toLowerCase();
+      document.querySelectorAll('.card').forEach(card => {{
+        const cat = card.getAttribute('data-cat');
+        const expert = card.getAttribute('data-expert');
+        const text = card.innerText.toLowerCase();
+        const matchCat = (currentCat === 'ALL') || (currentCat === 'EXPERT' && expert === '1') || cat.includes(currentCat);
+        const matchQuery = !q || text.includes(q);
+        card.style.display = (matchCat && matchQuery) ? '' : 'none';
+      }});
+    }}
+  </script>
+</body>
+</html>"""
+
+    with open(HTML_FILE, "w", encoding="utf-8") as f:
+        f.write(page_html)
+    print(f"已更新互動式網頁：{HTML_FILE}")
+
 # ================= 主任務（GitHub Actions 單次執行） =================
 def run_all_jobs():
     gov_new = fetch_gov_direct_api()
     rss_new = fetch_rss_news()
     if (gov_new + rss_new) > 0:
         export_to_csv()
+    export_to_html()
 
 if __name__ == "__main__":
     init_db()
