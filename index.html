@@ -52,15 +52,15 @@
 </head>
 <body>
   <h1>AI 晶片貿易與光通訊財經：雙主題自動搜爬驗證清單</h1>
-  <div class="meta-line">最後更新：2027-01-02 04:28:15 (台灣時間) ｜ 累計資料：376 筆 ｜ 符合需求：322 筆</div>
+  <div class="meta-line">最後更新：2027-01-02 08:32:12 (台灣時間) ｜ 累計資料：379 筆 ｜ 符合需求：324 筆</div>
 
   <div class="topic-bar">
-    <button class="topic-btn active" onclick="setTopic('ALL', this)">全部主題 (376)</button>
-    <button class="topic-btn" onclick="setTopic('中美 AI 晶片貿易', this)">中美 AI 晶片貿易 (265)</button>
+    <button class="topic-btn active" onclick="setTopic('ALL', this)">全部主題 (379)</button>
+    <button class="topic-btn" onclick="setTopic('中美 AI 晶片貿易', this)">中美 AI 晶片貿易 (268)</button>
     <button class="topic-btn" onclick="setTopic('AI 伺服器與光通訊', this)">AI 伺服器與光通訊 (111)</button>
   </div>
 
-  <div class="meta-line dist-bar">各類分布（點擊分類只看該區塊）：<a href="#ALL" class="dist-link active" data-cat="ALL" onclick="selectCategory('ALL'); return false;">全部 (376)</a> ｜ <a href="#cat-1_政府研究與法規" class="dist-link" data-cat="1_政府研究與法規" onclick="selectCategory('1_政府研究與法規'); return false;">1_政府研究與法規：18</a> ｜ <a href="#cat-2_機構研究報告" class="dist-link" data-cat="2_機構研究報告" onclick="selectCategory('2_機構研究報告'); return false;">2_機構研究報告：57</a> ｜ <a href="#cat-3_官方媒體與文宣" class="dist-link" data-cat="3_官方媒體與文宣" onclick="selectCategory('3_官方媒體與文宣'); return false;">3_官方媒體與文宣：3</a> ｜ <a href="#cat-4_國際主流媒體" class="dist-link" data-cat="4_國際主流媒體" onclick="selectCategory('4_國際主流媒體'); return false;">4_國際主流媒體：11</a> ｜ <a href="#cat-5_台灣本土財經媒體" class="dist-link" data-cat="5_台灣本土財經媒體" onclick="selectCategory('5_台灣本土財經媒體'); return false;">5_台灣本土財經媒體：131</a> ｜ <a href="#cat-GOV_REPORT" class="dist-link" data-cat="GOV_REPORT" onclick="selectCategory('GOV_REPORT'); return false;">GOV_REPORT：38</a> ｜ <a href="#cat-INSTITUTION_REPORT" class="dist-link" data-cat="INSTITUTION_REPORT" onclick="selectCategory('INSTITUTION_REPORT'); return false;">INSTITUTION_REPORT：58</a> ｜ <a href="#cat-INTL_MEDIA" class="dist-link" data-cat="INTL_MEDIA" onclick="selectCategory('INTL_MEDIA'); return false;">INTL_MEDIA：4</a> ｜ <a href="#cat-OFFICIAL_MEDIA" class="dist-link" data-cat="OFFICIAL_MEDIA" onclick="selectCategory('OFFICIAL_MEDIA'); return false;">OFFICIAL_MEDIA：2</a> ｜ <a href="#cat-TW_MEDIA" class="dist-link" data-cat="TW_MEDIA" onclick="selectCategory('TW_MEDIA'); return false;">TW_MEDIA：54</a></div>
+  <div class="meta-line dist-bar">各類分布（點擊分類只看該區塊）：<a href="#ALL" class="dist-link active" data-cat="ALL" onclick="selectCategory('ALL'); return false;">全部 (379)</a> ｜ <a href="#cat-1_政府研究與法規" class="dist-link" data-cat="1_政府研究與法規" onclick="selectCategory('1_政府研究與法規'); return false;">1_政府研究與法規：19</a> ｜ <a href="#cat-2_機構研究報告" class="dist-link" data-cat="2_機構研究報告" onclick="selectCategory('2_機構研究報告'); return false;">2_機構研究報告：57</a> ｜ <a href="#cat-3_官方媒體與文宣" class="dist-link" data-cat="3_官方媒體與文宣" onclick="selectCategory('3_官方媒體與文宣'); return false;">3_官方媒體與文宣：3</a> ｜ <a href="#cat-4_國際主流媒體" class="dist-link" data-cat="4_國際主流媒體" onclick="selectCategory('4_國際主流媒體'); return false;">4_國際主流媒體：11</a> ｜ <a href="#cat-5_台灣本土財經媒體" class="dist-link" data-cat="5_台灣本土財經媒體" onclick="selectCategory('5_台灣本土財經媒體'); return false;">5_台灣本土財經媒體：133</a> ｜ <a href="#cat-GOV_REPORT" class="dist-link" data-cat="GOV_REPORT" onclick="selectCategory('GOV_REPORT'); return false;">GOV_REPORT：38</a> ｜ <a href="#cat-INSTITUTION_REPORT" class="dist-link" data-cat="INSTITUTION_REPORT" onclick="selectCategory('INSTITUTION_REPORT'); return false;">INSTITUTION_REPORT：58</a> ｜ <a href="#cat-INTL_MEDIA" class="dist-link" data-cat="INTL_MEDIA" onclick="selectCategory('INTL_MEDIA'); return false;">INTL_MEDIA：4</a> ｜ <a href="#cat-OFFICIAL_MEDIA" class="dist-link" data-cat="OFFICIAL_MEDIA" onclick="selectCategory('OFFICIAL_MEDIA'); return false;">OFFICIAL_MEDIA：2</a> ｜ <a href="#cat-TW_MEDIA" class="dist-link" data-cat="TW_MEDIA" onclick="selectCategory('TW_MEDIA'); return false;">TW_MEDIA：54</a></div>
 
   <div class="controls">
     <input type="text" id="search" placeholder="搜尋標題、來源或命中維度（例如：BIS、CPO、矽光子、台積電）..." oninput="applyFilter()">
@@ -73,7 +73,7 @@
     <button class="export-btn" onclick="exportVisibleToCSV()">📥 一鍵匯出 CSV（Excel）</button>
   </div>
 
-  <div class="status-bar" id="status-bar">目前檢視：<strong>全部主題 / 全部資料</strong>｜排序：按時間排序（共 376 筆）</div>
+  <div class="status-bar" id="status-bar">目前檢視：<strong>全部主題 / 全部資料</strong>｜排序：按時間排序（共 379 筆）</div>
 
   <div class="table-wrap">
     <table>
@@ -90,6 +90,39 @@
         </tr>
       </thead>
       <tbody id="tbody">
+        
+        <tr data-topic="中美 AI 晶片貿易" data-qualified="1" data-cat="1_政府研究與法規" data-score="60" data-ts="1798444800">
+          <td class="col-topic"><span class="topic-badge topic-chip">中美 AI 晶片貿易</span></td>
+          <td class="col-cat"><a href="#cat-1_政府研究與法規" class="cat-link" onclick="selectCategory('1_政府研究與法規'); return false;"><strong>1_政府研究與法規</strong></a></td>
+          <td class="col-review"><span class="ok">✅ 符合需求(60分)</span></td>
+          <td class="col-title">US Congress Passes Sweeping Export Controls Modernization Act Of 2026 Targeting AI, Chips, And Compute, But Impacting All Exporters - Legal 500</td>
+          <td class="col-source">Legal 500</td>
+          <td class="col-dims">晶片管制與地緣政治</td>
+          <td class="col-date">Mon, 28 Dec 2026 08:00:00 GMT</td>
+          <td class="col-link"><a href="https://news.google.com/rss/articles/CBMipAJBVV95cUxNeXNNckJkLURLZ1lpVU9WV1lUQ2MwMy1vM1VZa3NXTnVUWEdJbC1ZUmRVa0VGWVVtcmlEYjVqLVVHa2NfQTBVd1ZMV3c5cTJDaWhuNnlXaWdhZFZ2ZFgzd2NnZ2tuaFNJY1daRTQzOEtkallkT214eXhKT2hQZ3BpLUU2WWxmNEpIOVJpWnhpcEdZSVFZMGVrZVNXemlHMGQ3ajN5dVg1SnhIcE1MMmtHWkVPMjNPS3ZpaEwwUld0Q2duMjlVRTZ6WFNNWmp2Zi1JNW1ocVNrZXN1T0FXV0doZEs1ZzludFpFTUpGdUJYdkYxX25kSWkzQnBtVHNIcmZxOTdDUTl6YUFPZmlWcThLX0VIWjBMT2Y3c1VVaktRMW9Fb2xi?oc=5" target="_blank" rel="noopener">點此驗證 🔗</a></td>
+        </tr>
+        
+        <tr data-topic="中美 AI 晶片貿易" data-qualified="1" data-cat="5_台灣本土財經媒體" data-score="60" data-ts="1798444066">
+          <td class="col-topic"><span class="topic-badge topic-chip">中美 AI 晶片貿易</span></td>
+          <td class="col-cat"><a href="#cat-5_台灣本土財經媒體" class="cat-link" onclick="selectCategory('5_台灣本土財經媒體'); return false;"><strong>5_台灣本土財經媒體</strong></a></td>
+          <td class="col-review"><span class="ok">✅ 符合需求(60分)</span></td>
+          <td class="col-title">川普表示台灣是中國、晶片陸製 外交部反駁：無助 SI 民主供應鏈 - 經濟日報</td>
+          <td class="col-source">經濟日報</td>
+          <td class="col-dims">台廠供應鏈成本價格</td>
+          <td class="col-date">Mon, 28 Dec 2026 07:47:46 GMT</td>
+          <td class="col-link"><a href="https://news.google.com/rss/articles/CBMiWkFVX3lxTE05a0FTelpYNlB6d0gxM3NGRWZOVkVjVG80NW1uaUttM2lpdXF5SlBteThkb243VnpBUy1Oak1BTTBnTW50WGk4U2ZfRlZTVHhBZXEwRUdnRGdCZ9IBX0FVX3lxTE9QNlJwbUxBUW5oOUJkQ0pid2JHUVl3TzVmQ0poNTRiMl91M05OZ2dOLXpPcHZicm5jMkZpVzBhVm5HWFhERTdnTTF0Q2czNFQ2a3hJdjhtREZIdV9FeHln?oc=5" target="_blank" rel="noopener">點此驗證 🔗</a></td>
+        </tr>
+        
+        <tr data-topic="中美 AI 晶片貿易" data-qualified="0" data-cat="5_台灣本土財經媒體" data-score="40" data-ts="1798844400">
+          <td class="col-topic"><span class="topic-badge topic-chip">中美 AI 晶片貿易</span></td>
+          <td class="col-cat"><a href="#cat-5_台灣本土財經媒體" class="cat-link" onclick="selectCategory('5_台灣本土財經媒體'); return false;"><strong>5_台灣本土財經媒體</strong></a></td>
+          <td class="col-review"><span class="pending">⚠️ 待覆核(40分)</span></td>
+          <td class="col-title">李其澤觀點：中美AI 競爭的時間之戰 - 風傳媒</td>
+          <td class="col-source">風傳媒</td>
+          <td class="col-dims">一般關聯</td>
+          <td class="col-date">Fri, 01 Jan 2027 23:00:00 GMT</td>
+          <td class="col-link"><a href="https://news.google.com/rss/articles/CBMiTkFVX3lxTE9NMUd2SUctZlN0dWlpS3RFMEtxRDJsYkRUYUs3a2RGMkg4clhiNFotNWZGY1Bwczc3THEyNjAtakFOdzFXVzVkNFN3WnU5dw?oc=5" target="_blank" rel="noopener">點此驗證 🔗</a></td>
+        </tr>
         
         <tr data-topic="中美 AI 晶片貿易" data-qualified="0" data-cat="5_台灣本土財經媒體" data-score="40" data-ts="1797926400">
           <td class="col-topic"><span class="topic-badge topic-chip">中美 AI 晶片貿易</span></td>
